@@ -1099,3 +1099,26 @@ h3 {
     grid-template-columns: repeat(4, 1fr);
   }
 }
+
+.hero-actions {
+  margin-top: 24px;
+}
+
+.hero-visit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 9999px;
+  background: #141414;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+}
+
+.hero-visit-btn:hover {
+  background: #2a2a2a;
+  transform: translateY(-1px);
+}

@@ -1,3 +1,5 @@
+import { withBase } from '../utils/paths';
+
 export interface CaseStudyStructuredCard {
   title: string;
   body: string;
@@ -105,9 +107,9 @@ export const SITE_META = {
 };
 
 export const HERO_SLIDES = [
-  '/assets/dy33cRx7Htd0LMFs20v0O7lMmY8.png',
-  '/assets/zMFBzvt7NmePte2CkzPVXh9RUA.jpg',
-  '/assets/mP7m4gPskPthrG4v57n8TTRibY.jpg',
+  withBase('/assets/dy33cRx7Htd0LMFs20v0O7lMmY8.png'),
+  withBase('/assets/zMFBzvt7NmePte2CkzPVXh9RUA.jpg'),
+  withBase('/assets/mP7m4gPskPthrG4v57n8TTRibY.jpg'),
 ];
 
 export const INTRO_STATEMENT =
@@ -191,38 +193,38 @@ export const SKILL_BADGES: SkillBadge[] = [
 export const BOOKS: BookItem[] = [
   {
     id: '1',
-    spine: '/assets/f8UIZmI1wNu6YJJlUA3dgQTYEcQ.png',
-    cover: '/assets/l9yIho7TNBXLAgzsYG3RhZs3Bk.png',
+    spine: withBase('/assets/f8UIZmI1wNu6YJJlUA3dgQTYEcQ.png'),
+    cover: withBase('/assets/l9yIho7TNBXLAgzsYG3RhZs3Bk.png'),
     title: 'Binding / Deste',
   },
   {
     id: '2',
-    spine: '/assets/Wgxonflieg8SN760sffSvZKVY.png',
-    cover: '/assets/ySOLnp9k4jXOSDTKgWFuTWUhFko.png',
+    spine: withBase('/assets/Wgxonflieg8SN760sffSvZKVY.png'),
+    cover: withBase('/assets/ySOLnp9k4jXOSDTKgWFuTWUhFko.png'),
     title: 'Swiss Graphic Design',
   },
   {
     id: '3',
-    spine: '/assets/7nLjcpshmiaNQxNn3xqWdH45V5A.png',
-    cover: '/assets/G4hdpBiSvVFf7HeaJZpBGIEy34.png',
+    spine: withBase('/assets/7nLjcpshmiaNQxNn3xqWdH45V5A.png'),
+    cover: withBase('/assets/G4hdpBiSvVFf7HeaJZpBGIEy34.png'),
     title: 'Design Systems',
   },
   {
     id: '4',
-    spine: '/assets/UZqgzoorN8cfUauQGJHUnikQAio.png',
-    cover: '/assets/W3nCsRDOZl7EB7lonhEEZi4wgvI.png',
+    spine: withBase('/assets/UZqgzoorN8cfUauQGJHUnikQAio.png'),
+    cover: withBase('/assets/W3nCsRDOZl7EB7lonhEEZi4wgvI.png'),
     title: '21st Century. Design After',
   },
   {
     id: '5',
-    spine: '/assets/3nqrTwkJ7zIESTmdQKWugklWvg.png',
-    cover: '/assets/05NLq6qO4HjwvvPln5mlofzrEfw.png',
+    spine: withBase('/assets/3nqrTwkJ7zIESTmdQKWugklWvg.png'),
+    cover: withBase('/assets/05NLq6qO4HjwvvPln5mlofzrEfw.png'),
     title: 'Making things that people like.',
   },
   {
     id: '6',
-    spine: '/assets/Vu5hWFSsX7E6AA36zAPgfcHrQmg.png',
-    cover: '/assets/QsyEvMQrukGHb6noh9HqJcD8lOQ.png',
+    spine: withBase('/assets/Vu5hWFSsX7E6AA36zAPgfcHrQmg.png'),
+    cover: withBase('/assets/QsyEvMQrukGHb6noh9HqJcD8lOQ.png'),
     title: 'Direction',
   },
 ];
@@ -237,10 +239,10 @@ export const CASE_STUDIES: CaseStudy[] = [
     subtitle:
       'Enterprise software usually kills good design with cluttered tables and outdated menus. Still, you cannot "move fast and break things" when millions of dollars are at stake.',
     tags: ['Enterprise AI', 'Accounts Receivable', 'Human-in-the-Loop'],
-    heroImage: '/assets/e42-managers-workspace.png',
+    heroImage: withBase('/assets/e42-managers-workspace.png'),
     heroCaption:
       'Manager’s Workspace , the AR manager landing view: collection targets, portfolio performance, team workload and operational alerts in a single hub. (This is Concept UI Design, Original UI is under NDA)',
-    thumbnailImage: '/assets/e42-logo.png',
+    thumbnailImage: withBase('/assets/e42-logo.png'),
     externalLinkLabel: 'Visit E42',
     externalLinkUrl: 'https://e42.ai/',
     services: 'UI/UX Design Intern — Enterprise Desktop Web (SaaS)',
@@ -401,7 +403,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         },
         images: [
           {
-            src: '/assets/e42-active-worklist.png',
+            src: withBase('/assets/e42-active-worklist.png'),
             alt: 'Active Worklist — the shipped collector view UI',
             caption:
               'Active Worklist , the shipped collector view: tasks scoped by assigned collector and company code, with team, country, preferred language and invoice currency held in one grid. (This is Concept UI Design, Original UI is under NDA)',
@@ -419,7 +421,7 @@ export const CASE_STUDIES: CaseStudy[] = [
             id: 'dispute-management',
             heading: '1. Turning Data into Panic Levels (Dispute Management)',
             image: {
-              src: '/assets/e42-dispute-management.png',
+              src: withBase('/assets/e42-dispute-management.png'),
               alt: 'Dispute & Exception Management UI with annotated SLA risk matrix and metric cards',
             },
             numberedCallouts: [
@@ -439,7 +441,7 @@ export const CASE_STUDIES: CaseStudy[] = [
             id: 'email-communication-center',
             heading: '2. The Email & Communication Center',
             image: {
-              src: '/assets/e42-communication-tracking.png',
+              src: withBase('/assets/e42-communication-tracking.png'),
               alt: 'Communication Tracking ledger UI',
             },
             numberedCallouts: [
@@ -510,9 +512,9 @@ export const CASE_STUDIES: CaseStudy[] = [
     subtitle:
       "Fixing India's 10:00 AM train rush by letting travelers save passenger & UPI details early and wait in a fair queue.",
     tags: ['System Design', 'Hackathon Prototype'],
-    heroImage: '/assets/irctc-logo.png',
-    thumbnailImage: '/assets/irctc-logo.png',
-    embedUrl: '/irctc-case-study/index.html',
+    heroImage: withBase('/assets/irctc-logo.png'),
+    thumbnailImage: withBase('/assets/irctc-logo.png'),
+    embedUrl: withBase('/irctc-case-study/index.html'),
     externalLinkLabel: 'Visit IRCTC',
     externalLinkUrl: 'https://www.irctc.co.in/',
     services: 'UX Research, Information Architecture, Interaction Design, Prototyping',
@@ -534,11 +536,11 @@ export const CASE_STUDIES: CaseStudy[] = [
     title: 'Sprout & Crate — Value-First iOS Grocery Onboarding',
     subtitle: 'A farm-to-door grocery flow that lets people build their box before they sign up.',
     tags: ['iOS Onboarding', 'UX Research & Motion', 'Interactive Prototype'],
-    heroImage: '/assets/sprout-crate-logo.svg',
-    thumbnailImage: '/assets/sprout-crate-logo.svg',
-    embedUrl: '/sprout-and-crate-case-study/index.html',
+    heroImage: withBase('/assets/sprout-crate-logo.svg'),
+    thumbnailImage: withBase('/assets/sprout-crate-logo.svg'),
+    embedUrl: withBase('/sprout-and-crate-case-study/index.html'),
     externalLinkLabel: 'Open Sprout & Crate Prototype',
-    externalLinkUrl: '/sprout-and-crate-case-study/prototype/index.html',
+    externalLinkUrl: withBase('/sprout-and-crate-case-study/prototype/index.html'),
     services: 'UX Research, Motion & Prototype',
     stack: 'iOS Prototype, GSAP Motion, WCAG Contrast Audit',
     timeline: '1 Month',
@@ -557,7 +559,7 @@ export const CASE_STUDIES: CaseStudy[] = [
 export const ABOUT_DATA = {
   name: 'Aditya Bharadwaj',
   role: 'UI/UX and Product Designer',
-  photo: '/assets/aNu90zOugU18yXIDfeiOXDqR4VY.jpg',
+  photo: withBase('/assets/aNu90zOugU18yXIDfeiOXDqR4VY.jpg'),
   educationTitle: 'Education',
   degree: 'B.Des in Product Design | MIT WPU, Pune',
   graduationDate: 'July 2027',

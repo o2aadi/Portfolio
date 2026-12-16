@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Mascot } from 'page-mascot';
+import { withBase } from '../utils/paths';
 import { SITE_META } from '../data/portfolio';
 import { MinimalFooter } from '../components/MinimalFooter';
 
@@ -133,8 +134,8 @@ export function ResumePage() {
         <header className="resume-header">
           <div className="resume-mascot-wrap">
             <Mascot
-              directions="/mascots/user-mascot-directions.webp"
-              reactions="/mascots/user-mascot-reactions.webp"
+              directions={withBase('/mascots/user-mascot-directions.webp')}
+              reactions={withBase('/mascots/user-mascot-reactions.webp')}
               size={140}
               label="Interactive cursor-tracking mascot"
             />

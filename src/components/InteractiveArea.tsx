@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { BOOKS } from '../data/portfolio';
+import { withBase } from '../utils/paths';
 
 function Bookshelf3D() {
   const [activeId, setActiveId] = useState<string | null>(null);
@@ -182,19 +183,19 @@ const HOLIDAY_STATES: Record<
   }
 > = {
   travelling: {
-    gif: '/assets/IpPnafsxozc48ysgpoHD829BHok.gif',
+    gif: withBase('/assets/IpPnafsxozc48ysgpoHD829BHok.gif'),
     prompt: 'Give me a short holiday',
     quote: '" I\'ll come back with stories "',
     pillLabel: 'Travelling',
   },
   cooking: {
-    gif: '/assets/6wOs4WUh2WRUuZKNwo0tP8ldMc.gif',
+    gif: withBase('/assets/6wOs4WUh2WRUuZKNwo0tP8ldMc.gif'),
     prompt: 'Give me a kitchen',
     quote: '" I\'ll make something to eat "',
     pillLabel: 'Cooking',
   },
   mechanic: {
-    gif: '/assets/1XgygFoB2YOX6x7QqRQwNJ8YXVU.gif',
+    gif: withBase('/assets/1XgygFoB2YOX6x7QqRQwNJ8YXVU.gif'),
     prompt: 'Give me tools',
     quote: '" I\'ll find something & repair it "',
     pillLabel: 'Mechanic',
@@ -206,9 +207,9 @@ function HolidayCard() {
   const current = HOLIDAY_STATES[mode];
 
   const pills: { id: HolidayMode; icon: string; label: string }[] = [
-    { id: 'travelling', icon: '/assets/CgWwoGPiGvbRVNdkSovVdJDY.png', label: 'Travelling' },
-    { id: 'cooking', icon: '/assets/scQaSuD5YVU0RaJz7HCoPVdgg.png', label: 'Cooking' },
-    { id: 'mechanic', icon: '/assets/XaHEoNskVxookrKfI8Wj9HqRkV4.png', label: 'Mechanic' },
+    { id: 'travelling', icon: withBase('/assets/CgWwoGPiGvbRVNdkSovVdJDY.png'), label: 'Travelling' },
+    { id: 'cooking', icon: withBase('/assets/scQaSuD5YVU0RaJz7HCoPVdgg.png'), label: 'Cooking' },
+    { id: 'mechanic', icon: withBase('/assets/XaHEoNskVxookrKfI8Wj9HqRkV4.png'), label: 'Mechanic' },
   ];
 
   const cycleMode = () => {
@@ -386,7 +387,7 @@ function GiftCard() {
               <p>Perfume</p>
             </div>
             <div className="gift-perfume-img">
-              <img src="/assets/bJ3KdVboeo6Ff68b0eYJfiDNSc.png" alt="Perfume gift box" />
+              <img src={withBase('/assets/bJ3KdVboeo6Ff68b0eYJfiDNSc.png')} alt="Perfume gift box" />
             </div>
           </div>
 
@@ -395,7 +396,7 @@ function GiftCard() {
             <div className="gift-pocket" style={{ backgroundImage: `url("${pocketSvg}")` }} />
             <p className="gift-front-title">I have a surprise for you!</p>
             <div className="gift-box-img">
-              <img src="/assets/fSzj7VRjH7yLjE21VHmmUEB9pU.png" alt="Wrapped gift box" />
+              <img src={withBase('/assets/fSzj7VRjH7yLjE21VHmmUEB9pU.png')} alt="Wrapped gift box" />
               <div className="gift-claim-btn">
                 <span>Claim Now</span>
                 <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -433,7 +434,7 @@ export function InteractiveArea() {
           <div className="ambient-videos-row">
             <div className="ambient-video-cell">
               <video
-                src="/assets/kIq8LGHqevsKBi3Ck92NdtrlEks.mp4"
+                src={withBase('/assets/kIq8LGHqevsKBi3Ck92NdtrlEks.mp4')}
                 autoPlay
                 loop
                 muted
@@ -442,7 +443,7 @@ export function InteractiveArea() {
             </div>
             <div className="ambient-video-cell">
               <video
-                src="/assets/eum1llpu59Ld4QXVomRW4BJO4ho.mp4"
+                src={withBase('/assets/eum1llpu59Ld4QXVomRW4BJO4ho.mp4')}
                 autoPlay
                 loop
                 muted

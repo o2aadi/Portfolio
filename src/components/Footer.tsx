@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { SITE_META } from '../data/portfolio';
+import { withBase } from '../utils/paths';
 
 export function Footer() {
   return (
@@ -22,32 +23,32 @@ export function Footer() {
           className="footer-corner footer-corner-tl"
           style={{
             WebkitMask:
-              'url("/assets/jptbxVDKOL3y2K3dyTNK9na73uA.svg") alpha no-repeat center / cover',
-            mask: 'url("/assets/jptbxVDKOL3y2K3dyTNK9na73uA.svg") alpha no-repeat center / cover',
+              `url("${withBase('/assets/jptbxVDKOL3y2K3dyTNK9na73uA.svg')}") alpha no-repeat center / cover`,
+            mask: `url("${withBase('/assets/jptbxVDKOL3y2K3dyTNK9na73uA.svg')}") alpha no-repeat center / cover`,
           }}
         />
         <div
           className="footer-corner footer-corner-tr"
           style={{
             WebkitMask:
-              'url("/assets/Cy4Y373j3W6Y5YXe0SRDbsV760.svg") alpha no-repeat center / cover',
-            mask: 'url("/assets/Cy4Y373j3W6Y5YXe0SRDbsV760.svg") alpha no-repeat center / cover',
+              `url("${withBase('/assets/Cy4Y373j3W6Y5YXe0SRDbsV760.svg')}") alpha no-repeat center / cover`,
+            mask: `url("${withBase('/assets/Cy4Y373j3W6Y5YXe0SRDbsV760.svg')}") alpha no-repeat center / cover`,
           }}
         />
         <div
           className="footer-corner footer-corner-br"
           style={{
             WebkitMask:
-              'url("/assets/nnOxF9f7GUGR4LMHU2YTvSRLsI.svg") alpha no-repeat center / cover',
-            mask: 'url("/assets/nnOxF9f7GUGR4LMHU2YTvSRLsI.svg") alpha no-repeat center / cover',
+              `url("${withBase('/assets/nnOxF9f7GUGR4LMHU2YTvSRLsI.svg')}") alpha no-repeat center / cover`,
+            mask: `url("${withBase('/assets/nnOxF9f7GUGR4LMHU2YTvSRLsI.svg')}") alpha no-repeat center / cover`,
           }}
         />
         <div
           className="footer-corner footer-corner-bl"
           style={{
             WebkitMask:
-              'url("/assets/lPA9qme8lYplEkSYmjwSkHlECQ.svg") alpha no-repeat center / cover',
-            mask: 'url("/assets/lPA9qme8lYplEkSYmjwSkHlECQ.svg") alpha no-repeat center / cover',
+              `url("${withBase('/assets/lPA9qme8lYplEkSYmjwSkHlECQ.svg')}") alpha no-repeat center / cover`,
+            mask: `url("${withBase('/assets/lPA9qme8lYplEkSYmjwSkHlECQ.svg')}") alpha no-repeat center / cover`,
           }}
         />
 

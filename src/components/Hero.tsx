@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { HERO_SLIDES, SITE_META } from '../data/portfolio';
+import { withBase } from '../utils/paths';
 
 function AnimatedLetters({
   text,
@@ -179,7 +180,7 @@ export function Hero() {
                     onClick={prevSlide}
                     className="hero-slide-arrow"
                   >
-                    <img src="/assets/6tTbkXggWgQCAJ4DO2QEdXXmgM.svg" alt="Back Arrow" />
+                    <img src={withBase('/assets/6tTbkXggWgQCAJ4DO2QEdXXmgM.svg')} alt="Back Arrow" />
                   </button>
                   <button
                     type="button"
@@ -187,7 +188,7 @@ export function Hero() {
                     onClick={nextSlide}
                     className="hero-slide-arrow"
                   >
-                    <img src="/assets/11KSGbIZoRSg4pjdnUoif6MKHI.svg" alt="Next Arrow" />
+                    <img src={withBase('/assets/11KSGbIZoRSg4pjdnUoif6MKHI.svg')} alt="Next Arrow" />
                   </button>
                 </div>
               </div>

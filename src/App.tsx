@@ -46,7 +46,7 @@ export function App() {
   }, []);
 
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <CustomCursor />
       <ScrollManager lenisRef={lenisRef} />
       <Navbar />

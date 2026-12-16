@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sprout &amp; Crate — UX Case Study (Value-First Onboarding)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+  <!-- =========================================================
+       SECTION 1: LIGHT BOTANICAL HERO (CENTER-ALIGNED)
+  ========================================================= -->
+  <header class="hero-stage" id="top">
+    <div class="hero-center">
+      <span class="hero-eyebrow-pill">UX Case Study &middot; Value-First Onboarding</span>
+
+      <h1 class="hero-title-lockup">
+        <span class="hero-brand-word">Sprout &amp; Crate</span>
+        <span class="hero-serif-word">Onboarding</span>
+      </h1>
+
+      <div class="hero-squircle" id="heroPipSquircle" title="Tap Pip the Harvest Sprout">
+        <div class="hero-pip-mount" id="heroPipMount" aria-hidden="true"></div>
+      </div>
+
+      <p class="hero-sub">A farm-to-door grocery flow that lets people build their box before they sign up.</p>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         SECTION 2: METADATA CARD + SUMMARY
+    ========================================================= -->
+    <section class="cs-shell meta-card-wrap" id="overview">
+      <div class="meta-card">
+        <div class="meta-row">
+          <span class="cs-eyebrow">Category</span>
+          <div class="meta-value">Value-first iOS grocery onboarding</div>
+        </div>
+
+        <div class="meta-row">
+          <span class="cs-eyebrow">My Role</span>
+          <div class="meta-value">UX Research, Motion &amp; Prototype</div>
+        </div>
+
+        <div class="meta-row">
+          <span class="cs-eyebrow">Deliverable</span>
+          <div class="meta-value">Interactive iOS Onboarding</div>
+        </div>
+      </div>
+
+      <div class="chips-section-block">
+        <h2 class="chips-heading">What did I do?</h2>
+        <div class="chips-group" aria-label="Case study focus areas">
+          <span class="chip-pill"><span class="chip-icon">14</span> Interactive Steps</span>
+          <span class="chip-pill"><span class="chip-icon">AA</span> WCAG Contrast Fix</span>
+          <span class="chip-pill"><span class="chip-icon">2D</span> GSAP Character Motion</span>
+          <span class="chip-pill"><span class="chip-icon">&#8646;</span> Live Crate Swaps</span>
+        </div>
+
+        <p class="cs-body" style="margin-top: 24px;">
+          Most grocery apps hit new shoppers with a login wall first. Sprout &amp; Crate flips that order:
+        </p>
+
+        <ul class="cs-bullets">
+          <li><strong>Check delivery early</strong> before anyone picks items.</li>
+          <li><strong>Match real kitchens</strong> with custom meal counts and allergy tags.</li>
+          <li><strong>Preview and swap</strong> your first box before signing up.</li>
+        </ul>
+
+        <p class="ux-term-note">
+          <span class="ux-term-badge">Value-First Onboarding</span> Show people a real result (their own box) before asking for an email or card.
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 3: LIVE PROTOTYPE + THE PROBLEM
+    ========================================================= -->
+    <section class="cs-shell cs-section" id="prototype">
+      <div class="cs-col">
+        <div class="proto-showcase">
+          <div class="proto-stage-row">
+            <div class="proto-phone-bezel">
+              <div class="proto-phone-screen" id="protoPhoneScreen">
+                <iframe
+                  id="liveProtoFrame"
+                  title="Sprout and Crate Interactive iOS Onboarding Prototype"
+                  src="./prototype/index.html?embed=1"
+                  scrolling="no"
+                  loading="eager"
+                ></iframe>
+                <div class="proto-touch-guard" id="protoTouchGuard">
+                  <button class="proto-unlock-btn" id="protoUnlockBtn" type="button">Tap to try interactive prototype</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="proto-side-panel">
+              <div class="proto-side-actions">
+                <button class="proto-reset-btn" id="protoResetBtn" type="button">Reset prototype</button>
+                <button class="proto-exit-btn" id="protoExitBtn" type="button" hidden>
+                  Exit prototype
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18"/>
+                    <line x1="6" y1="6" x2="18" y2="18"/>
+                  </svg>
+                </button>
+              </div>
+              <p class="proto-side-caption">Tap inside the phone to try the flow, or reset anytime.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cs-prose" style="margin-top: 48px;">
+        <span class="cs-eyebrow">The Problem</span>
+        <h2 class="cs-h2">Sign-up walls ask too much before showing enough</h2>
+        <p class="cs-body">
+          Asking for an email, alerts, and card details on launch makes people leave early. First, shoppers want answers to two simple questions:
+        </p>
+
+        <ul class="cs-bullets">
+          <li><strong>Does it deliver to me?</strong> Nobody wants to build a box only to find their street is outside range.</li>
+          <li><strong>Does it fit my diet?</strong> People need fast filters and meal counts that match how they cook.</li>
+        </ul>
+      </div>
+
+      <div class="cs-col timeline-wrap">
+        <div class="flow-strip-header" style="margin-bottom: 14px;">
+          <span class="cs-eyebrow" style="margin:0;">Approach</span>
+        </div>
+        <div class="timeline-track" tabindex="0" aria-label="Horizontally scrollable project stages">
+          <div class="timeline-step">
+            <div class="timeline-step-num">Step 1</div>
+            <div class="timeline-step-title">Study Top Apps</div>
+            <p class="timeline-step-desc">Reviewed real iOS apps and DesignerUp’s 200-flow study.</p>
+          </div>
+          <div class="timeline-step">
+            <div class="timeline-step-num">Step 2</div>
+            <div class="timeline-step-title">Value-First Map</div>
+            <p class="timeline-step-desc">Moved box building ahead of account creation.</p>
+          </div>
+          <div class="timeline-step">
+            <div class="timeline-step-num">Step 3</div>
+            <div class="timeline-step-title">Interactive Build</div>
+            <p class="timeline-step-desc">Built the working iOS prototype with subtle 2D Pip motion.</p>
+          </div>
+          <div class="timeline-step">
+            <div class="timeline-step-num">Step 4</div>
+            <div class="timeline-step-title">UX Audit &amp; Fix</div>
+            <p class="timeline-step-desc">Fixed color contrast, scrolling issues, and swap undo controls.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 4: RESEARCH & CRITIQUE (HORIZONTAL INTERACTIVE SEECODE FLOW)
+    ========================================================= -->
+    <section class="cs-shell cs-section" id="research">
+      <div class="cs-prose">
+        <span class="cs-eyebrow">Research &amp; Critique</span>
+        <h2 class="cs-h2">We studied top apps—then cut every point of friction</h2>
+        <p class="cs-lead-italic">
+          Real flows like Airbnb taught us two rules: check delivery early, and let people undo any pick.
+        </p>
+      </div>
+
+      <div class="cs-col seecode-flow-embed">
+        <div
+          id="seecodeFlowStage"
+          class="seecode-svg-scroll"
+          role="region"
+          aria-label="Interactive Sprout and Crate Value-First Onboarding Flow"
+          tabindex="0"
+        ></div>
+        <div class="seecode-flow-meta">
+          <p class="seecode-step-hint" id="flowStepHint">Tap or hover any step in the flow to see how it works.</p>
+          <button class="flow-replay-btn" id="replayFlowBtn" type="button">Replay flow build</button>
+        </div>
+      </div>
+
+      <div class="cs-prose" style="margin-top: 24px;">
+        <p class="ux-term-note">
+          <span class="ux-term-badge">Progressive Disclosure</span> Ask one quick question at a time so setup never feels like a long form.
+        </p>
+
+        <h3 class="cs-h3" style="margin-top: 40px;">Six things testing forced us to fix</h3>
+        <div class="sticky-grid-6" style="margin-top: 20px;">
+          <div class="sticky-pair">
+            <span class="sticky-tag">Clutter Cut</span>
+            <div class="sticky-card tilt-p3">Dropped a confusing “100%” badge in the box header that added no value.</div>
+          </div>
+          <div class="sticky-pair">
+            <span class="sticky-tag">Readable Text</span>
+            <div class="sticky-card blue tilt-n2">Darkened orange links to #C2410C so text passes WCAG contrast (5.17:1).</div>
+          </div>
+          <div class="sticky-pair">
+            <span class="sticky-tag">No Scrolling</span>
+            <div class="sticky-card tilt-n1">Tightened the Diet Picker so Continue stays on screen without scrolling.</div>
+          </div>
+          <div class="sticky-pair">
+            <span class="sticky-tag">Easy Undo</span>
+            <div class="sticky-card blue tilt-p2">Added swap undo so people can try produce items risk-free.</div>
+          </div>
+          <div class="sticky-pair">
+            <span class="sticky-tag">One-Row Custom</span>
+            <div class="sticky-card tilt-p1">Put People and Meals per week side-by-side and removed extra tabs.</div>
+          </div>
+          <div class="sticky-pair">
+            <span class="sticky-tag">2D Mascot</span>
+            <div class="sticky-card blue tilt-n2">Swapped heavy 3D models for light 2D Pip animations.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 5: HOUSEHOLD EDGE CASES
+    ========================================================= -->
+    <section class="cs-shell cs-section-tight" id="personas">
+      <div class="cs-prose">
+        <span class="cs-eyebrow">Household Edge Cases</span>
+        <h2 class="cs-h2">Built for real kitchens, not just neat presets</h2>
+      </div>
+
+      <div class="cs-col">
+        <div class="persona-grid">
+          <div class="persona-card">
+            <span class="persona-badge">Quick Check</span>
+            <h3>Solo Shopper</h3>
+            <ul class="persona-list">
+              <li>Picks <span class="num-hl">4 meals/wk</span> with zero waste.</li>
+              <li>Checks coverage before picking food.</li>
+              <li>Swaps items in <span class="num-hl">1 tap</span>.</li>
+            </ul>
+          </div>
+
+          <div class="persona-card">
+            <span class="persona-badge">Custom Pace</span>
+            <h3>Custom Meal Pair</h3>
+            <ul class="persona-list">
+              <li>Handles <span class="num-hl">2 people · 35 meals/wk</span> (<span class="num-hl">5/day</span>).</li>
+              <li>Uses the <span class="num-hl">1-row</span> custom stepper.</li>
+              <li>Updates item count live.</li>
+            </ul>
+          </div>
+
+          <div class="persona-card">
+            <span class="persona-badge">Diet &amp; Allergy</span>
+            <h3>Multi-Diet Home</h3>
+            <ul class="persona-list">
+              <li>Combines <span class="num-hl">6</span> diets with <span class="num-hl">0</span> scrolling.</li>
+              <li>Adds custom allergies via <code>+ Add</code>.</li>
+              <li>Applies exclusions to every box.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 6: KEY DESIGN DECISIONS
+    ========================================================= -->
+    <section class="cs-section" id="solutions">
+      <!-- Decision 01 -->
+      <div class="cs-shell">
+        <div class="cs-prose">
+          <span class="cs-eyebrow">Decision 01 &middot; Entry &amp; Coverage</span>
+          <h2 class="cs-h2">Show the farm story first, check delivery second</h2>
+
+          <ul class="cs-bullets">
+            <li><strong>Build curiosity first:</strong> New users see farm freshness right after Welcome Splash.</li>
+            <li><strong>Kind fallback:</strong> Out-of-area codes see Waitlist Recovery instead of a dead-end error.</li>
+          </ul>
+
+          <p class="ux-term-note">
+            <span class="ux-term-badge">Endowment Effect</span> People care more once they customise something—checking delivery early protects that effort.
+          </p>
+        </div>
+      </div>
+
+      <div class="flow-strip-block">
+        <div class="flow-strip-header">
+          <h3 class="cs-h3" style="margin:0;">Entry &amp; Coverage Flow</h3>
+          <span class="scroll-cue">
+            Scroll <span class="scroll-chevrons" aria-hidden="true"><span>&rsaquo;</span><span>&rsaquo;</span></span>
+          </span>
+        </div>
+        <div class="flow-scroll-track" tabindex="0" aria-label="Scrollable sequence of entry and delivery check screens">
+          <div class="flow-node">
+            <div class="device-shot-frame"><img src="./assets/screens/s01.png" alt="Welcome Splash with 2D Pip mascot" loading="lazy" /></div>
+            <span class="flow-node-label">Welcome Splash</span>
+          </div>
+          <span class="flow-arrow-connector">&rarr;</span>
+          <div class="flow-node">
+            <div class="device-shot-frame"><img src="./assets/screens/s02.png" alt="Harvest Promise introduction" loading="lazy" /></div>
+            <span class="flow-node-label">Harvest Promise</span>
+          </div>
+          <span class="flow-arrow-connector">&rarr;</span>
+          <div class="flow-node">
+            <div class="device-shot-frame"><img src="./assets/screens/s03.png" alt="Farm Value Story slide" loading="lazy" /></div>
+            <span class="flow-node-label">Farm Value Story</span>
+          </div>
+          <span class="flow-arrow-connector">&rarr;</span>
+          <div class="flow-node">
+            <div class="device-shot-frame"><img src="./assets/screens/s03_s2.png" alt="Packaging Promise slide" loading="lazy" /></div>
+            <span class="flow-node-label">Packaging Promise</span>
+          </div>
+          <span class="flow-arrow-connector">&rarr;</span>
+          <div class="flow-node">
+            <div class="device-shot-frame"><img src="./assets/screens/s04.png" alt="Delivery Coverage Check active confirmation" loading="lazy" /></div>
+            <span class="flow-node-label">Coverage Active</span>
+          </div>
+          <span class="flow-arrow-connector">&rarr;</span>
+          <div class="flow-node">
+            <div class="device-shot-frame"><img src="./assets/screens/s04_waitlist.png" alt="Waitlist Recovery state" loading="lazy" /></div>
+            <span class="flow-node-label">Waitlist Recovery</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Decision 02 -->
+      <div class="cs-shell">
+        <div class="cs-prose" style="margin-top: 72px;">
+          <span class="cs-eyebrow">Decision 02 &middot; Zero-Scroll Setup &amp; Swaps</span>
+          <h2 class="cs-h2">Fit every meal and allergy pick in one clear view</h2>
+
+          <ul class="cs-bullets">
+            <li><strong>One-row custom steppers:</strong> People and Meals sit side-by-side without extra tabs.</li>
+            <li><strong>Zero-scroll diet view:</strong> Diet cards and custom allergies fit above Continue.</li>
+            <li><strong>Reversible swaps:</strong> Shoppers can swap or undo produce inside Custom Harvest Box.</li>
+          </ul>
+        </div>
+
+        <div class="cs-col phone-trio-wrap">
+          <p class="phone-trio-caption">Compact Customization &middot; One-Row Steppers &rarr; Zero-Scroll Diet &rarr; Reversible Crate</p>
+          <div class="phone-trio-grid">
+            <figure class="mockup-figure">
+              <div class="device-shot-frame">
+                <img src="./assets/screens/s06_custom.png" alt="Household Setup with one-row Custom People and Meals steppers" loading="lazy" />
+              </div>
+              <figcaption class="mockup-caption"><strong>Household &amp; Meals Setup:</strong> Side-by-side People and Meals controls with no extra preset tabs.</figcaption>
+            </figure>
+            <figure class="mockup-figure">
+              <div class="device-shot-frame">
+                <img src="./assets/screens/s07.png" alt="Dietary and Custom Allergy zero-scroll layout" loading="lazy" />
+              </div>
+              <figcaption class="mockup-caption"><strong>Dietary &amp; Allergy Picker:</strong> All diet cards, allergy chips, and custom input fit above Continue.</figcaption>
+            </figure>
+            <figure class="mockup-figure">
+              <div class="device-shot-frame">
+                <img src="./assets/screens/s09.png" alt="Custom Harvest Box preview" loading="lazy" />
+              </div>
+              <figcaption class="mockup-caption"><strong>Custom Harvest Box:</strong> Cut extra header clutter; items support live Swap and undo.</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- Decision 03 -->
+        <div class="cs-prose" style="margin-top: 72px;">
+          <span class="cs-eyebrow">Decision 03 &middot; Save, Trial &amp; Alerts</span>
+          <h2 class="cs-h2">Save sign-up and alerts until shoppers trust the box</h2>
+
+          <ul class="cs-bullets">
+            <li><strong>Delayed sign-up:</strong> Save Your Box appears only after items are customised.</li>
+            <li><strong>Clear trial timeline:</strong> Shows Day 0 hold, reminder timing, and easy cancel upfront.</li>
+            <li><strong>Polite alerts:</strong> Delivery Reminder Prompt explains notifications before iOS asks.</li>
+          </ul>
+
+          <p class="ux-term-note">
+            <span class="ux-term-badge">Double Opt-In</span> Explain why alerts help inside the app before showing the iOS system popup.
+          </p>
+        </div>
+      </div>
+
+      <div class="flow-strip-block">
+        <div class="flow-strip-header">
+          <h3 class="cs-h3" style="margin:0;">Save, Trial, Alerts &amp; Confirmed Flow</h3>
+          <span class="scroll-cue">
+            Scroll <span class="scroll-chevrons" aria-hidden="true"><span>&rsaquo;</span><span>&rsaquo;</span></span>
+          </span>
+        </div>
+        <div class="flow-scroll-track" tabindex="0" aria-label="Scrollable sequence of account save, trial, notification, and confirmation screens">
+          <div class="flow-node">
+            <div class="device-shot-frame"><img src="./assets/screens/s10.png" alt="Save Your Box deferred account gate" loading="lazy" /></div>
+            <span class="flow-node-label">Save Your Box</span>
+          </div>
+          <span class="flow-arrow-connector">&rarr;</span>
+          <div class="flow-node">
+            <div class="device-shot-frame"><img src="./assets/screens/s11.png" alt="Transparent Trial Timeline" loading="lazy" /></div>
+            <span class="flow-node-label">Trial Timeline</span>
+          </div>
+          <span class="flow-arrow-connector">&rarr;</span>
+          <div class="flow-node">
+            <div class="device-shot-frame"><img src="./assets/screens/s12.png" alt="Delivery Reminder Pre-Prompt" loading="lazy" /></div>
+            <span class="flow-node-label">Reminder Pre-Prompt</span>
+          </div>
+          <span class="flow-arrow-connector">&rarr;</span>
+          <div class="flow-node">
+            <div class="device-shot-frame"><img src="./assets/screens/s12_ios.png" alt="Native iOS System Notification Permission" loading="lazy" /></div>
+            <span class="flow-node-label">System Permission</span>
+          </div>
+          <span class="flow-arrow-connector">&rarr;</span>
+          <div class="flow-node">
+            <div class="device-shot-frame"><img src="./assets/screens/s13.png" alt="Box Reserved Celebration view" loading="lazy" /></div>
+            <span class="flow-node-label">Box Reserved</span>
+          </div>
+          <span class="flow-arrow-connector">&rarr;</span>
+          <div class="flow-node">
+            <div class="device-shot-frame"><img src="./assets/screens/s14.png" alt="Curated Crate Dashboard" loading="lazy" /></div>
+            <span class="flow-node-label">Curated Dashboard</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         FUTURE ENHANCEMENT: ZERO-FRICTION REGIONAL PERSONALIZATION
+    ========================================================= -->
+    <section class="cs-shell cs-section-tight" id="next-incorporate">
+      <div class="cs-prose">
+        <span class="cs-eyebrow">What I&rsquo;d Incorporate Next</span>
+        <h2 class="cs-h2">Zero-Friction Regional Personalization</h2>
+
+        <ul class="cs-bullets">
+          <li><strong>No launch GPS pop-up:</strong> Detect state silently via IP to avoid early permission drop-off.</li>
+          <li><strong>Tailored first impression:</strong> Match opening visuals and local catalog to the user&rsquo;s region right away.</li>
+          <li><strong>Address at cart:</strong> Ask for the exact delivery address only when shoppers are ready to add items.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 7: FULL 16-STATE OVERVIEW MARQUEE
+    ========================================================= -->
+    <section class="cs-shell cs-section" id="gallery">
+      <div class="cs-col">
+        <div class="marquee-band" aria-label="Scroll-free overview of onboarding views">
+          <!-- Column 1 (Up) -->
+          <div class="marquee-col up">
+            <div class="marquee-track">
+              <div class="device-shot-frame"><img src="./assets/screens/s01.png" alt="Welcome Splash" loading="lazy" /></div>
+              <div class="device-shot-frame"><img src="./assets/screens/s04.png" alt="Delivery Coverage Check" loading="lazy" /></div>
+              <div class="device-shot-frame"><img src="./assets/screens/s07.png" alt="Dietary and Allergy Picker" loading="lazy" /></div>
+              <div class="device-shot-frame"><img src="./assets/screens/s11.png" alt="Transparent Trial Timeline" loading="lazy" /></div>
+              <div class="device-shot-frame" aria-hidden="true"><img src="./assets/screens/s01.png" alt="" loading="lazy" /></div>
+              <div class="device-shot-frame" aria-hidden="true"><img src="./assets/screens/s04.png" alt="" loading="lazy" /></div>
+              <div class="device-shot-frame" aria-hidden="true"><img src="./assets/screens/s07.png" alt="" loading="lazy" /></div>
+              <div class="device-shot-frame" aria-hidden="true"><img src="./assets/screens/s11.png" alt="" loading="lazy" /></div>
+            </div>
+          </div>
+
+          <!-- Column 2 (Down) -->
+          <div class="marquee-col down">
+            <div class="marquee-track">
+              <div class="device-shot-frame"><img src="./assets/screens/s02.png" alt="Harvest Promise" loading="lazy" /></div>
+              <div class="device-shot-frame"><img src="./assets/screens/s05.png" alt="Meal Priority Selection" loading="lazy" /></div>
+              <div class="device-shot-frame"><img src="./assets/screens/s09.png" alt="Custom Harvest Box" loading="lazy" /></div>
+              <div class="device-shot-frame"><img src="./assets/screens/s12_ios.png" alt="System Notification Permission" loading="lazy" /></div>
+              <div class="device-shot-frame" aria-hidden="true"><img src="./assets/screens/s02.png" alt="" loading="lazy" /></div>
+              <div class="device-shot-frame" aria-hidden="true"><img src="./assets/screens/s05.png" alt="" loading="lazy" /></div>
+              <div class="device-shot-frame" aria-hidden="true"><img src="./assets/screens/s09.png" alt="" loading="lazy" /></div>
+              <div class="device-shot-frame" aria-hidden="true"><img src="./assets/screens/s12_ios.png" alt="" loading="lazy" /></div>
+            </div>
+          </div>
+
+          <!-- Column 3 (Up) -->
+          <div class="marquee-col up">
+            <div class="marquee-track">
+              <div class="device-shot-frame"><img src="./assets/screens/s03.png" alt="Farm Value Carousel" loading="lazy" /></div>
+              <div class="device-shot-frame"><img src="./assets/screens/s06_custom.png" alt="Custom Household Steppers" loading="lazy" /></div>
+              <div class="device-shot-frame"><img src="./assets/screens/s12.png" alt="Delivery Reminder Prompt" loading="lazy" /></div>
+              <div class="device-shot-frame"><img src="./assets/screens/s13.png" alt="Box Reserved Celebration" loading="lazy" /></div>
+              <div class="device-shot-frame" aria-hidden="true"><img src="./assets/screens/s03.png" alt="" loading="lazy" /></div>
+              <div class="device-shot-frame" aria-hidden="true"><img src="./assets/screens/s06_custom.png" alt="" loading="lazy" /></div>
+              <div class="device-shot-frame" aria-hidden="true"><img src="./assets/screens/s12.png" alt="" loading="lazy" /></div>
+              <div class="device-shot-frame" aria-hidden="true"><img src="./assets/screens/s13.png" alt="" loading="lazy" /></div>
+            </div>
+          </div>
+
+          <!-- Column 4 (Down) -->
+          <div class="marquee-col down">
+            <div class="marquee-track">
+              <div class="device-shot-frame"><img src="./assets/screens/s04_waitlist.png" alt="Waitlist Recovery" loading="lazy" /></div>
+              <div class="device-shot-frame"><img src="./assets/screens/s08.png" alt="Curating Your Box" loading="lazy" /></div>
+              <div class="device-shot-frame"><img src="./assets/screens/s10.png" alt="Save Your Box" loading="lazy" /></div>
+              <div class="device-shot-frame"><img src="./assets/screens/s14.png" alt="Curated Crate Dashboard" loading="lazy" /></div>
+              <div class="device-shot-frame" aria-hidden="true"><img src="./assets/screens/s04_waitlist.png" alt="" loading="lazy" /></div>
+              <div class="device-shot-frame" aria-hidden="true"><img src="./assets/screens/s08.png" alt="" loading="lazy" /></div>
+              <div class="device-shot-frame" aria-hidden="true"><img src="./assets/screens/s10.png" alt="" loading="lazy" /></div>
+              <div class="device-shot-frame" aria-hidden="true"><img src="./assets/screens/s14.png" alt="" loading="lazy" /></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 8: VERIFIED OUTCOMES & REMAINING GAPS
+    ========================================================= -->
+    <section class="cs-shell cs-section" id="impact">
+      <div class="cs-prose">
+        <span class="cs-eyebrow">What Was Verified</span>
+        <h2 class="cs-h2">What the final prototype achieved</h2>
+        <p class="cs-body">
+          This is a working concept prototype, so numbers below come from direct build and UX audit checks:
+        </p>
+
+        <div class="impact-panel" style="margin-top: 24px;">
+          <div class="impact-group">
+            <span class="cs-eyebrow">Verified Build Checks</span>
+            <div class="metric-chip-row">
+              <span class="metric-pill"><strong>14 / 14</strong> End-to-End Flow Steps</span>
+              <span class="metric-pill"><strong>5.17 : 1</strong> WCAG AA Contrast (#C2410C)</span>
+              <span class="metric-pill"><strong>Large Tap Targets</strong> Comfortable Thumb Controls</span>
+              <span class="metric-pill"><strong>0 Scroll</strong> Dietary Picker Above Fold</span>
+            </div>
+          </div>
+
+          <div class="impact-group">
+            <span class="cs-eyebrow">Open Validation Gap</span>
+            <p class="cs-body" style="margin:0;">
+              <span class="needed-tag">[NEEDED: User tests (n=5+) &amp; drop-off rate vs. login-first baseline]</span>
+            </p>
+          </div>
+        </div>
+
+        <p class="ux-term-note" style="margin-top: 24px;">
+          <span class="ux-term-badge">Micro-Interactions</span> Small button springs and mascot sways confirm every tap landed cleanly.
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 9: OUTRO + NEXT ACTIONS
+    ========================================================= -->
+    <section class="cs-shell cs-section outro-wrap">
+      <div class="cs-prose">
+        <span class="cs-eyebrow">Takeaway</span>
+        <h2 class="cs-h2">Clarity beats cleverness</h2>
+        <p class="cs-body">
+          Cutting extra badges, fixing contrast, and fitting choices onto one view removes small doubts on the way to a shopper’s first delivery box.
+        </p>
+
+        <div class="outro-actions">
+          <div class="outro-pip-mount" id="outroPipMount" style="display:inline-flex;align-items:center;" aria-hidden="true"></div>
+          <a class="next-project-pill" href="#prototype">
+            Replay Live Prototype
+            <span class="orange-circle-arrow" aria-hidden="true">&uarr;</span>
+          </a>
+          <a class="back-work-link" href="#top">
+            Back to top &uarr;
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+  ========================================================= -->
+  <footer class="dark-footer">
+    <div class="footer-inner">
+      <div class="footer-headline-stack">
+        <div class="footer-headline-row">
+          <span>Let&rsquo;s build something</span>
+          <span class="footer-serif">thoughtful</span>
+        </div>
+        <a class="orange-circle-arrow" href="#prototype" aria-label="Try live prototype">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" y1="19" x2="12" y2="5"/>
+            <polyline points="5 12 12 5 19 12"/>
+          </svg>
+        </a>
+      </div>
+
+      <div class="footer-bottom-row">
+        <div>
+          <div class="footer-name">Aditya Bharadwaj</div>
+          <div class="footer-email">Sprout &amp; Crate &middot; Value-First Onboarding</div>
+        </div>
+
+        <div class="footer-socials" aria-label="Social links">
+          <a class="footer-social-link" href="https://www.linkedin.com/in/o2aadi/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="footer-social-link" href="https://wa.me/919555507893" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a class="footer-social-link" href="#prototype">Prototype</a>
+          <a class="footer-social-link" href="#overview">Overview</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./prototype/vendor/gsap.min.js"></script>
+  <script type="module" src="./case-study.js"></script>
+</body>
+</html>

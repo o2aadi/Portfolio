@@ -1,0 +1,27 @@
+{
+  "type": "swimlane",
+  "title": "Old Way vs. New Way",
+  "subtitle": "How moving work before 10:00 AM stops rush and makes Tatkal fair",
+  "motion": "loop",
+  "skin": "light",
+  "watermark": false,
+  "legend": false,
+  "lanes": [
+    { "id": "old", "label": "Old Way" },
+    { "id": "new", "label": "New Way" }
+  ],
+  "nodes": [
+    { "id": "o1", "label": "10 AM Rush", "sub": "3–5+ lakh at once", "kind": "muted", "icon": "clock", "lane": "old", "col": 0 },
+    { "id": "o2", "label": "Bots Beat 4G", "sub": "Up to 50% bot logins", "kind": "muted", "icon": "server", "lane": "old", "col": 1 },
+    { "id": "o3", "label": "Refresh Crash", "sub": "30–120s sell-out", "kind": "muted", "shape": "terminal", "lane": "old", "col": 2 },
+    { "id": "n1", "label": "Save Early", "sub": "9:30–10:00 AM", "icon": "document", "lane": "new", "col": 0 },
+    { "id": "n2", "label": "Fair Queue", "sub": "0 clicks at 10 AM", "focal": true, "icon": "check", "lane": "new", "col": 1 },
+    { "id": "n3", "label": "2-Min Pay Turn", "sub": "PNR or Sold Out", "shape": "terminal", "icon": "card", "lane": "new", "col": 2 }
+  ],
+  "edges": [
+    ["o1", "o2", "", "muted"],
+    ["o2", "o3", "", "muted"],
+    ["n1", "n2", "", "primary"],
+    ["n2", "n3", "", "primary"]
+  ]
+}

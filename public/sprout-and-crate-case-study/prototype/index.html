@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sprout &amp; Crate — iOS Onboarding Prototype (393×852 pt)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./vendor/gsap.min.js"></script>
+</head>
+<body>
+  <div class="studio-shell">
+    <!-- Desktop Screen Navigator & Design Rationale -->
+    <aside class="studio-sidebar" aria-label="Prototype Navigation">
+      <div class="studio-brand">
+        <div class="studio-brand-badge">
+          <svg width="20" height="20" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <path d="M32 18C32 10 39 5 46 6C46 13 40 19 32 18Z" fill="#EDF6F0"/>
+            <path d="M32 18C32 11 25 7 19 9C19 15 25 20 32 18Z" fill="#9EE2B9"/>
+            <circle cx="32" cy="38" r="19" fill="#F26419"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Sprout &amp; Crate</h1>
+          <p>iOS 393×852 pt · Bengaluru Edition</p>
+        </div>
+      </div>
+
+      <nav class="screen-nav" id="screenNav"></nav>
+
+      <div class="studio-meta" id="screenRationale">
+        <strong>01 · Branded Splash</strong>
+        Warm Oat Cream canvas (`#FAF7F2`) with illuminated Pip sprout mark.
+      </div>
+
+      <div class="studio-controls">
+        <button class="studio-ctrl-btn" id="prevScreenBtn" type="button">← Prev</button>
+        <button class="studio-ctrl-btn" id="nextScreenBtn" type="button">Next →</button>
+        <button class="studio-ctrl-btn" id="resetFlowBtn" type="button">Reset</button>
+      </div>
+    </aside>
+
+    <!-- 393x852 iOS Device Stage -->
+    <main class="device-stage">
+      <div class="iphone-bezel">
+        <div class="iphone-viewport" id="iphoneViewport">
+          <!-- iOS Status Bar -->
+          <div class="ios-status-bar" id="statusBar">
+            <span class="status-time">9:41</span>
+            <div class="dynamic-island" aria-hidden="true"></div>
+            <div class="status-icons" aria-hidden="true">
+              <!-- Signal -->
+              <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor">
+                <rect x="0" y="7" width="3" height="4" rx="1"/>
+                <rect x="4.5" y="5" width="3" height="6" rx="1"/>
+                <rect x="9" y="2.5" width="3" height="8.5" rx="1"/>
+                <rect x="13.5" y="0" width="3" height="11" rx="1"/>
+              </svg>
+              <!-- Wifi -->
+              <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor">
+                <path d="M7.5 2.4C10.1 2.4 12.5 3.4 14.3 5.1L15.4 3.9C13.3 1.9 10.5.7 7.5.7S1.7 1.9-.4 3.9L.7 5.1C2.5 3.4 4.9 2.4 7.5 2.4zm0 3.4c1.6 0 3.1.6 4.2 1.7l1.1-1.1C11.4 5 9.5 4.2 7.5 4.2S3.6 5 2.2 6.4l1.1 1.1c1.1-1.1 2.6-1.7 4.2-1.7zm0 3.2a1.4 1.4 0 100 2.8 1.4 1.4 0 000-2.8z"/>
+              </svg>
+              <!-- Battery -->
+              <svg width="25" height="12" viewBox="0 0 25 12" fill="none">
+                <rect x="0.75" y="0.75" width="21" height="10.5" rx="3" stroke="currentColor" stroke-width="1.2" opacity="0.45"/>
+                <rect x="2.2" y="2.2" width="18" height="7.6" rx="1.6" fill="currentColor"/>
+                <path d="M23 4v4a1.5 1.5 0 000-4z" fill="currentColor" opacity="0.45"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Dynamic Screen Mount -->
+          <div id="screensMount"></div>
+
+          <!-- Home Indicator -->
+          <div class="ios-home-indicator" id="homeIndicator"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

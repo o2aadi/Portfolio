@@ -1,0 +1,4019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IRCTC Tatkal Smart Booking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+:root {
+  /* Brand & Accent */
+  --color-primary-dark: #162456;
+  --color-primary: #1e3a8a;
+  --color-primary-hover: #1d4ed8;
+  --color-primary-tint: #eff6ff;
+  --color-on-primary: #ffffff;
+
+  --color-accent-dark: #9a3412;
+  --color-accent: #c2410c;
+  --color-accent-hover: #b43c00;
+  --color-accent-muted: #fff7ed;
+  --color-on-accent: #ffffff;
+  --tatkal-gradient: linear-gradient(135deg, #b43c00, #c2410c);
+
+  /* Neutrals & Surfaces */
+  --color-bg-page: #eef3f9;
+  --color-bg-surface: #ffffff;
+  --color-bg-subtle: #f8fafc;
+  --color-bg-muted: #e2e8f0;
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #475569;
+  --color-text-muted: #64748b;
+  --color-text-on-dark: #f8fafc;
+  --color-text-on-dark-muted: #cbd5e1;
+  --color-border: #cbd5e1;
+  --color-border-subtle: #e2e8f0;
+  --color-border-strong: #94a3b8;
+
+  /* Semantic Status (4.5:1+ AA pairs) */
+  --color-success: #15803d;
+  --color-success-hover: #166534;
+  --color-success-muted: #f0fdf4;
+  --color-success-border: #86efac;
+  --color-on-success: #ffffff;
+
+  --color-danger: #dc2626;
+  --color-danger-text: #b91c1c;
+  --color-danger-hover: #b91c1c;
+  --color-danger-muted: #fef2f2;
+  --color-danger-border: #fca5a5;
+  --color-on-danger: #ffffff;
+
+  --color-warning-text: #92400e;
+  --color-warning-muted: #fffbeb;
+  --color-warning-border: #fcd34d;
+
+  --color-info-text: #1e40af;
+  --color-info-muted: #eff6ff;
+  --color-info-border: #bfdbfe;
+
+  /* Simulation Bar & Advisory */
+  --sim-bar-bg: #0f172a;
+  --sim-bar-btn: #334155;
+  --sim-bar-btn-hover: #475569;
+  --sim-bar-active: #22d3ee;
+  --sim-bar-on-active: #0f172a;
+  --advisory-bg: #fef3c7;
+  --advisory-text: #422006;
+
+  /* Focus Ring (Astryx-aligned) */
+  --focus-outline-width: 2px;
+  --focus-outline-style: solid;
+  --focus-outline-color: #1d4ed8;
+  --focus-outline-offset: 3px;
+
+  /* Elevation */
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+  --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.14);
+  --shadow-xl: 0 20px 48px rgba(15, 23, 42, 0.22);
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-full: 9999px;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  /* Control Sizes */
+  --size-element-sm: 32px;
+  --size-element-md: 40px;
+  --size-element-lg: 44px;
+
+  /* Motion */
+  --duration-fast: 175ms;
+  --duration-medium: 300ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --transition-fast: var(--duration-fast) var(--ease-standard);
+
+  /* Typography */
+  --font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --max-width: 1100px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-family);
+  font-size: 16px;
+  line-height: 1.5;
+  background: var(--color-bg-page);
+  color: var(--color-text-primary);
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: var(--space-2);
+  background: var(--color-primary-dark);
+  color: var(--color-on-primary);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  z-index: 2500;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: var(--space-4);
+  outline: var(--focus-outline-width) var(--focus-outline-style) var(--sim-bar-active);
+  outline-offset: 2px;
+}
+
+:where(button, a, input, select, [tabindex]):focus-visible {
+  outline: var(--focus-outline-width) var(--focus-outline-style) var(--focus-outline-color);
+  outline-offset: var(--focus-outline-offset);
+}
+
+#sim-bar :where(button):focus-visible,
+#main-header :where(button, a):focus-visible {
+  outline-color: var(--sim-bar-active);
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--space-4);
+}
+
+/* Sticky Top Chrome Stack (prevents fixed-bar overlap at any viewport width) */
+.top-chrome {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Sim Bar */
+#sim-bar {
+  background: var(--sim-bar-bg);
+  color: var(--color-text-on-dark);
+  padding: var(--space-2) 0;
+}
+
+.sim-bar-content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--space-4);
+  gap: var(--space-2);
+  font-size: 13px;
+}
+
+.sim-scenarios, .sim-controls, .sim-status {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.sim-group-label {
+  color: var(--color-text-on-dark-muted);
+  font-weight: 700;
+}
+
+.sim-btn {
+  background: var(--sim-bar-btn);
+  border: 1px solid transparent;
+  color: var(--color-text-on-dark);
+  min-height: 34px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition-fast), transform var(--transition-fast);
+}
+
+.sim-btn:hover {
+  background: var(--sim-bar-btn-hover);
+}
+
+.sim-btn.active {
+  background: var(--sim-bar-active);
+  color: var(--sim-bar-on-active);
+  font-weight: 700;
+}
+
+.sim-status {
+  color: var(--color-text-on-dark-muted);
+  font-weight: 600;
+}
+
+.btn-danger {
+  background: var(--color-danger);
+  color: var(--color-on-danger);
+}
+
+.btn-danger:hover {
+  background: var(--color-danger-hover);
+}
+
+/* Advisory Bar */
+#advisory-bar {
+  background: var(--advisory-bg);
+  color: var(--advisory-text);
+  padding: 6px 0;
+  font-size: 14px;
+  font-weight: 700;
+  border-bottom: 1px solid var(--color-warning-border);
+}
+
+.advisory-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+#advisory-clock {
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+/* Header */
+#main-header {
+  background: linear-gradient(90deg, var(--color-primary-dark), var(--color-primary));
+  color: var(--color-on-primary);
+  padding: 10px 0;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.brand-wordmark {
+  font-size: 24px;
+  letter-spacing: 0.04em;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.beta-badge {
+  background: var(--color-danger);
+  color: var(--color-on-danger);
+  padding: 3px 9px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.pill {
+  border-radius: var(--radius-full);
+}
+
+.header-nav {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.nav-btn {
+  background: transparent;
+  color: var(--color-on-primary);
+  min-height: var(--size-element-md);
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  transform: none;
+  box-shadow: none;
+}
+
+/* Global Components */
+main#app-content {
+  flex: 1;
+  outline: none;
+}
+
+.card {
+  background: var(--color-bg-surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--color-border-subtle);
+  padding: var(--space-5);
+  margin-bottom: var(--space-4);
+}
+
+button {
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  min-height: var(--size-element-lg);
+  padding: 10px var(--space-4);
+  transition: background var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+button:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+}
+
+.btn-secondary {
+  background: var(--color-bg-surface);
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--color-primary-tint);
+}
+
+.btn-orange {
+  background: var(--tatkal-gradient);
+  color: var(--color-on-accent);
+}
+
+.btn-orange:hover:not(:disabled) {
+  background: var(--color-accent-dark);
+  box-shadow: 0 4px 14px rgba(180, 60, 0, 0.32);
+}
+
+.btn-success {
+  background: var(--color-success);
+  color: var(--color-on-success);
+}
+
+.btn-success:hover:not(:disabled) {
+  background: var(--color-success-hover);
+}
+
+.btn-block {
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  font-size: 16px;
+}
+
+.btn-text {
+  background: transparent;
+  color: var(--color-primary);
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 10px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.btn-text:hover:not(:disabled) {
+  transform: none;
+  box-shadow: none;
+  background: var(--color-primary-tint);
+  color: var(--color-primary-hover);
+}
+
+.btn-sm {
+  min-height: 36px;
+  padding: 6px 14px;
+  font-size: 13px;
+}
+
+.icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.icon-sm {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.icon-lg {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+}
+
+/* Form Controls */
+input, select {
+  width: 100%;
+  min-height: var(--size-element-lg);
+  padding: 10px 12px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 16px;
+  color: var(--color-text-primary);
+  background: var(--color-bg-surface);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+input:focus, select:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+}
+
+input[aria-invalid="true"], select[aria-invalid="true"] {
+  border-color: var(--color-danger);
+  background: var(--color-danger-muted);
+}
+
+input[readonly] {
+  background: var(--color-bg-subtle);
+  color: var(--color-text-secondary);
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.field-label {
+  font-weight: 700;
+  color: var(--color-text-primary);
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.required-mark {
+  color: var(--color-danger-text);
+}
+
+.field-hint {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.field-error {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-danger-text);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.form-group {
+  margin-bottom: var(--space-3);
+}
+
+.form-group-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+  align-items: end;
+}
+
+.form-group-row.with-swap {
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+}
+
+.swap-icon {
+  min-width: 44px;
+  min-height: 44px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--color-primary-tint);
+  color: var(--color-primary);
+  border: 1px solid var(--color-info-border);
+  justify-self: center;
+}
+
+.swap-icon:hover:not(:disabled) {
+  background: var(--color-info-border);
+}
+
+.hint-box {
+  background: var(--color-accent-muted);
+  color: var(--color-accent-dark);
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  margin-bottom: var(--space-3);
+  border-left: 4px solid var(--color-accent);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.info-box {
+  background: var(--color-info-muted);
+  color: var(--color-info-text);
+  border: 1px solid var(--color-info-border);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.success-banner {
+  background: var(--color-success-muted);
+  color: var(--color-success);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  border: 1px solid var(--color-success-border);
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+/* Utilities */
+.font-weight-bold { font-weight: 700; }
+.border-top { border-top: 1px solid var(--color-border-subtle); }
+.pt-2 { padding-top: var(--space-2); }
+.mt-2 { margin-top: var(--space-2); }
+.mt-3 { margin-top: var(--space-3); }
+.mt-4 { margin-top: var(--space-4); }
+.mb-2 { margin-bottom: var(--space-2); }
+.mb-3 { margin-bottom: var(--space-3); }
+.mx-auto { margin-left: auto; margin-right: auto; }
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-secondary { color: var(--color-text-secondary); }
+.text-success { color: var(--color-success); }
+.text-danger { color: var(--color-danger-text); }
+.text-sm { font-size: 14px; }
+.ml-2 { margin-left: var(--space-2); }
+.is-hidden { display: none !important; }
+
+/* Screens */
+.screen {
+  display: none;
+  padding: var(--space-4) 0 var(--space-8);
+}
+
+.screen.active {
+  display: block;
+  animation: fadeIn var(--duration-medium) var(--ease-standard);
+}
+
+/* Home */
+#home-hero {
+  position: relative;
+  padding: var(--space-8) 0;
+  min-height: 480px;
+  display: flex;
+  align-items: center;
+  margin-top: calc(var(--space-4) * -1);
+  margin-bottom: var(--space-6);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-primary-dark);
+  background-size: cover;
+  background-position: center;
+  z-index: 0;
+}
+
+.hero-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(95deg, rgba(15, 23, 42, 0.86) 0%, rgba(22, 36, 86, 0.62) 55%, rgba(15, 23, 42, 0.25) 100%);
+}
+
+#home-hero .container {
+  position: relative;
+  z-index: 1;
+}
+
+.search-card {
+  max-width: 520px;
+  margin: 0;
+}
+
+.search-card h1 {
+  margin-bottom: var(--space-4);
+  color: var(--color-primary-dark);
+  font-size: 26px;
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+.quick-links {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  flex-wrap: wrap;
+}
+
+/* Results */
+#results-search-bar {
+  background: var(--color-primary-dark);
+  color: var(--color-on-primary);
+  padding: var(--space-3) 0;
+  margin-top: calc(var(--space-4) * -1);
+  margin-bottom: var(--space-4);
+}
+
+.results-header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+#results-route {
+  font-weight: 700;
+  font-size: 16px;
+}
+
+#results-date-tabs {
+  display: flex;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.date-tab {
+  background: var(--color-bg-surface);
+  min-height: var(--size-element-lg);
+  padding: 8px var(--space-4);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  white-space: nowrap;
+  border: 1px solid var(--color-border);
+  font-weight: 700;
+  color: var(--color-text-secondary);
+  box-shadow: var(--shadow-sm);
+}
+
+.date-tab:hover:not(.active) {
+  background: var(--color-bg-subtle);
+  color: var(--color-text-primary);
+}
+
+.date-tab.active {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  border-color: var(--color-primary);
+}
+
+.action-banner {
+  background: var(--color-accent-muted);
+  border-left: 4px solid var(--color-accent);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.action-banner h2 {
+  color: var(--color-accent-dark);
+  margin-bottom: 4px;
+  font-size: 18px;
+}
+
+.action-banner p {
+  color: var(--color-text-primary);
+  font-size: 14px;
+}
+
+/* Sticky Tray */
+.sticky-tray {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--color-bg-surface);
+  z-index: 950;
+  box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.14);
+  border-top: 2px solid var(--color-border-subtle);
+  margin: 0;
+  border-radius: 16px 16px 0 0;
+  padding: var(--space-4);
+}
+
+.tray-content {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.tray-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.tray-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.tray-preferences {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.pref-tag {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  padding: 4px 6px 4px 12px;
+  border-radius: var(--radius-full);
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 700;
+  max-width: 100%;
+}
+
+.pref-tag-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.remove-pref {
+  cursor: pointer;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.22);
+  color: var(--color-on-primary);
+  border-radius: 50%;
+  min-width: 28px;
+  min-height: 28px;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.remove-pref:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.36);
+  transform: none;
+  box-shadow: none;
+}
+
+.checkbox-group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  cursor: pointer;
+}
+
+.checkbox-group input {
+  width: 22px;
+  height: 22px;
+  min-height: 22px;
+  flex: 0 0 22px;
+  cursor: pointer;
+}
+
+.checkbox-group label {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+
+/* Train Cards */
+.train-card {
+  background: var(--color-bg-surface);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  margin-bottom: var(--space-4);
+  border: 1px solid var(--color-border-subtle);
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.train-card.selected-train {
+  border: 2px solid var(--color-accent);
+  box-shadow: var(--shadow-md);
+}
+
+.train-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.train-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.train-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-primary-dark);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.train-meta-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.selected-badge {
+  background: var(--color-accent-muted);
+  color: var(--color-accent-dark);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-full);
+  padding: 2px 9px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.demand-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.demand-high {
+  background: var(--color-danger-muted);
+  color: var(--color-danger-text);
+  border: 1px solid var(--color-danger-border);
+}
+
+.demand-medium {
+  background: var(--color-warning-muted);
+  color: var(--color-warning-text);
+  border: 1px solid var(--color-warning-border);
+}
+
+.demand-low {
+  background: var(--color-success-muted);
+  color: var(--color-success);
+  border: 1px solid var(--color-success-border);
+}
+
+.train-timings {
+  font-size: 15px;
+  color: var(--color-text-primary);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.run-days {
+  display: inline-flex;
+  gap: 3px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.run-day {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-primary-tint);
+  color: var(--color-primary-dark);
+}
+
+.run-day.off {
+  background: var(--color-bg-subtle);
+  color: var(--color-text-muted);
+  opacity: 0.65;
+}
+
+.train-classes {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.class-pill {
+  min-width: 78px;
+  min-height: var(--size-element-lg);
+  padding: 7px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  background: var(--color-bg-subtle);
+  color: var(--color-text-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.class-pill:not(.selected):hover:not(:disabled) {
+  background: var(--color-primary-tint);
+  color: var(--color-primary-dark);
+  border-color: var(--color-primary);
+}
+
+.class-pill.selected {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  border-color: var(--color-primary-dark);
+}
+
+.class-pill.selected:hover:not(:disabled) {
+  background: var(--color-primary-dark);
+  color: var(--color-on-primary);
+  border-color: var(--color-primary-dark);
+}
+
+.class-pill-fare {
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.class-pill-rank {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  border-radius: var(--radius-full);
+  padding: 1px 6px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.72);
+  z-index: 2000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: var(--space-4);
+  backdrop-filter: blur(4px);
+}
+
+.modal-card {
+  background: var(--color-bg-surface);
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-width: 480px;
+  box-shadow: var(--shadow-xl);
+  position: relative;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.modal-header h2 {
+  color: var(--color-primary-dark);
+  font-size: 21px;
+}
+
+.modal-close-btn {
+  background: var(--color-bg-subtle);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
+  min-width: 40px;
+  min-height: 40px;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: var(--radius-full);
+  font-size: 20px;
+  line-height: 1;
+}
+
+/* Draft Wizard */
+#draft-header-banner {
+  background: var(--tatkal-gradient);
+  color: var(--color-on-accent);
+  padding: var(--space-3) 0;
+  font-size: 20px;
+  font-weight: 700;
+  text-align: center;
+  margin: calc(var(--space-4) * -1) 0 var(--space-4);
+  box-shadow: var(--shadow-sm);
+}
+
+.step-indicator {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) var(--space-6);
+  margin-bottom: var(--space-4);
+  gap: var(--space-2);
+}
+
+.step-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: 0 0 auto;
+}
+
+.step-btn {
+  background: transparent;
+  padding: 4px 6px;
+  min-height: 44px;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+}
+
+.step-btn:hover:not(:disabled) {
+  background: var(--color-bg-subtle);
+  transform: none;
+  box-shadow: none;
+}
+
+.step-dot {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--color-bg-subtle);
+  color: var(--color-text-secondary);
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 700;
+  border: 2px solid var(--color-border);
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+.step-item.active .step-dot {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  border-color: var(--color-primary);
+}
+
+.step-item.active .step-label {
+  color: var(--color-primary-dark);
+}
+
+.step-item.completed .step-dot {
+  background: var(--color-success);
+  color: var(--color-on-success);
+  border-color: var(--color-success);
+}
+
+.step-line {
+  flex: 1;
+  height: 2px;
+  background: var(--color-border);
+  min-width: 16px;
+}
+
+.step-line.completed {
+  background: var(--color-success);
+}
+
+.draft-step {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.draft-step h2 {
+  margin-bottom: var(--space-3);
+  color: var(--color-primary-dark);
+  font-size: 20px;
+  border-bottom: 1px solid var(--color-border-subtle);
+  padding-bottom: var(--space-2);
+}
+
+.passenger-form {
+  border: 1px solid var(--color-border);
+  padding: var(--space-4);
+  border-radius: var(--radius-sm);
+  margin-bottom: var(--space-3);
+  background: var(--color-bg-subtle);
+}
+
+.passenger-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-3);
+  gap: var(--space-2);
+}
+
+.passenger-header h3 {
+  color: var(--color-primary-dark);
+  font-size: 16px;
+}
+
+.remove-passenger {
+  background: var(--color-danger-muted);
+  color: var(--color-danger-text);
+  border: 1px solid var(--color-danger-border);
+  min-height: 36px;
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+.remove-passenger:hover:not(:disabled) {
+  background: var(--color-danger-border);
+}
+
+.wizard-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  margin-top: var(--space-4);
+}
+
+.radio-label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 16px;
+  color: var(--color-text-primary);
+  min-height: 44px;
+}
+
+.radio-label input {
+  width: 20px;
+  height: 20px;
+  min-height: 20px;
+  cursor: pointer;
+}
+
+.payment-subfields {
+  margin-left: 28px;
+  margin-top: var(--space-1);
+  margin-bottom: var(--space-4);
+}
+
+.review-section {
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--color-border-subtle);
+  font-size: 15px;
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: var(--space-2);
+}
+
+.review-section:last-of-type {
+  border-bottom: none;
+}
+
+.review-section strong {
+  color: var(--color-text-secondary);
+}
+
+/* Locked */
+.checklist {
+  max-width: 380px;
+  text-align: left;
+  padding: var(--space-5);
+}
+
+.checklist-item {
+  margin-bottom: var(--space-3);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: 16px;
+}
+
+.checklist-item:last-child {
+  margin-bottom: 0;
+}
+
+.check-icon {
+  color: var(--color-on-success);
+  background: var(--color-success);
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.timer-display {
+  font-size: 32px;
+  font-weight: 700;
+  background: var(--color-bg-surface);
+  display: inline-block;
+  padding: var(--space-3) var(--space-6);
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-sm);
+  border: 2px solid var(--color-border);
+  color: var(--color-primary-dark);
+  letter-spacing: 0.03em;
+}
+
+.locked-summary {
+  max-width: 480px;
+  margin: var(--space-4) auto 0;
+}
+
+/* Allocation */
+#allocation-steps {
+  max-width: 520px;
+  padding: var(--space-4);
+  background: var(--color-bg-surface);
+}
+
+.allocation-step {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-subtle);
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: 15px;
+  border: 1px solid var(--color-border-subtle);
+}
+
+.allocation-step.checking {
+  border-left: 4px solid var(--color-primary);
+  background: var(--color-info-muted);
+}
+
+.alloc-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+}
+
+.alloc-status-success {
+  background: var(--color-success-muted);
+  color: var(--color-success);
+}
+
+.alloc-status-fail {
+  background: var(--color-danger-muted);
+  color: var(--color-danger-text);
+}
+
+.alloc-status-queue {
+  background: var(--color-warning-muted);
+  color: var(--color-warning-text);
+}
+
+.final-result {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--color-success);
+  margin-top: var(--space-4);
+}
+
+.allocation-success-graphic {
+  width: 96px;
+  height: 96px;
+  margin: var(--space-6) auto var(--space-3);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--color-success-muted);
+  border: 6px solid var(--color-success-border);
+  color: var(--color-success);
+}
+
+/* Payment */
+.payment-details {
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+#payment-train-info {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--color-primary-dark);
+  text-align: center;
+  border-bottom: 1px dashed var(--color-border);
+  padding-bottom: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.fare-timer-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  background: var(--color-bg-subtle);
+  padding: var(--space-4);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border-subtle);
+}
+
+#payment-fare {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.timer-box {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-primary-dark);
+  background: var(--color-bg-muted);
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+}
+
+.timer-box.timer-urgent {
+  color: var(--color-danger-text);
+  background: var(--color-danger-muted);
+  border: 1px solid var(--color-danger-border);
+}
+
+.large-amount {
+  font-size: 38px;
+  font-weight: 700;
+  display: block;
+  margin: var(--space-4) 0;
+  color: var(--color-primary-dark);
+}
+
+#payment-processing {
+  font-weight: 700;
+  color: var(--color-primary);
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.fail-graphic {
+  width: 84px;
+  height: 84px;
+  margin: 0 auto var(--space-4);
+  border-radius: 50%;
+  background: var(--color-danger-muted);
+  border: 4px solid var(--color-danger-border);
+  color: var(--color-danger-text);
+  display: grid;
+  place-items: center;
+}
+
+/* Queue */
+.large-circle {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: var(--color-primary-dark);
+  color: var(--color-on-primary);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 46px;
+  font-weight: 700;
+  box-shadow: var(--shadow-md);
+  border: 4px solid var(--color-primary);
+}
+
+.queue-progress-track {
+  max-width: 450px;
+  height: 10px;
+  background: var(--color-bg-muted);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  margin: var(--space-3) auto 0;
+}
+
+.queue-progress-fill {
+  height: 100%;
+  width: 15%;
+  background: var(--color-primary);
+  border-radius: var(--radius-full);
+  transition: width var(--duration-medium) var(--ease-standard);
+}
+
+#queue-list, #queue-message {
+  max-width: 480px;
+}
+
+.queue-entry {
+  padding: var(--space-3);
+  border-bottom: 1px solid var(--color-border-subtle);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.queue-entry.you {
+  font-weight: 700;
+  color: var(--color-primary-dark);
+  background: var(--color-info-muted);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-info-border);
+}
+
+/* Confirmation */
+.ticket-card {
+  max-width: 680px;
+  margin: 0 auto;
+  border-top: 6px solid var(--color-primary-dark);
+}
+
+.ticket-card h2 {
+  color: var(--color-primary-dark);
+  font-size: 22px;
+}
+
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: var(--space-3);
+}
+
+.table th, .table td {
+  padding: var(--space-3) var(--space-2);
+  text-align: left;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.table th {
+  color: var(--color-text-secondary);
+  font-weight: 700;
+  background: var(--color-bg-subtle);
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.table td {
+  font-size: 15px;
+}
+
+.action-buttons {
+  display: flex;
+  gap: var(--space-3);
+  justify-content: center;
+  margin-top: var(--space-5);
+  flex-wrap: wrap;
+}
+
+/* Toast Notification */
+#app-toast {
+  position: fixed;
+  right: var(--space-4);
+  bottom: var(--space-4);
+  z-index: 2100;
+  background: var(--sim-bar-bg);
+  color: var(--color-text-on-dark);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  font-size: 14px;
+  font-weight: 700;
+  max-width: min(380px, calc(100vw - 32px));
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity var(--duration-fast) var(--ease-standard), transform var(--duration-fast) var(--ease-standard);
+}
+
+#app-toast.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* Footer */
+#main-footer {
+  background: var(--color-primary-dark);
+  color: var(--color-text-on-dark-muted);
+  padding: var(--space-6) 0;
+  margin-top: auto;
+  font-size: 14px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 760px) {
+  .top-chrome {
+    position: static;
+  }
+
+  #main-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+
+  .sim-bar-content {
+    padding: 0 var(--space-3);
+    font-size: 12px;
+  }
+
+  .sim-status {
+    order: -1;
+    width: 100%;
+  }
+
+  .sim-btn {
+    min-height: 36px;
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+
+  .advisory-content {
+    font-size: 12px;
+  }
+
+  .sticky-tray {
+    padding: var(--space-3) var(--space-3);
+  }
+
+  .tray-content {
+    gap: var(--space-2);
+  }
+
+  .tray-preferences {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+
+  .pref-tag {
+    font-size: 12px;
+    padding: 3px 6px 3px 10px;
+    flex: 0 0 auto;
+  }
+
+  .checkbox-group label {
+    font-size: 12px;
+    line-height: 1.35;
+  }
+
+  .brand-wordmark {
+    font-size: 20px;
+  }
+
+  .header-nav .nav-hide-sm {
+    display: none;
+  }
+
+  #home-hero {
+    min-height: 540px;
+    padding: var(--space-6) 0;
+    align-items: flex-end;
+  }
+
+  .search-card {
+    padding: var(--space-4);
+  }
+
+  .search-card h1 {
+    font-size: 22px;
+  }
+
+  .form-group-row,
+  .form-group-row.with-swap {
+    grid-template-columns: 1fr;
+  }
+
+  .swap-icon {
+    transform: rotate(90deg);
+  }
+
+  .step-indicator {
+    padding: var(--space-3);
+  }
+
+  .step-label {
+    display: none;
+  }
+
+  .payment-subfields {
+    margin-left: 0;
+  }
+
+  .review-section {
+    grid-template-columns: 1fr;
+  }
+
+  .wizard-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .action-buttons {
+    flex-direction: column;
+  }
+
+  .action-buttons button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Case Study Embed Overrides (Real Prototype Components) */
+body.is-case-embed {
+  min-height: 0;
+  padding: 16px 0 20px;
+  background: var(--color-bg-page);
+}
+
+body.is-case-embed .top-chrome,
+body.is-case-embed .skip-link,
+body.is-case-embed footer,
+body.is-case-embed #results-search-bar,
+body.is-case-embed #results-open-banner,
+body.is-case-embed #results-date-tabs,
+body.is-case-embed #btn-back-to-results,
+body.is-case-embed #btn-cancel-draft,
+body.is-case-embed #btn-exit-queue,
+body.is-case-embed #btn-book-again,
+body.is-case-embed #btn-try-again,
+body.is-case-embed #btn-retry-flow,
+body.is-case-embed #btn-download {
+  display: none !important;
+}
+
+body.is-case-embed #results-train-list > .train-card:nth-child(n+4) {
+  display: none;
+}
+
+body.is-case-embed #results-list-container {
+  padding-bottom: 0 !important;
+}
+
+body.is-case-embed #preferences-tray {
+  position: static !important;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  margin: 16px auto 0;
+  width: calc(100% - 32px);
+  max-width: var(--max-width);
+}
+
+body.is-case-embed .selected-badge,
+body.is-case-embed .run-day,
+body.is-case-embed .demand-badge,
+body.is-case-embed .class-pill-rank,
+body.is-case-embed .alloc-status-pill,
+body.is-case-embed .text-sm {
+  font-size: 12px !important;
+}
+  </style>
+</head>
+<body>
+  <a href="#app-content" class="skip-link">Skip to main content</a>
+
+  <div class="top-chrome">
+    <!-- Simulation Control Bar -->
+    <div id="sim-bar" role="region" aria-label="Prototype simulation controls">
+      <div class="sim-bar-content">
+        <div class="sim-scenarios">
+          <span class="sim-group-label">Scenarios:</span>
+          <button type="button" id="btn-scenario-happy" class="sim-btn active" aria-pressed="true">Happy Path</button>
+          <button type="button" id="btn-scenario-waterfall" class="sim-btn" aria-pressed="false">Waterfall</button>
+          <button type="button" id="btn-scenario-fail" class="sim-btn" aria-pressed="false">Payment Fails</button>
+          <button type="button" id="btn-scenario-queue" class="sim-btn" aria-pressed="false">Queue Position</button>
+          <button type="button" id="btn-scenario-queuefail" class="sim-btn" aria-pressed="false">Queue Ticket Not Secured</button>
+        </div>
+        <div class="sim-controls">
+          <span class="sim-group-label">Speed:</span>
+          <button type="button" id="btn-speed-1" class="sim-btn active" aria-pressed="true">1x</button>
+          <button type="button" id="btn-speed-5" class="sim-btn" aria-pressed="false">5x</button>
+          <button type="button" id="btn-speed-skip" class="sim-btn" aria-pressed="false">Skip</button>
+          <button type="button" id="btn-reset" class="sim-btn btn-danger">Reset</button>
+        </div>
+        <div class="sim-status" aria-live="polite">
+          <span id="sim-current-scenario">Scenario: Happy Path</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Advisory Bar -->
+    <div id="advisory-bar">
+      <div class="container advisory-content">
+        <span>Travel Advisory: Please check destination guidelines before travel.</span>
+        <span id="advisory-clock" class="tabular-nums" aria-label="Current time">18:45:17</span>
+      </div>
+    </div>
+
+    <!-- Main Header -->
+    <header id="main-header">
+      <div class="container header-content">
+        <div class="logo-area">
+          <span class="beta-badge pill">BETA Version</span>
+          <span class="brand-wordmark">IRCTC</span>
+        </div>
+        <nav class="header-nav" aria-label="Primary navigation">
+          <button type="button" id="nav-trains" class="nav-btn">TRAINS</button>
+          <button type="button" id="nav-tickets" class="nav-btn nav-hide-sm">TICKETS</button>
+          <button type="button" id="nav-tourism" class="nav-btn nav-hide-sm">TOURISM</button>
+          <button type="button" id="btn-login" class="btn-secondary btn-sm">LOGIN</button>
+        </nav>
+      </div>
+    </header>
+  </div>
+
+  <main id="app-content" tabindex="-1">
+    <!-- HOME SCREEN -->
+    <section id="screen-home" class="screen active" aria-label="Search trains">
+      <div id="home-hero">
+        <div class="hero-bg" style="background-image: url('./assets/hero-train.jpg');" aria-hidden="true"></div>
+        <div class="container">
+          <div class="search-card card">
+            <h1>Book Your Train Ticket</h1>
+            <div class="form-group-row with-swap">
+              <div class="field-group">
+                <label class="field-label" for="input-from">From Station <span class="required-mark" aria-hidden="true">*</span></label>
+                <input type="text" id="input-from" list="station-options" placeholder="e.g. New Delhi - NDLS" value="NEW DELHI - NDLS" autocomplete="off">
+                <div id="error-from" class="field-error is-hidden" role="alert"></div>
+              </div>
+              <button type="button" id="swap-stations" class="swap-icon" aria-label="Swap source and destination stations" title="Swap stations">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4"/>
+                </svg>
+              </button>
+              <div class="field-group">
+                <label class="field-label" for="input-to">To Station <span class="required-mark" aria-hidden="true">*</span></label>
+                <input type="text" id="input-to" list="station-options" placeholder="e.g. Mumbai Central - MMCT" value="MUMBAI CENTRAL - MMCT" autocomplete="off">
+                <div id="error-to" class="field-error is-hidden" role="alert"></div>
+              </div>
+              <datalist id="station-options"></datalist>
+            </div>
+            <div class="form-group-row">
+              <div class="field-group">
+                <label class="field-label" for="input-date">Journey Date <span class="required-mark" aria-hidden="true">*</span></label>
+                <input type="date" id="input-date" value="2026-08-28">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="select-quota">Quota</label>
+                <select id="select-quota">
+                  <option value="General">General</option>
+                  <option value="Tatkal" selected>Tatkal</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group field-group">
+              <label class="field-label" for="select-concession">Concession</label>
+              <select id="select-concession">
+                <option value="No Concession">No Concession</option>
+                <option value="Divyangjan">Divyangjan Concession</option>
+                <option value="Senior Citizen">Senior Citizen (Disabled for Tatkal)</option>
+              </select>
+            </div>
+            <div id="tatkal-hint" class="hint-box">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+              </svg>
+              <div>
+                <strong>Tatkal Smart Booking Available!</strong> Lock up to 3 backup train &amp; class preferences beforehand and relax.
+              </div>
+            </div>
+            <button type="button" id="btn-search" class="btn-orange btn-block">Search Trains</button>
+            <div class="quick-links">
+              <button type="button" id="btn-pnr" class="btn-text">Check PNR Status</button>
+              <button type="button" id="btn-track" class="btn-text">Track Your Train</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTS SCREEN -->
+    <section id="screen-results" class="screen" aria-label="Train search results">
+      <div id="results-search-bar">
+        <div class="container results-header-content">
+          <span id="results-route">New Delhi (NDLS) → Mumbai Central (MMCT)</span>
+          <button type="button" id="btn-modify-search" class="btn-secondary btn-sm">Modify Search</button>
+        </div>
+      </div>
+
+      <div class="container text-center mb-3">
+        <div id="results-open-banner" class="success-banner card">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          <span id="results-open-banner-text">Tatkal booking is currently open for travel on 28 Aug 2026.</span>
+        </div>
+      </div>
+
+      <div id="results-date-tabs" class="container" role="group" aria-label="Travel date">
+        <button type="button" class="date-tab active" data-date="2026-08-28" aria-pressed="true">Tomorrow, 28 Aug</button>
+        <button type="button" class="date-tab" data-date="2026-08-29" aria-pressed="false">29 Aug</button>
+        <button type="button" class="date-tab" data-date="2026-08-30" aria-pressed="false">30 Aug</button>
+      </div>
+
+      <div id="results-list-container" class="container">
+        <div class="action-banner card">
+          <div>
+            <h2>Tatkal Window Opens at 10:00 AM</h2>
+            <p>Select up to 3 train &amp; class preferences in priority order. If your 1st fails, we automatically fall back to your 2nd and 3rd.</p>
+          </div>
+        </div>
+
+        <div id="results-train-list"></div>
+      </div>
+
+      <!-- Sticky Tray -->
+      <div id="preferences-tray" class="sticky-tray is-hidden" role="region" aria-label="Selected train preferences">
+        <div class="tray-content">
+          <div class="tray-header">
+            <span id="tray-count-status" class="tray-title" role="status" aria-live="polite">0 of 3 preferences selected</span>
+            <button type="button" id="btn-clear-prefs" class="btn-text btn-sm">Clear all</button>
+          </div>
+          <div class="tray-preferences" id="tray-preferences-list"></div>
+          <div class="tray-actions">
+            <div class="form-group checkbox-group mb-2">
+              <input type="checkbox" id="flex-booking-checkbox">
+              <label for="flex-booking-checkbox">Flexible Booking: Book a seat in any equivalent train if all 3 preferences are unavailable</label>
+            </div>
+            <button type="button" id="btn-proceed-passengers" class="btn-orange btn-block" disabled>Add Passenger Details →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DRAFT SCREEN -->
+    <section id="screen-draft" class="screen" aria-label="Tatkal smart booking draft">
+      <div id="draft-header-banner">
+        <div class="container">Tatkal Smart Booking Draft</div>
+      </div>
+      <div class="container">
+        <nav aria-label="Booking draft steps">
+          <ol id="draft-step-indicator" class="step-indicator card">
+            <li class="step-item active" data-step="1">
+              <button type="button" class="step-btn" data-jump-step="1" aria-current="step">
+                <span class="step-dot">1</span>
+                <span class="step-label">Passengers</span>
+              </button>
+            </li>
+            <li class="step-line" aria-hidden="true"></li>
+            <li class="step-item" data-step="2">
+              <button type="button" class="step-btn" data-jump-step="2" disabled>
+                <span class="step-dot">2</span>
+                <span class="step-label">Payment</span>
+              </button>
+            </li>
+            <li class="step-line" aria-hidden="true"></li>
+            <li class="step-item" data-step="3">
+              <button type="button" class="step-btn" data-jump-step="3" disabled>
+                <span class="step-dot">3</span>
+                <span class="step-label">Review</span>
+              </button>
+            </li>
+          </ol>
+        </nav>
+
+        <div id="draft-step-1" class="draft-step card">
+          <h2>Step 1: Passengers</h2>
+          <button type="button" id="btn-back-to-results" class="btn-text mb-3">← Back to train selection</button>
+          <div id="passenger-error-summary" class="info-box is-hidden mb-3" role="alert" tabindex="-1"></div>
+          <div id="passenger-list"></div>
+          <div class="wizard-actions">
+            <button type="button" id="btn-add-passenger" class="btn-secondary">+ Add Passenger (Max 4)</button>
+            <button type="button" id="btn-passenger-next" class="btn-primary">Next: Payment →</button>
+          </div>
+        </div>
+
+        <div id="draft-step-2" class="draft-step card is-hidden">
+          <h2>Step 2: Payment Method</h2>
+          <button type="button" id="btn-back-to-passengers" class="btn-text mb-3">← Back to passenger details</button>
+          <div class="payment-options">
+            <label class="radio-label" for="radio-upi">
+              <input type="radio" id="radio-upi" name="payment-method" value="upi" checked>
+              UPI (Recommended)
+            </label>
+            <div id="upi-fields" class="payment-subfields field-group">
+              <label class="field-label" for="input-upi-id">UPI ID <span class="required-mark" aria-hidden="true">*</span></label>
+              <input type="text" id="input-upi-id" value="varunmaya@okaxis" placeholder="name@bank" autocomplete="off">
+              <span class="field-hint">Enter your VPA handle (for example, varunmaya@okaxis).</span>
+              <div id="error-upi-id" class="field-error is-hidden" role="alert"></div>
+            </div>
+
+            <label class="radio-label mt-2" for="radio-card">
+              <input type="radio" id="radio-card" name="payment-method" value="card">
+              Saved Credit / Debit Card
+            </label>
+            <div id="card-fields" class="payment-subfields field-group is-hidden">
+              <label class="field-label" for="input-card-display">Saved Card</label>
+              <input type="text" id="input-card-display" value="HDFC Visa ending in 4821" readonly>
+              <span class="field-hint">OTP / 3DS confirmation will trigger only after a seat is secured.</span>
+            </div>
+          </div>
+          <div id="payment-info-box" class="info-box">
+            Payment will only be deducted if a seat is secured. Your authorization prompt triggers automatically upon allocation.
+          </div>
+          <div class="wizard-actions">
+            <span></span>
+            <button type="button" id="btn-payment-next" class="btn-primary">Next: Review →</button>
+          </div>
+        </div>
+
+        <div id="draft-step-3" class="draft-step card is-hidden">
+          <h2>Step 3: Review Details</h2>
+          <button type="button" id="btn-back-to-payment" class="btn-text mb-3">← Back to payment method</button>
+          <div id="review-journey" class="review-section">
+            <strong>Journey:</strong> <span>New Delhi (NDLS) → Mumbai Central (MMCT) | 28 Aug 2026</span>
+          </div>
+          <div id="review-preferences" class="review-section">
+            <strong>Preferences:</strong> <span id="review-prefs-text">None</span>
+          </div>
+          <div id="review-passengers" class="review-section">
+            <strong>Passengers:</strong> <span id="review-pass-text">1</span>
+          </div>
+          <div id="review-payment" class="review-section">
+            <strong>Payment:</strong> <span>UPI (varunmaya@okaxis)</span>
+          </div>
+          <div id="review-fare-estimate" class="review-section">
+            <strong>Est. Fare:</strong> <span id="review-fare-text" class="tabular-nums">₹1,945</span>
+          </div>
+          <button type="button" id="btn-lock-draft" class="btn-orange btn-block mt-4">Finalize &amp; Lock Preferences</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOCKED SCREEN -->
+    <section id="screen-locked" class="screen" aria-label="Tatkal draft locked countdown">
+      <div class="container text-center">
+        <h1 id="lock-title">Your Tatkal Draft is Locked</h1>
+        <div id="lock-checklist" class="checklist card mx-auto mt-4">
+          <div class="checklist-item">
+            <span class="check-icon" aria-hidden="true">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            </span>
+            <span>Preferences saved</span>
+          </div>
+          <div class="checklist-item">
+            <span class="check-icon" aria-hidden="true">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            </span>
+            <span>Passengers validated</span>
+          </div>
+          <div class="checklist-item">
+            <span class="check-icon" aria-hidden="true">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            </span>
+            <span>Payment method ready</span>
+          </div>
+        </div>
+        <div id="lock-countdown" class="timer-display mt-4 tabular-nums" role="status" aria-live="polite">
+          Starts in <span id="lock-countdown-time">00:00:08</span>
+        </div>
+        <p id="lock-status" class="text-secondary mt-3">You don't need to do anything. We will automatically attempt booking when the window opens.</p>
+        <div id="lock-summary" class="info-box locked-summary text-left"></div>
+        <button type="button" id="btn-cancel-draft" class="btn-text mt-3">Edit or cancel draft</button>
+      </div>
+    </section>
+
+    <!-- ALLOCATION SCREEN -->
+    <section id="screen-allocation" class="screen" aria-label="Tatkal allocation progress">
+      <div class="container text-center">
+        <h1 id="allocation-title">Tatkal Allocation Started</h1>
+        <div id="allocation-steps" class="card mx-auto mt-4 text-left" role="status" aria-live="polite">
+          <div id="alloc-step-1" class="allocation-step checking is-hidden">
+            <span id="alloc-step-1-label">Checking 1st preference...</span>
+            <span id="alloc-step-1-result" class="alloc-status-pill"></span>
+          </div>
+          <div id="alloc-step-2" class="allocation-step mt-2 is-hidden">
+            <span id="alloc-step-2-label">Trying 2nd preference...</span>
+            <span id="alloc-step-2-result" class="alloc-status-pill"></span>
+          </div>
+          <div id="alloc-step-3" class="allocation-step mt-2 is-hidden">
+            <span id="alloc-step-3-label">Trying 3rd preference...</span>
+            <span id="alloc-step-3-result" class="alloc-status-pill"></span>
+          </div>
+        </div>
+        <div id="alloc-success-graphic" class="allocation-success-graphic is-hidden" aria-hidden="true">
+          <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+          </svg>
+        </div>
+        <div id="alloc-final" class="final-result mt-4 is-hidden" role="status" aria-live="assertive">Seat Secured!</div>
+      </div>
+    </section>
+
+    <!-- PAYMENT SCREEN -->
+    <section id="screen-payment" class="screen" aria-label="Complete payment">
+      <div class="container">
+        <div class="text-center mb-3">
+          <div id="payment-banner" class="success-banner card">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <span id="payment-banner-text">Seat secured! Complete payment before the hold timer expires.</span>
+          </div>
+        </div>
+        <div class="payment-details card mt-3">
+          <div id="payment-train-info">12952 Mumbai Rajdhani (3A) | Coach B2 | 41/LB</div>
+          <div class="fare-timer-row mt-3">
+            <div>
+              <div class="text-sm text-secondary">Total Payable</div>
+              <span id="payment-fare" class="tabular-nums">₹1,945</span>
+            </div>
+            <div>
+              <div class="text-sm text-secondary text-center">Hold Expires</div>
+              <div id="payment-timer" class="timer-box tabular-nums" role="timer" aria-live="off">
+                <span id="payment-timer-digits">02:00</span>
+              </div>
+            </div>
+          </div>
+          <div id="payment-method-info" class="mt-3 text-secondary font-weight-bold">
+            Pay via UPI: varunmaya@okaxis
+          </div>
+          <button type="button" id="btn-pay" class="btn-orange btn-block mt-4">Pay ₹1,945</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAYMENT FAIL SCREEN -->
+    <section id="screen-payment-fail" class="screen" aria-label="Booking unsuccessful">
+      <div class="container text-center">
+        <div class="fail-graphic" aria-hidden="true">
+          <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="9"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 3"/>
+          </svg>
+        </div>
+        <h1 id="fail-title">Payment Window Expired</h1>
+        <p id="fail-message" class="text-secondary mt-2">You did not complete the payment in time. The held seat has been released.</p>
+        <div id="fail-reassign" class="info-box mx-auto mt-3" style="max-width: 480px;">
+          Next eligible passenger in the live queue has been notified.
+        </div>
+        <div class="action-buttons mt-4">
+          <button type="button" id="btn-retry-flow" class="btn-secondary">Edit Preferences &amp; Retry</button>
+          <button type="button" id="btn-try-again" class="btn-primary">Go to Home</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUEUE SCREEN -->
+    <section id="screen-queue" class="screen" aria-label="Live Tatkal queue">
+      <div class="container text-center">
+        <h1 id="queue-title">You're in the Live Queue</h1>
+        <div id="queue-position" class="large-circle mt-4 mx-auto tabular-nums" aria-label="Queue position">
+          #<span id="queue-position-number">8</span>
+        </div>
+        <div class="queue-progress-track" role="progressbar" id="queue-progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="15" aria-label="Queue progress">
+          <div id="queue-progress-fill" class="queue-progress-fill"></div>
+        </div>
+        <div id="queue-message" class="info-box mx-auto mt-3" role="status" aria-live="polite">
+          Your position is moving automatically. If someone ahead fails to pay, the seat transfers to you.
+        </div>
+        <div id="queue-list" class="card mx-auto mt-4 text-left">
+          <div class="queue-entry you">
+            <span>Active Queue Preference</span>
+            <strong id="queue-preference">New Delhi → Mumbai Central · 3A</strong>
+          </div>
+          <div class="queue-entry">
+            <span>Fallback Status</span>
+            <span id="queue-fallback-status" class="text-secondary">Primary unavailable · Holding live slot</span>
+          </div>
+        </div>
+        <div id="queue-notification" class="success-banner mt-3 is-hidden" role="status" aria-live="assertive">
+          Seat available! Moving you to payment...
+        </div>
+        <div class="action-buttons mt-3">
+          <button type="button" id="btn-exit-queue" class="btn-text">Exit queue</button>
+          <button type="button" id="btn-queue-pay" class="btn-orange is-hidden">Pay &amp; Confirm</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONFIRMATION SCREEN -->
+    <section id="screen-confirmation" class="screen" aria-label="Booking confirmation">
+      <div class="container">
+        <div class="text-center mb-3">
+          <div id="confirm-success-banner" class="success-banner card">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <span>Booking Confirmed! PNR: <strong id="confirm-pnr" class="tabular-nums">4827163951</strong></span>
+          </div>
+        </div>
+        <div id="confirm-ticket" class="ticket-card card mt-3">
+          <div class="train-card-header">
+            <div>
+              <h2>E-Ticket</h2>
+              <p id="confirm-train-meta" class="font-weight-bold text-primary mt-2">12952 - Mumbai Rajdhani (3A)</p>
+              <p id="confirm-journey" class="text-secondary font-weight-bold">New Delhi (NDLS) → Mumbai Central (MMCT) | 28 Aug 2026</p>
+            </div>
+            <span class="demand-badge demand-low">CONFIRMED</span>
+          </div>
+          <div class="table-scroll">
+            <table id="confirm-passenger-table" class="table">
+              <thead>
+                <tr><th>Name</th><th>Age</th><th>Gender</th><th>Berth Pref</th><th>Status</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div id="confirm-payment-info" class="text-sm text-secondary border-top pt-2 mt-3 tabular-nums">
+            Txn: TXN8F42A9C3 | UPI | ₹1,945
+          </div>
+        </div>
+        <div id="confirm-innovation" class="info-box mt-3 mx-auto" style="max-width: 680px;">
+          <strong>How your booking was handled:</strong> Your 1st preference was locked and confirmed as soon as the Tatkal window opened.
+        </div>
+        <div class="action-buttons mt-4">
+          <button type="button" id="btn-download" class="btn-secondary">Download E-Ticket</button>
+          <button type="button" id="btn-book-again" class="btn-primary">Book Another Journey</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Accessible Payment Authorization Modal -->
+  <div id="upi-auth-modal" class="modal-overlay is-hidden" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title" aria-describedby="auth-modal-desc">
+    <div class="modal-card text-center">
+      <div class="modal-header">
+        <h2 id="auth-modal-title">UPI Payment</h2>
+        <button type="button" id="btn-close-auth-modal" class="modal-close-btn" aria-label="Close payment authorization dialog">×</button>
+      </div>
+      <p id="auth-modal-desc" class="text-secondary">Please authorize the payment request on your UPI app.</p>
+      <span id="upi-auth-amount" class="large-amount tabular-nums">₹1,945</span>
+      <div id="payment-processing" class="mt-3 mb-3 is-hidden" role="status" aria-live="polite">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"/>
+        </svg>
+        <span>Verifying authorization...</span>
+      </div>
+      <div class="action-buttons mt-3">
+        <button type="button" id="btn-cancel-auth" class="btn-secondary">Cancel</button>
+        <button type="button" id="btn-authorize" class="btn-success">Simulate Authorize</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Utility Info Modal (PNR / Track Train / Login) -->
+  <div id="utility-modal" class="modal-overlay is-hidden" role="dialog" aria-modal="true" aria-labelledby="utility-modal-title" aria-describedby="utility-modal-desc">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="utility-modal-title">Status</h2>
+        <button type="button" id="btn-close-utility-modal" class="modal-close-btn" aria-label="Close dialog">×</button>
+      </div>
+      <div id="utility-modal-desc" class="text-secondary mb-3"></div>
+      <div id="utility-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Accessible Live Toast -->
+  <div id="app-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <footer id="main-footer">
+    <div class="container text-center">
+      <p>Independent hackathon prototype — not affiliated with IRCTC or Indian Railways</p>
+    </div>
+  </footer>
+
+  <script>
+const mockData = {
+  trains: [
+    {
+      id: "12952", name: "Mumbai Rajdhani", number: "12952",
+      from: "NDLS", fromFull: "New Delhi",
+      to: "MMCT", toFull: "Mumbai Central",
+      dep: "16:55", arr: "08:35", arrDay: "+1", duration: "15h 40m",
+      classes: ["1A", "2A", "3A"],
+      runDays: ["M","T","W","T","F","S","S"],
+      demand: "high",
+      fares: { "3A": 1945, "2A": 2680, "1A": 4520 },
+      available3A: 4
+    },
+    {
+      id: "22210", name: "MMCT Duronto", number: "22210",
+      from: "NZM", fromFull: "H Nizamuddin",
+      to: "MMCT", toFull: "Mumbai Central",
+      dep: "23:15", arr: "16:05", arrDay: "+1", duration: "16h 50m",
+      classes: ["1A", "2A", "3A"],
+      runDays: ["M","_","W","_","F","_","S"],
+      demand: "medium",
+      fares: { "3A": 1845, "2A": 2520, "1A": 4280 },
+      available3A: 18
+    },
+    {
+      id: "12138", name: "Punjab Mail", number: "12138",
+      from: "NDLS", fromFull: "New Delhi",
+      to: "MMCT", toFull: "Mumbai Central",
+      dep: "21:25", arr: "07:40", arrDay: "+2", duration: "34h 15m",
+      classes: ["SL", "3A", "2A", "1A"],
+      runDays: ["M","T","W","T","F","S","S"],
+      demand: "low",
+      fares: { "SL": 620, "3A": 1520, "2A": 2180, "1A": 3890 },
+      available3A: 42
+    },
+    {
+      id: "12954", name: "Aug Kranti Rajdhani", number: "12954",
+      from: "NZM", fromFull: "H Nizamuddin",
+      to: "MMCT", toFull: "Mumbai Central",
+      dep: "17:40", arr: "10:55", arrDay: "+1", duration: "17h 15m",
+      classes: ["2A", "3A"],
+      runDays: ["M","T","W","T","F","_","S"],
+      demand: "medium",
+      fares: { "3A": 1890, "2A": 2610 },
+      available3A: 12
+    },
+    {
+      id: "12904", name: "Garib Rath", number: "12904",
+      from: "NDLS", fromFull: "New Delhi",
+      to: "MMCT", toFull: "Mumbai Central",
+      dep: "15:55", arr: "07:05", arrDay: "+1", duration: "15h 10m",
+      classes: ["3A"],
+      runDays: ["_","T","_","T","_","S","_"],
+      demand: "low",
+      fares: { "3A": 1380 },
+      available3A: 56
+    },
+    {
+      id: "12926", name: "Paschim Express", number: "12926",
+      from: "NDLS", fromFull: "New Delhi",
+      to: "MMCT", toFull: "Mumbai Central",
+      dep: "16:25", arr: "14:55", arrDay: "+1", duration: "22h 30m",
+      classes: ["SL", "3A", "2A", "1A"],
+      runDays: ["M","T","W","T","F","S","S"],
+      demand: "high",
+      fares: { "SL": 645, "3A": 1610, "2A": 2290, "1A": 3990 },
+      available3A: 8
+    },
+    {
+      id: "19020", name: "Dehradun Exp", number: "19020",
+      from: "NZM", fromFull: "H Nizamuddin",
+      to: "MMCT", toFull: "Mumbai Central",
+      dep: "21:50", arr: "05:15", arrDay: "+2", duration: "31h 25m",
+      classes: ["SL", "3A", "2A"],
+      runDays: ["M","T","W","T","F","S","S"],
+      demand: "low",
+      fares: { "SL": 590, "3A": 1540, "2A": 2160 },
+      available3A: 35
+    },
+    {
+      id: "12248", name: "Yuva Express", number: "12248",
+      from: "NZM", fromFull: "H Nizamuddin",
+      to: "BDTS", toFull: "Bandra Terminus",
+      dep: "15:35", arr: "09:15", arrDay: "+1", duration: "17h 40m",
+      classes: ["3A", "CC"],
+      runDays: ["_","_","_","_","_","S","_"],
+      demand: "medium",
+      fares: { "3A": 1720, "CC": 1190 },
+      available3A: 20
+    },
+    {
+      id: "22222", name: "CSMT Rajdhani", number: "22222",
+      from: "NZM", fromFull: "H Nizamuddin",
+      to: "CSMT", toFull: "Chhatrapati Shivaji Maharaj Terminus",
+      dep: "16:55", arr: "11:15", arrDay: "+1", duration: "18h 20m",
+      classes: ["1A", "2A", "3A"],
+      runDays: ["M","T","W","T","F","S","S"],
+      demand: "high",
+      fares: { "3A": 2110, "2A": 2890, "1A": 4790 },
+      available3A: 2
+    },
+    {
+      id: "12215", name: "Garibrath Express", number: "12215",
+      from: "DEE", fromFull: "Delhi Sarai Rohilla",
+      to: "BDTS", toFull: "Bandra Terminus",
+      dep: "08:55", arr: "07:35", arrDay: "+1", duration: "22h 40m",
+      classes: ["3A"],
+      runDays: ["M","T","_","T","F","_","_"],
+      demand: "medium",
+      fares: { "3A": 1450 },
+      available3A: 25
+    }
+  ],
+  allocationResults: {
+    happy: { coach: "B2", berths: ["41/LB", "43/UB", "44/MB", "46/SL"], pnr: "4827163951", txnId: "TXN8F42A9C3" },
+    waterfall: { coach: "B4", berths: ["36/LB", "38/UB", "39/MB", "40/SL"], pnr: "4827163952", txnId: "TXN9C14B2E8" },
+    fail: { coach: "B2", berths: ["41/LB", "43/UB", "44/MB", "46/SL"], pnr: "4827163951", txnId: "TXN8F42A9C3" },
+    queue: { coach: "B4", berths: ["18/LB", "20/UB", "21/MB", "23/SL"], pnr: "4827163959", txnId: "TXN4D71E6A1" },
+    queuefail: { coach: "B4", berths: ["36/LB", "38/UB", "39/MB", "40/SL"] }
+  }
+};
+
+const SCENARIO_LABELS = {
+  happy: 'Happy Path',
+  waterfall: 'Waterfall',
+  fail: 'Payment Fails',
+  queue: 'Queue Position',
+  queuefail: 'Queue Ticket Not Secured'
+};
+
+const COACH_PREFIX = { "1A": "H1", "2A": "A1", "3A": "B2", "SL": "S4", "CC": "C2" };
+
+const stations = [
+  ['New Delhi','NDLS'],['Old Delhi','DLI'],['Hazrat Nizamuddin','NZM'],['Anand Vihar Terminal','ANVT'],['Lucknow Charbagh','LKO'],['Varanasi Junction','BSB'],['Amritsar','ASR'],['Jammu Tawi','JAT'],
+  ['Chhatrapati Shivaji Maharaj Terminus','CSMT'],['Dadar','DR'],['Lokmanya Tilak Terminus','LTT'],['Pune Junction','PUNE'],['Nagpur Junction','NGP'],['Bhusawal','BSL'],['Mumbai Central','MMCT'],['Bandra Terminus','BDTS'],['Ahmedabad Junction','ADI'],['Surat','ST'],['Vadodara Junction','BRC'],['Rajkot','RJT'],
+  ['Howrah Junction','HWH'],['Sealdah','SDAH'],['Kolkata Chitpur','KOAA'],['Asansol Junction','ASN'],['Malda Town','MLDT'],['Chennai Central','MAS'],['Chennai Egmore','MS'],['Coimbatore Junction','CBE'],['Madurai Junction','MDU'],['Thiruvananthapuram Central','TVC'],['Ernakulam Junction','ERS'],
+  ['Secunderabad Junction','SC'],['Hyderabad Deccan','HYB'],['Kacheguda','KCG'],['Vijayawada Junction','BZA'],['Tirupati','TPTY'],['Kharagpur Junction','KGP'],['Tatanagar Junction','TATA'],['Ranchi Junction','RNC'],['Rourkela','ROU'],['Prayagraj Junction','PRYJ'],['Kanpur Central','CNB'],['Agra Cantt','AGC'],['Virangana Lakshmibai Jhansi','VGLJ'],['Mathura Junction','MTJ'],['Patna Junction','PNBE'],['Gaya Junction','GAYA'],['Dhanbad Junction','DHN'],['Muzaffarpur Junction','MFP'],['Gorakhpur Junction','GKP'],['Lucknow Junction','LJN'],['Varanasi City','BCY'],['Bareilly City','BC'],['Guwahati','GHY'],['Kamakhya','KYQ'],['New Jalpaiguri','NJP'],['Dibrugarh','DBRG'],['Silchar','SCL'],['Jaipur Junction','JP'],['Jodhpur Junction','JU'],['Ajmer Junction','AII'],['Bikaner Junction','BKN'],['Udaipur City','UDZ'],['KSR Bengaluru','SBC'],['Yesvantpur Junction','YPR'],['Hubballi Junction','UBL'],['Mysuru Junction','MYS'],['Jabalpur Junction','JBP'],['Bhopal Junction','BPL'],['Rani Kamalapati','RKMP'],['Kota Junction','KOTA'],['Bhubaneswar','BBS'],['Puri','PURI'],['Cuttack Junction','CTC'],['Visakhapatnam','VSKP'],['Bilaspur Junction','BSP'],['Raipur Junction','R'],['Durg Junction','DURG'],['Guntur','GNT']
+];
+
+const SVG_ICONS = {
+  check: '<svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>',
+  cross: '<svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>',
+  queue: '<svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>',
+  flame: '<svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3c.5 3.5-2 5.5-2 8.5a4 4 0 008 0c0-2-1-3.5-2-4.5-.2 1.5-1.2 2.5-2 2.5 1-2.5 0-5.5-2-6.5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M6.5 14a5.5 5.5 0 0011 0"/></svg>',
+  clock: '<svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2"/></svg>'
+};
+
+window.activeScenario = 'happy';
+window.simSpeed = 1;
+let currentScreen = 'HOME';
+let currentDraftStep = 1;
+let timers = [];
+let runToken = 0;
+let toastTimer = null;
+let queuePosition = 8;
+let paymentSeconds = 120;
+let selectedPreferences = [];
+let nextPassengerId = 1;
+let isLoggedIn = false;
+let activeModal = null;
+let lastFocusedEl = null;
+let allocatedBooking = null;
+
+let journey = {
+  from: { name: 'New Delhi', code: 'NDLS' },
+  to: { name: 'Mumbai Central', code: 'MMCT' },
+  date: '2026-08-28',
+  dateLabel: '28 Aug 2026',
+  quota: 'Tatkal'
+};
+
+function formatDateLabel(isoDate) {
+  if (!isoDate) return '28 Aug 2026';
+  const [y, m, d] = isoDate.split('-').map(Number);
+  if (!y || !m || !d) return isoDate;
+  const dt = new Date(y, m - 1, d);
+  return dt.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+}
+
+function stationFromValue(value) {
+  const text = (value || '').trim();
+  if (!text) return { name: '', code: '' };
+  const lower = text.toLowerCase();
+  const match = stations.find(([name, code]) =>
+    lower === name.toLowerCase() ||
+    lower === code.toLowerCase() ||
+    lower === `${name} - ${code}`.toLowerCase()
+  );
+  if (match) return { name: match[0], code: match[1] };
+  const codeMatch = text.match(/\b([A-Z]{1,5})$/i);
+  return {
+    name: text.replace(/\s*-\s*[A-Z]{1,5}$/i, '').trim() || text,
+    code: codeMatch ? codeMatch[1].toUpperCase() : text.slice(0, 4).toUpperCase()
+  };
+}
+
+function showToast(message) {
+  const toast = document.getElementById('app-toast');
+  if (!toast) return;
+  toast.textContent = message;
+  toast.classList.add('show');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function syncTrayPadding() {
+  const listContainer = document.getElementById('results-list-container');
+  const tray = document.getElementById('preferences-tray');
+  const toast = document.getElementById('app-toast');
+  if (!listContainer || !tray) return;
+  if (tray.classList.contains('is-hidden')) {
+    listContainer.style.paddingBottom = '24px';
+    if (toast) toast.style.bottom = '16px';
+  } else {
+    const trayH = tray.offsetHeight;
+    listContainer.style.paddingBottom = `${trayH + 28}px`;
+    if (toast) toast.style.bottom = `${trayH + 16}px`;
+  }
+}
+
+function startAdvisoryClock() {
+  const el = document.getElementById('advisory-clock');
+  if (!el) return;
+  const tick = () => {
+    const now = new Date();
+    el.textContent = now.toLocaleTimeString('en-GB', { hour12: false });
+  };
+  tick();
+  setInterval(tick, 1000);
+}
+
+function syncJourney() {
+  journey.from = stationFromValue(document.getElementById('input-from')?.value);
+  journey.to = stationFromValue(document.getElementById('input-to')?.value);
+  const dateInput = document.getElementById('input-date');
+  if (dateInput && dateInput.value) {
+    journey.date = dateInput.value;
+    journey.dateLabel = formatDateLabel(dateInput.value);
+  }
+  const quotaSelect = document.getElementById('select-quota');
+  if (quotaSelect) journey.quota = quotaSelect.value;
+
+  const route = `${journey.from.name} (${journey.from.code}) → ${journey.to.name} (${journey.to.code})`;
+  const shortRoute = `${journey.from.name} → ${journey.to.name}`;
+
+  const resultsRoute = document.getElementById('results-route');
+  if (resultsRoute) resultsRoute.textContent = route;
+
+  const openBannerText = document.getElementById('results-open-banner-text');
+  if (openBannerText) {
+    openBannerText.textContent = `${journey.quota} booking is currently open for travel on ${journey.dateLabel}.`;
+  }
+
+  const reviewJourney = document.getElementById('review-journey');
+  if (reviewJourney) {
+    reviewJourney.innerHTML = `<strong>Journey:</strong> <span>${escapeHtml(route)} | ${escapeHtml(journey.dateLabel)} (${escapeHtml(journey.quota)})</span>`;
+  }
+
+  const lockStatus = document.getElementById('lock-status');
+  if (lockStatus) {
+    lockStatus.textContent = `You don't need to do anything. We will automatically attempt booking from ${journey.from.name} to ${journey.to.name} on ${journey.dateLabel} when the window opens.`;
+  }
+
+  const queuePreference = document.getElementById('queue-preference');
+  if (queuePreference) {
+    const first = selectedPreferences[0];
+    queuePreference.textContent = first
+      ? `${shortRoute} · ${first.number} ${first.name} (${first.trainClass})`
+      : `${shortRoute} · 3A`;
+  }
+}
+
+function setupStationSearch() {
+  const options = document.getElementById('station-options');
+  if (options) {
+    options.innerHTML = stations.map(([name, code]) => `<option value="${name} - ${code}"></option>`).join('');
+  }
+  ['input-from', 'input-to', 'input-date', 'select-quota'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('change', () => {
+      clearFieldError(id === 'input-from' ? 'from' : id === 'input-to' ? 'to' : '');
+      syncJourney();
+      if (id === 'select-quota') updateTatkalHint();
+      if (id === 'input-date') syncDateTabs();
+    });
+  });
+}
+
+function updateTatkalHint() {
+  const hint = document.getElementById('tatkal-hint');
+  if (!hint) return;
+  if (journey.quota === 'Tatkal') {
+    hint.innerHTML = `
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+      </svg>
+      <div><strong>Tatkal Smart Booking Available!</strong> Lock up to 3 backup train &amp; class preferences beforehand and relax.</div>`;
+  } else {
+    hint.innerHTML = `
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 8h.01M11 12h1v4h1"/>
+      </svg>
+      <div><strong>General Quota Selected:</strong> Standard booking mode. Switch to Tatkal for automated smart waterfall lock.</div>`;
+  }
+}
+
+function syncDateTabs() {
+  const tabs = document.querySelectorAll('.date-tab');
+  let matched = false;
+  tabs.forEach(tab => {
+    const isMatch = tab.dataset.date === journey.date;
+    if (isMatch) matched = true;
+    tab.classList.toggle('active', isMatch);
+    tab.setAttribute('aria-pressed', String(isMatch));
+  });
+  if (!matched && tabs[0]) {
+    tabs[0].textContent = journey.dateLabel;
+    tabs[0].dataset.date = journey.date;
+    tabs[0].classList.add('active');
+    tabs[0].setAttribute('aria-pressed', 'true');
+  }
+}
+
+function setFieldError(inputEl, errorEl, message) {
+  if (!inputEl || !errorEl) return;
+  if (message) {
+    inputEl.setAttribute('aria-invalid', 'true');
+    inputEl.setAttribute('aria-describedby', errorEl.id);
+    errorEl.innerHTML = `${SVG_ICONS.cross}<span>${escapeHtml(message)}</span>`;
+    errorEl.classList.remove('is-hidden');
+  } else {
+    inputEl.removeAttribute('aria-invalid');
+    inputEl.removeAttribute('aria-describedby');
+    errorEl.innerHTML = '';
+    errorEl.classList.add('is-hidden');
+  }
+}
+
+function clearFieldError(key) {
+  if (!key) return;
+  setFieldError(document.getElementById(`input-${key}`), document.getElementById(`error-${key}`), '');
+}
+
+function validateHomeSearch() {
+  syncJourney();
+  const fromInput = document.getElementById('input-from');
+  const toInput = document.getElementById('input-to');
+  const fromErr = document.getElementById('error-from');
+  const toErr = document.getElementById('error-to');
+  let firstInvalid = null;
+
+  if (!journey.from.name) {
+    setFieldError(fromInput, fromErr, 'Enter a departure station.');
+    firstInvalid = fromInput;
+  } else {
+    setFieldError(fromInput, fromErr, '');
+  }
+
+  if (!journey.to.name) {
+    setFieldError(toInput, toErr, 'Enter a destination station.');
+    firstInvalid = firstInvalid || toInput;
+  } else if (journey.from.code && journey.to.code && journey.from.code === journey.to.code) {
+    setFieldError(toInput, toErr, 'Destination must differ from departure station.');
+    firstInvalid = firstInvalid || toInput;
+  } else {
+    setFieldError(toInput, toErr, '');
+  }
+
+  if (firstInvalid) {
+    firstInvalid.focus();
+    return false;
+  }
+  return true;
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  startAdvisoryClock();
+  setupStationSearch();
+  setupSimulationBar();
+  setupNavigation();
+  setupModals();
+  setupForms();
+  window.addEventListener('resize', syncTrayPadding);
+  resetApp();
+
+  const embedParams = new URLSearchParams(location.search);
+  if (embedParams.get('embed') === '1') {
+    document.body.classList.add('is-case-embed');
+    const initialView = embedParams.get('view') || 'step1';
+    window.setEmbedView(initialView);
+  }
+});
+
+function setupSimulationBar() {
+  const scenarios = ['happy', 'waterfall', 'fail', 'queue', 'queuefail'];
+  scenarios.forEach(scen => {
+    const btn = document.getElementById(`btn-scenario-${scen}`);
+    if (btn) {
+      btn.addEventListener('click', () => {
+        window.activeScenario = scen;
+        document.getElementById('sim-current-scenario').textContent = `Scenario: ${SCENARIO_LABELS[scen]}`;
+        updateSimBarActiveStates('scenario', `btn-scenario-${scen}`);
+        showToast(`Scenario set to ${SCENARIO_LABELS[scen]}`);
+        const pastLockedScreens = ['LOCKED', 'ALLOCATION', 'PAYMENT', 'PAYMENT_FAIL', 'QUEUE', 'CONFIRMATION'];
+        if (pastLockedScreens.includes(currentScreen)) {
+          startLockedCountdown();
+        }
+      });
+    }
+  });
+
+  [
+    { id: 'btn-speed-1', val: 1, label: '1x' },
+    { id: 'btn-speed-5', val: 5, label: '5x' },
+    { id: 'btn-speed-skip', val: 0, label: 'Skip' }
+  ].forEach(sp => {
+    const btn = document.getElementById(sp.id);
+    if (btn) {
+      btn.addEventListener('click', () => {
+        window.simSpeed = sp.val;
+        updateSimBarActiveStates('speed', sp.id);
+        showToast(`Simulation speed: ${sp.label}`);
+      });
+    }
+  });
+
+  document.getElementById('btn-reset')?.addEventListener('click', () => {
+    resetApp();
+    showToast('Prototype reset to Home');
+  });
+}
+
+function updateSimBarActiveStates(type, activeId) {
+  const ids = type === 'scenario'
+    ? ['happy', 'waterfall', 'fail', 'queue', 'queuefail'].map(s => `btn-scenario-${s}`)
+    : ['btn-speed-1', 'btn-speed-5', 'btn-speed-skip'];
+  ids.forEach(id => {
+    const btn = document.getElementById(id);
+    if (!btn) return;
+    const isActive = id === activeId;
+    btn.classList.toggle('active', isActive);
+    btn.setAttribute('aria-pressed', String(isActive));
+  });
+}
+
+function setupNavigation() {
+  document.getElementById('btn-search')?.addEventListener('click', () => {
+    if (!validateHomeSearch()) return;
+    navigateTo('RESULTS');
+    syncTrayPadding();
+  });
+
+  document.getElementById('btn-modify-search')?.addEventListener('click', () => navigateTo('HOME'));
+
+  document.getElementById('swap-stations')?.addEventListener('click', () => {
+    const from = document.getElementById('input-from');
+    const to = document.getElementById('input-to');
+    if (!from || !to) return;
+    [from.value, to.value] = [to.value, from.value];
+    clearFieldError('from');
+    clearFieldError('to');
+    syncJourney();
+  });
+
+  document.querySelectorAll('.date-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      const dateVal = tab.dataset.date;
+      if (!dateVal) return;
+      const dateInput = document.getElementById('input-date');
+      if (dateInput) dateInput.value = dateVal;
+      journey.date = dateVal;
+      journey.dateLabel = formatDateLabel(dateVal);
+      syncDateTabs();
+      syncJourney();
+      showToast(`Showing trains for ${journey.dateLabel}`);
+    });
+  });
+
+  document.getElementById('btn-clear-prefs')?.addEventListener('click', () => {
+    selectedPreferences = [];
+    renderTrains();
+    updatePreferencesTray();
+    showToast('Cleared all preferences');
+  });
+
+  document.getElementById('btn-proceed-passengers')?.addEventListener('click', () => {
+    navigateTo('DRAFT');
+    showDraftStep(1);
+  });
+
+  document.getElementById('btn-passenger-next')?.addEventListener('click', () => {
+    if (validatePassengers()) showDraftStep(2);
+  });
+
+  document.getElementById('btn-payment-next')?.addEventListener('click', () => {
+    if (!validatePaymentStep()) return;
+    updateReviewScreen();
+    showDraftStep(3);
+  });
+
+  document.getElementById('btn-add-passenger')?.addEventListener('click', () => addPassenger());
+
+  document.getElementById('btn-back-to-results')?.addEventListener('click', () => navigateTo('RESULTS'));
+  document.getElementById('btn-back-to-passengers')?.addEventListener('click', () => showDraftStep(1));
+  document.getElementById('btn-back-to-payment')?.addEventListener('click', () => showDraftStep(2));
+
+  document.querySelectorAll('.step-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = Number(btn.dataset.jumpStep);
+      if (target && target < currentDraftStep) {
+        if (target === 3) updateReviewScreen();
+        showDraftStep(target);
+      }
+    });
+  });
+
+  document.getElementById('btn-lock-draft')?.addEventListener('click', startLockedCountdown);
+  document.getElementById('btn-cancel-draft')?.addEventListener('click', () => {
+    clearAllTimers();
+    navigateTo('DRAFT');
+    showDraftStep(3);
+    showToast('Draft unlocked — you can edit your preferences');
+  });
+
+  document.getElementById('btn-pay')?.addEventListener('click', openPaymentAuthModal);
+  document.getElementById('btn-authorize')?.addEventListener('click', handlePaymentAuthorization);
+
+  document.getElementById('btn-retry-flow')?.addEventListener('click', () => {
+    clearAllTimers();
+    navigateTo('RESULTS');
+    syncTrayPadding();
+  });
+  document.getElementById('btn-try-again')?.addEventListener('click', resetApp);
+  document.getElementById('btn-book-again')?.addEventListener('click', resetApp);
+  document.getElementById('btn-download')?.addEventListener('click', downloadTicketReceipt);
+
+  document.getElementById('btn-queue-pay')?.addEventListener('click', () => {
+    navigateTo('PAYMENT');
+    startPaymentTimer();
+  });
+  document.getElementById('btn-exit-queue')?.addEventListener('click', () => {
+    clearAllTimers();
+    navigateTo('RESULTS');
+    showToast('Exited live queue');
+  });
+
+  // Top nav & quick actions
+  document.getElementById('nav-trains')?.addEventListener('click', () => navigateTo(selectedPreferences.length ? 'RESULTS' : 'HOME'));
+  document.getElementById('nav-tickets')?.addEventListener('click', () => {
+    if (allocatedBooking && currentScreen !== 'CONFIRMATION') {
+      navigateTo('CONFIRMATION');
+    } else {
+      openUtilityModal('Recent Tickets', 'View your latest booked ticket in this session.', '<p class="info-box">No completed ticket yet in this session. Complete a Tatkal booking or run with <strong>Skip</strong> speed to preview the E-Ticket.</p>');
+    }
+  });
+  document.getElementById('nav-tourism')?.addEventListener('click', () => {
+    openUtilityModal('IRCTC Tourism & Lounges', 'Curated rail packages and station retiring rooms.', '<p class="info-box">Prototype shortcut: Executive lounge &amp; meal add-ons are bundled automatically for Rajdhani &amp; Duronto journeys.</p>');
+  });
+  document.getElementById('btn-login')?.addEventListener('click', () => {
+    isLoggedIn = !isLoggedIn;
+    const btn = document.getElementById('btn-login');
+    if (btn) btn.textContent = isLoggedIn ? 'VARUN M.' : 'LOGIN';
+    showToast(isLoggedIn ? 'Signed in as Varun Maya (IRCTC Demo)' : 'Signed out');
+  });
+  document.getElementById('btn-pnr')?.addEventListener('click', () => {
+    openUtilityModal(
+      'Check PNR Status',
+      'Sample 10-digit PNR lookup for this prototype.',
+      `<div class="field-group mb-3">
+        <label class="field-label" for="utility-pnr-input">PNR Number</label>
+        <input id="utility-pnr-input" type="text" value="4827163951" maxlength="10" class="tabular-nums">
+      </div>
+      <div class="info-box"><strong>12952 Mumbai Rajdhani (3A)</strong><br>Status: CNF / Coach B2 / Berth 41 LB · Chart Prepared</div>`
+    );
+  });
+  document.getElementById('btn-track')?.addEventListener('click', () => {
+    openUtilityModal(
+      'Track Your Train',
+      'Live running status snapshot for Mumbai Rajdhani.',
+      `<div class="info-box"><strong>12952 Mumbai Rajdhani</strong><br>Last station: Vadodara Jn (BRC) · Running on time · Expected arrival MMCT: 08:35</div>`
+    );
+  });
+}
+
+function setupModals() {
+  const closeAuth = () => closeModal('upi-auth-modal');
+  document.getElementById('btn-close-auth-modal')?.addEventListener('click', closeAuth);
+  document.getElementById('btn-cancel-auth')?.addEventListener('click', closeAuth);
+  document.getElementById('upi-auth-modal')?.addEventListener('click', e => {
+    if (e.target.id === 'upi-auth-modal') closeAuth();
+  });
+
+  const closeUtil = () => closeModal('utility-modal');
+  document.getElementById('btn-close-utility-modal')?.addEventListener('click', closeUtil);
+  document.getElementById('utility-modal')?.addEventListener('click', e => {
+    if (e.target.id === 'utility-modal') closeUtil();
+  });
+
+  document.addEventListener('keydown', e => {
+    if (!activeModal) return;
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      closeModal(activeModal.id);
+      return;
+    }
+    if (e.key === 'Tab') {
+      const focusables = [...activeModal.querySelectorAll('button:not(:disabled), input:not(:disabled), select:not(:disabled), [tabindex]:not([tabindex="-1"])')];
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
+}
+
+function openModal(modalId) {
+  const modal = document.getElementById(modalId);
+  if (!modal) return;
+  lastFocusedEl = document.activeElement;
+  activeModal = modal;
+  modal.classList.remove('is-hidden');
+  const firstFocusable = modal.querySelector('button:not(:disabled), input:not(:disabled)');
+  if (firstFocusable) firstFocusable.focus();
+}
+
+function closeModal(modalId) {
+  const modal = document.getElementById(modalId);
+  if (!modal) return;
+  modal.classList.add('is-hidden');
+  if (activeModal === modal) activeModal = null;
+  if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+    lastFocusedEl.focus();
+    lastFocusedEl = null;
+  }
+}
+
+function openUtilityModal(title, desc, bodyHtml) {
+  document.getElementById('utility-modal-title').textContent = title;
+  document.getElementById('utility-modal-desc').textContent = desc;
+  document.getElementById('utility-modal-body').innerHTML = bodyHtml;
+  openModal('utility-modal');
+}
+
+function setupForms() {
+  const radioUpi = document.getElementById('radio-upi');
+  const radioCard = document.getElementById('radio-card');
+  const upiFields = document.getElementById('upi-fields');
+  const cardFields = document.getElementById('card-fields');
+  const upiInput = document.getElementById('input-upi-id');
+
+  const syncPaymentToggle = () => {
+    const isUpi = radioUpi?.checked;
+    upiFields?.classList.toggle('is-hidden', !isUpi);
+    cardFields?.classList.toggle('is-hidden', isUpi);
+  };
+
+  radioUpi?.addEventListener('change', syncPaymentToggle);
+  radioCard?.addEventListener('change', syncPaymentToggle);
+  upiInput?.addEventListener('input', () => {
+    if (upiInput.getAttribute('aria-invalid') === 'true') validatePaymentStep();
+  });
+}
+
+function getSelectedPayment() {
+  const isCard = document.getElementById('radio-card')?.checked;
+  if (isCard) {
+    return {
+      method: 'card',
+      label: 'Card (Visa •••• 4821)',
+      shortLabel: 'Visa •••• 4821'
+    };
+  }
+  const upiId = (document.getElementById('input-upi-id')?.value || 'varunmaya@okaxis').trim();
+  return {
+    method: 'upi',
+    label: `UPI (${upiId})`,
+    shortLabel: upiId
+  };
+}
+
+function validatePaymentStep() {
+  const isCard = document.getElementById('radio-card')?.checked;
+  const upiInput = document.getElementById('input-upi-id');
+  const upiError = document.getElementById('error-upi-id');
+  if (isCard) {
+    setFieldError(upiInput, upiError, '');
+    return true;
+  }
+  const val = (upiInput?.value || '').trim();
+  if (!val || !/^[^\s@]+@[^\s@]+$/.test(val)) {
+    setFieldError(upiInput, upiError, 'Enter a valid UPI ID such as name@okaxis.');
+    upiInput?.focus();
+    return false;
+  }
+  upiInput.value = val;
+  setFieldError(upiInput, upiError, '');
+  return true;
+}
+
+function getDemandMeta(demand) {
+  if (demand === 'high') {
+    return { cls: 'demand-high', icon: SVG_ICONS.flame, text: 'High demand' };
+  }
+  if (demand === 'medium') {
+    return { cls: 'demand-medium', icon: SVG_ICONS.clock, text: 'Filling fast' };
+  }
+  return { cls: 'demand-low', icon: SVG_ICONS.check, text: 'Good availability' };
+}
+
+function renderTrains() {
+  const list = document.getElementById('results-train-list');
+  if (!list) return;
+
+  const selectedTrainOrder = [...new Set(selectedPreferences.map(p => p.trainId))];
+  const orderedTrains = [...mockData.trains].sort((a, b) => {
+    const aPos = selectedTrainOrder.indexOf(a.id);
+    const bPos = selectedTrainOrder.indexOf(b.id);
+    return (aPos < 0 ? 999 : aPos) - (bPos < 0 ? 999 : bPos);
+  });
+
+  list.innerHTML = orderedTrains.map(t => {
+    const isTrainSelected = selectedTrainOrder.includes(t.id);
+    const demand = getDemandMeta(t.demand);
+    const dayLabels = ['M','T','W','T','F','S','S'];
+    const runDaysHtml = t.runDays.map((d, i) => {
+      const active = d !== '_';
+      return `<span class="run-day${active ? '' : ' off'}" title="${active ? 'Runs' : 'Does not run'}">${dayLabels[i]}</span>`;
+    }).join('');
+
+    const classesHtml = t.classes.map(cls => {
+      const prefIdx = selectedPreferences.findIndex(p => p.trainId === t.id && p.trainClass === cls);
+      const isSelected = prefIdx >= 0;
+      const fare = t.fares[cls] || 1650;
+      const rankBadge = isSelected ? `<span class="class-pill-rank">#${prefIdx + 1}</span>` : '';
+      return `
+        <button type="button" class="class-pill${isSelected ? ' selected' : ''}" data-train="${t.id}" data-class="${cls}" aria-pressed="${isSelected}">
+          ${rankBadge}
+          <span>${cls}</span>
+          <span class="class-pill-fare tabular-nums">₹${fare.toLocaleString('en-IN')}</span>
+        </button>`;
+    }).join('');
+
+    return `
+      <article class="train-card${isTrainSelected ? ' selected-train' : ''}">
+        <div class="train-card-header">
+          <div class="train-title-wrap">
+            <div class="train-title">
+              <span>${t.number} · ${escapeHtml(t.name)}</span>
+              ${isTrainSelected ? '<span class="selected-badge">SELECTED</span>' : ''}
+            </div>
+            <div class="train-meta-row">
+              <span class="demand-badge ${demand.cls}">${demand.icon}<span>${demand.text}</span></span>
+              <span class="run-days" aria-label="Running days">${runDaysHtml}</span>
+            </div>
+          </div>
+          <div class="train-timings tabular-nums">
+            <strong>${t.dep}</strong> <span>${t.from}</span>
+            <span aria-hidden="true">→</span>
+            <strong>${t.arr}</strong> <span>${t.to} (${t.arrDay})</span>
+            <span class="text-secondary ml-2">(${t.duration})</span>
+          </div>
+        </div>
+        <div class="train-classes">${classesHtml}</div>
+      </article>`;
+  }).join('');
+
+  list.querySelectorAll('.class-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      togglePreference(pill.dataset.train, pill.dataset.class);
+    });
+  });
+}
+
+function togglePreference(trainId, trainClass) {
+  const prefId = `${trainId}-${trainClass}`;
+  const existingIdx = selectedPreferences.findIndex(p => p.id === prefId);
+
+  if (existingIdx >= 0) {
+    selectedPreferences.splice(existingIdx, 1);
+  } else {
+    if (selectedPreferences.length >= 3) {
+      showToast('Maximum 3 preferences allowed. Remove one to add another.');
+      return;
+    }
+    const t = mockData.trains.find(tr => tr.id === trainId);
+    if (!t) return;
+    selectedPreferences.push({
+      id: prefId,
+      trainId,
+      trainClass,
+      name: t.name,
+      number: t.number,
+      fare: t.fares[trainClass] || 1650
+    });
+    showToast(`Added ${selectedPreferences.length}${['st','nd','rd'][selectedPreferences.length - 1]} preference: ${t.number} (${trainClass})`);
+  }
+  renderTrains();
+  updatePreferencesTray();
+}
+
+function removePreference(prefId) {
+  const idx = selectedPreferences.findIndex(p => p.id === prefId);
+  if (idx >= 0) {
+    selectedPreferences.splice(idx, 1);
+    renderTrains();
+    updatePreferencesTray();
+  }
+}
+
+function updatePreferencesTray() {
+  const tray = document.getElementById('preferences-tray');
+  const list = document.getElementById('tray-preferences-list');
+  const btn = document.getElementById('btn-proceed-passengers');
+  const status = document.getElementById('tray-count-status');
+
+  if (!tray || !list || !btn) return;
+  if (selectedPreferences.length > 0) {
+    tray.classList.remove('is-hidden');
+    btn.disabled = false;
+    if (status) status.textContent = `${selectedPreferences.length} of 3 preferences selected`;
+    list.innerHTML = selectedPreferences.map((p, idx) => {
+      const label = idx === 0 ? '1st' : idx === 1 ? '2nd' : '3rd';
+      return `
+        <div class="pref-tag">
+          <span class="pref-tag-label">${label}: ${p.number} ${escapeHtml(p.name)} (${p.trainClass})</span>
+          <button type="button" class="remove-pref" data-pref-id="${p.id}" aria-label="Remove ${label} preference ${p.number} ${p.name} ${p.trainClass}">×</button>
+        </div>`;
+    }).join('');
+    list.querySelectorAll('.remove-pref').forEach(rmBtn => {
+      rmBtn.addEventListener('click', () => removePreference(rmBtn.dataset.prefId));
+    });
+  } else {
+    tray.classList.add('is-hidden');
+    btn.disabled = true;
+    if (status) status.textContent = '0 of 3 preferences selected';
+    list.innerHTML = '';
+  }
+  syncTrayPadding();
+}
+
+function renumberPassengers() {
+  const forms = [...document.querySelectorAll('.passenger-form')];
+  forms.forEach((form, idx) => {
+    const title = form.querySelector('.passenger-title');
+    if (title) title.textContent = `Passenger ${idx + 1}`;
+  });
+  const addBtn = document.getElementById('btn-add-passenger');
+  if (addBtn) addBtn.disabled = forms.length >= 4;
+}
+
+function addPassenger(defaultName = '', defaultAge = '') {
+  const existingCount = document.querySelectorAll('.passenger-form').length;
+  if (existingCount >= 4) {
+    showToast('Tatkal bookings allow up to 4 passengers per PNR.');
+    return;
+  }
+
+  const uid = nextPassengerId++;
+  const container = document.getElementById('passenger-list');
+  const div = document.createElement('div');
+  div.className = 'passenger-form';
+  div.dataset.pid = String(uid);
+
+  const isFirst = existingCount === 0;
+  const nameVal = defaultName || (isFirst ? 'Varun Maya' : '');
+  const ageVal = defaultAge || (isFirst ? '25' : '');
+
+  div.innerHTML = `
+    <div class="passenger-header">
+      <h3 class="passenger-title">Passenger ${existingCount + 1}</h3>
+      ${!isFirst ? `<button type="button" class="remove-passenger" aria-label="Remove passenger">Remove</button>` : ''}
+    </div>
+    <div class="form-group-row">
+      <div class="field-group">
+        <label class="field-label" for="p-name-${uid}">Full Name <span class="required-mark" aria-hidden="true">*</span></label>
+        <input type="text" id="p-name-${uid}" class="p-name" placeholder="As on Govt. ID" value="${escapeHtml(nameVal)}" autocomplete="name">
+        <div id="p-name-err-${uid}" class="field-error is-hidden" role="alert"></div>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="p-age-${uid}">Age <span class="required-mark" aria-hidden="true">*</span></label>
+        <input type="number" id="p-age-${uid}" class="p-age" min="1" max="125" placeholder="Years" value="${escapeHtml(ageVal)}">
+        <div id="p-age-err-${uid}" class="field-error is-hidden" role="alert"></div>
+      </div>
+    </div>
+    <div class="form-group-row">
+      <div class="field-group">
+        <label class="field-label" for="p-gender-${uid}">Gender</label>
+        <select id="p-gender-${uid}" class="p-gender">
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="p-berth-${uid}">Berth Preference</label>
+        <select id="p-berth-${uid}" class="p-berth">
+          <option value="Lower">Lower</option>
+          <option value="Middle">Middle</option>
+          <option value="Upper">Upper</option>
+          <option value="Side Lower">Side Lower</option>
+        </select>
+      </div>
+    </div>
+  `;
+
+  container.appendChild(div);
+
+  const nameInput = div.querySelector('.p-name');
+  const ageInput = div.querySelector('.p-age');
+  nameInput.addEventListener('blur', () => {
+    if (nameInput.value.trim() || nameInput.getAttribute('aria-invalid') === 'true') {
+      validateSinglePassengerField(div, 'name');
+    }
+  });
+  ageInput.addEventListener('blur', () => {
+    if (ageInput.value.trim() || ageInput.getAttribute('aria-invalid') === 'true') {
+      validateSinglePassengerField(div, 'age');
+    }
+  });
+  nameInput.addEventListener('input', () => {
+    if (nameInput.getAttribute('aria-invalid') === 'true') validateSinglePassengerField(div, 'name');
+  });
+  ageInput.addEventListener('input', () => {
+    if (ageInput.getAttribute('aria-invalid') === 'true') validateSinglePassengerField(div, 'age');
+  });
+
+  div.querySelector('.remove-passenger')?.addEventListener('click', () => {
+    div.remove();
+    renumberPassengers();
+  });
+
+  renumberPassengers();
+}
+
+function validateSinglePassengerField(block, field) {
+  const uid = block.dataset.pid;
+  if (field === 'name') {
+    const input = block.querySelector('.p-name');
+    const err = document.getElementById(`p-name-err-${uid}`);
+    const val = (input.value || '').trim();
+    if (!val) {
+      setFieldError(input, err, 'Enter passenger full name.');
+      return false;
+    }
+    setFieldError(input, err, '');
+    return true;
+  }
+  if (field === 'age') {
+    const input = block.querySelector('.p-age');
+    const err = document.getElementById(`p-age-err-${uid}`);
+    const age = Number(input.value);
+    if (!input.value.trim() || !Number.isInteger(age) || age < 1 || age > 125) {
+      setFieldError(input, err, 'Enter a valid age (1–125).');
+      return false;
+    }
+    setFieldError(input, err, '');
+    return true;
+  }
+  return true;
+}
+
+function validatePassengers() {
+  const forms = [...document.querySelectorAll('.passenger-form')];
+  const summary = document.getElementById('passenger-error-summary');
+  const errors = [];
+  let firstInvalid = null;
+
+  forms.forEach((form, idx) => {
+    if (!validateSinglePassengerField(form, 'name')) {
+      const inp = form.querySelector('.p-name');
+      firstInvalid = firstInvalid || inp;
+      errors.push(`Passenger ${idx + 1}: enter full name`);
+    }
+    if (!validateSinglePassengerField(form, 'age')) {
+      const inp = form.querySelector('.p-age');
+      firstInvalid = firstInvalid || inp;
+      errors.push(`Passenger ${idx + 1}: enter age between 1 and 125`);
+    }
+  });
+
+  if (errors.length) {
+    if (summary) {
+      summary.innerHTML = `<strong>Please fix ${errors.length} field${errors.length > 1 ? 's' : ''}:</strong> ${escapeHtml(errors.join(' · '))}`;
+      summary.classList.remove('is-hidden');
+    }
+    firstInvalid?.focus();
+    return false;
+  }
+  summary?.classList.add('is-hidden');
+  return true;
+}
+
+function collectPassengers() {
+  return [...document.querySelectorAll('.passenger-form')].map((form, idx) => ({
+    name: (form.querySelector('.p-name')?.value || '').trim() || `Passenger ${idx + 1}`,
+    age: (form.querySelector('.p-age')?.value || '').trim() || '25',
+    gender: form.querySelector('.p-gender')?.value || 'Male',
+    berth: form.querySelector('.p-berth')?.value || 'Lower'
+  }));
+}
+
+function updateReviewScreen() {
+  syncJourney();
+  const prefsText = document.getElementById('review-prefs-text');
+  const passText = document.getElementById('review-pass-text');
+  const payReview = document.getElementById('review-payment');
+  const fareReview = document.getElementById('review-fare-text');
+
+  const isFlex = document.getElementById('flex-booking-checkbox')?.checked;
+  if (prefsText) {
+    if (selectedPreferences.length > 0) {
+      const list = selectedPreferences.map((p, i) => `${i + 1}. ${p.number} ${p.name} (${p.trainClass})`).join(' · ');
+      prefsText.textContent = `${list}${isFlex ? ' · Flexible fallback enabled' : ''}`;
+    } else {
+      prefsText.textContent = 'None';
+    }
+  }
+
+  const passengers = collectPassengers();
+  if (passText) {
+    passText.textContent = passengers.map(p => `${p.name} (${p.age}, ${p.gender}, ${p.berth})`).join(' · ');
+  }
+
+  const payment = getSelectedPayment();
+  if (payReview) {
+    payReview.innerHTML = `<strong>Payment:</strong> <span>${escapeHtml(payment.label)}</span>`;
+  }
+
+  const baseFare = selectedPreferences[0]?.fare || 1945;
+  const totalEst = baseFare * passengers.length;
+  if (fareReview) {
+    fareReview.textContent = `₹${totalEst.toLocaleString('en-IN')} (${passengers.length} passenger${passengers.length > 1 ? 's' : ''})`;
+  }
+}
+
+function resolveAllocationOutcome() {
+  const scen = window.activeScenario;
+  const passengers = collectPassengers();
+  const p1 = selectedPreferences[0] || {
+    trainId: '12952', number: '12952', name: 'Mumbai Rajdhani', trainClass: '3A', fare: 1945
+  };
+  const p2 = selectedPreferences[1] || {
+    trainId: '22210', number: '22210', name: 'MMCT Duronto', trainClass: '3A', fare: 1845
+  };
+  const p3 = selectedPreferences[2] || {
+    trainId: '12954', number: '12954', name: 'Aug Kranti Rajdhani', trainClass: '3A', fare: 1890
+  };
+
+  let targetPref = p1;
+  if (scen === 'waterfall' || scen === 'queue' || scen === 'queuefail') {
+    targetPref = p2;
+  }
+
+  const scenData = mockData.allocationResults[scen] || mockData.allocationResults.happy;
+  const coach = COACH_PREFIX[targetPref.trainClass] || scenData.coach || 'B2';
+  const totalFare = (targetPref.fare || 1845) * passengers.length;
+
+  allocatedBooking = {
+    scenario: scen,
+    p1, p2, p3,
+    allocatedTrain: targetPref,
+    coach,
+    berths: scenData.berths || ['41/LB', '43/UB', '44/MB', '46/SL'],
+    totalFare,
+    pnr: scenData.pnr || '4827163951',
+    txnId: scenData.txnId || 'TXN8F42A9C3',
+    passengers,
+    payment: getSelectedPayment()
+  };
+  return allocatedBooking;
+}
+
+function resetApp() {
+  clearAllTimers();
+  if (activeModal) closeModal(activeModal.id);
+
+  window.activeScenario = 'happy';
+  window.simSpeed = 1;
+  updateSimBarActiveStates('scenario', 'btn-scenario-happy');
+  updateSimBarActiveStates('speed', 'btn-speed-1');
+  const scenarioLabel = document.getElementById('sim-current-scenario');
+  if (scenarioLabel) scenarioLabel.textContent = 'Scenario: Happy Path';
+
+  selectedPreferences = [];
+  nextPassengerId = 1;
+  allocatedBooking = null;
+
+  const passengerList = document.getElementById('passenger-list');
+  if (passengerList) passengerList.innerHTML = '';
+  addPassenger('Varun Maya', '25');
+  document.getElementById('passenger-error-summary')?.classList.add('is-hidden');
+
+  const upiRadio = document.getElementById('radio-upi');
+  if (upiRadio) upiRadio.checked = true;
+  document.getElementById('upi-fields')?.classList.remove('is-hidden');
+  document.getElementById('card-fields')?.classList.add('is-hidden');
+  const upiInput = document.getElementById('input-upi-id');
+  if (upiInput) {
+    upiInput.value = 'varunmaya@okaxis';
+    setFieldError(upiInput, document.getElementById('error-upi-id'), '');
+  }
+
+  const fromInput = document.getElementById('input-from');
+  const toInput = document.getElementById('input-to');
+  const dateInput = document.getElementById('input-date');
+  const quotaSelect = document.getElementById('select-quota');
+  const flexCheckbox = document.getElementById('flex-booking-checkbox');
+  if (fromInput) fromInput.value = 'NEW DELHI - NDLS';
+  if (toInput) toInput.value = 'MUMBAI CENTRAL - MMCT';
+  if (dateInput) dateInput.value = '2026-08-28';
+  if (quotaSelect) quotaSelect.value = 'Tatkal';
+  if (flexCheckbox) flexCheckbox.checked = false;
+  clearFieldError('from');
+  clearFieldError('to');
+
+  syncDateTabs();
+  syncJourney();
+  updateTatkalHint();
+  renderTrains();
+  updatePreferencesTray();
+  showDraftStep(1);
+  navigateTo('HOME', false);
+}
+
+function clearAllTimers() {
+  runToken++;
+  timers.forEach(handle => {
+    clearTimeout(handle);
+    clearInterval(handle);
+  });
+  timers = [];
+}
+
+function scheduleTimeout(fn, ms) {
+  const token = runToken;
+  const id = setTimeout(() => {
+    if (token === runToken) fn();
+  }, ms);
+  timers.push(id);
+  return id;
+}
+
+function scheduleInterval(fn, ms) {
+  const token = runToken;
+  const id = setInterval(() => {
+    if (token === runToken) fn();
+  }, ms);
+  timers.push(id);
+  return id;
+}
+
+function navigateTo(screenId, moveFocus = true) {
+  currentScreen = screenId;
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const normalized = screenId.toLowerCase().replace(/_/g, '-');
+  const screen = document.getElementById(`screen-${normalized}`);
+  if (screen) screen.classList.add('active');
+  window.scrollTo(0, 0);
+  if (moveFocus) {
+    document.getElementById('app-content')?.focus({ preventScroll: true });
+  }
+}
+
+function showDraftStep(stepNumber) {
+  currentDraftStep = stepNumber;
+  [1, 2, 3].forEach(n => {
+    document.getElementById(`draft-step-${n}`)?.classList.toggle('is-hidden', n !== stepNumber);
+  });
+
+  const items = document.querySelectorAll('#draft-step-indicator .step-item');
+  items.forEach((item, index) => {
+    const step = index + 1;
+    const btn = item.querySelector('.step-btn');
+    item.classList.toggle('active', step === stepNumber);
+    item.classList.toggle('completed', step < stepNumber);
+    if (btn) {
+      if (step === stepNumber) btn.setAttribute('aria-current', 'step');
+      else btn.removeAttribute('aria-current');
+      btn.disabled = step > stepNumber;
+    }
+  });
+
+  document.querySelectorAll('#draft-step-indicator .step-line').forEach((line, index) => {
+    line.classList.toggle('completed', index < stepNumber - 1);
+  });
+}
+
+function startLockedCountdown() {
+  clearAllTimers();
+  const booking = resolveAllocationOutcome();
+  navigateTo('LOCKED');
+
+  const summary = document.getElementById('lock-summary');
+  if (summary) {
+    const prefList = selectedPreferences.length
+      ? selectedPreferences.map((p, i) => `${i + 1}. ${p.number} ${p.name} (${p.trainClass})`).join('<br>')
+      : `1. ${booking.p1.number} ${booking.p1.name} (${booking.p1.trainClass})`;
+    summary.innerHTML = `<strong>Locked Order:</strong><br>${prefList}<br><strong>Passengers:</strong> ${booking.passengers.length} · <strong>Payment:</strong> ${escapeHtml(booking.payment.label)}`;
+  }
+
+  const timeEl = document.getElementById('lock-countdown-time');
+  if (timeEl) timeEl.textContent = '00:00:08';
+
+  if (window.simSpeed === 0) {
+    runAllocation();
+    return;
+  }
+
+  let remaining = 8;
+  scheduleInterval(() => {
+    remaining--;
+    if (remaining <= 0) {
+      if (timeEl) timeEl.textContent = '00:00:00';
+      clearAllTimers();
+      runAllocation();
+    } else if (timeEl) {
+      timeEl.textContent = `00:00:${String(remaining).padStart(2, '0')}`;
+    }
+  }, 1000 / window.simSpeed);
+}
+
+function setAllocStepBadge(el, statusType, text) {
+  if (!el) return;
+  el.className = `alloc-status-pill alloc-status-${statusType}`;
+  const icon = statusType === 'success' ? SVG_ICONS.check : statusType === 'fail' ? SVG_ICONS.cross : SVG_ICONS.queue;
+  el.innerHTML = `${icon}<span>${escapeHtml(text)}</span>`;
+}
+
+function runAllocation() {
+  clearAllTimers();
+  const booking = allocatedBooking || resolveAllocationOutcome();
+  navigateTo('ALLOCATION');
+
+  const s1 = document.getElementById('alloc-step-1');
+  const s1Label = document.getElementById('alloc-step-1-label');
+  const s1Res = document.getElementById('alloc-step-1-result');
+  const s2 = document.getElementById('alloc-step-2');
+  const s2Label = document.getElementById('alloc-step-2-label');
+  const s2Res = document.getElementById('alloc-step-2-result');
+  const s3 = document.getElementById('alloc-step-3');
+  const sfin = document.getElementById('alloc-final');
+  const successGraphic = document.getElementById('alloc-success-graphic');
+
+  [s1, s2, s3, sfin, successGraphic].forEach(el => el?.classList.add('is-hidden'));
+  if (s1Label) s1Label.textContent = `Checking 1st: ${booking.p1.number} ${booking.p1.name} (${booking.p1.trainClass})...`;
+  if (s2Label) s2Label.textContent = `Trying 2nd: ${booking.p2.number} ${booking.p2.name} (${booking.p2.trainClass})...`;
+  if (s1Res) s1Res.innerHTML = '';
+  if (s2Res) s2Res.innerHTML = '';
+
+  const delay = window.simSpeed === 0 ? 150 : 1200 / window.simSpeed;
+  const scen = window.activeScenario;
+
+  scheduleTimeout(() => {
+    s1?.classList.remove('is-hidden');
+    s1?.classList.add('checking');
+
+    scheduleTimeout(() => {
+      s1?.classList.remove('checking');
+      if (scen === 'waterfall' || scen === 'queue' || scen === 'queuefail') {
+        setAllocStepBadge(s1Res, 'fail', 'Sold out');
+        s2?.classList.remove('is-hidden');
+        s2?.classList.add('checking');
+
+        scheduleTimeout(() => {
+          s2?.classList.remove('checking');
+          if (scen === 'waterfall') {
+            setAllocStepBadge(s2Res, 'success', 'Secured');
+          } else {
+            setAllocStepBadge(s2Res, 'queue', 'Live queue');
+          }
+          finishAllocation();
+        }, delay);
+      } else {
+        setAllocStepBadge(s1Res, 'success', 'Secured');
+        finishAllocation();
+      }
+    }, delay);
+  }, 100);
+}
+
+function finishAllocation() {
+  const scen = window.activeScenario;
+  const sfin = document.getElementById('alloc-final');
+  const successGraphic = document.getElementById('alloc-success-graphic');
+
+  if (sfin) {
+    sfin.classList.remove('is-hidden');
+    if (scen === 'queue' || scen === 'queuefail') {
+      sfin.textContent = 'Moved to Live Queue';
+      sfin.style.color = 'var(--color-warning-text)';
+    } else {
+      successGraphic?.classList.remove('is-hidden');
+      sfin.textContent = 'Seat Secured!';
+      sfin.style.color = 'var(--color-success)';
+    }
+  }
+
+  const finalDelay = window.simSpeed === 0 ? 250 : 950 / window.simSpeed;
+  scheduleTimeout(() => {
+    if (scen === 'queue' || scen === 'queuefail') {
+      startQueue();
+    } else {
+      navigateTo('PAYMENT');
+      startPaymentTimer();
+    }
+  }, finalDelay);
+}
+
+function showFailureScreen(mode) {
+  clearAllTimers();
+  const title = document.getElementById('fail-title');
+  const message = document.getElementById('fail-message');
+  const reassign = document.getElementById('fail-reassign');
+  const retryBtn = document.getElementById('btn-retry-flow');
+
+  if (mode === 'queue') {
+    if (title) title.textContent = 'Ticket Not Secured';
+    if (message) message.textContent = 'The live Tatkal queue closed before a seat became available. Your preferences remain saved for tomorrow.';
+    if (reassign) reassign.textContent = 'Queue closed · No amount was charged to your account';
+    if (retryBtn) retryBtn.textContent = 'Adjust Train Preferences';
+  } else if (mode === 'gateway') {
+    if (title) title.textContent = 'Payment Authorization Failed';
+    if (message) message.textContent = 'The payment gateway did not respond before the Tatkal hold expired. The held seat has been released.';
+    if (reassign) reassign.textContent = 'No money was deducted · Next eligible passenger in queue notified';
+    if (retryBtn) retryBtn.textContent = 'Change Preferences & Retry';
+  } else {
+    if (title) title.textContent = 'Payment Window Expired';
+    if (message) message.textContent = 'You did not complete the payment in time. The held seat has been released.';
+    if (reassign) reassign.textContent = 'Next eligible passenger in the live queue has been notified';
+    if (retryBtn) retryBtn.textContent = 'Change Preferences & Retry';
+  }
+  navigateTo('PAYMENT_FAIL');
+}
+
+function startPaymentTimer() {
+  clearAllTimers();
+  const booking = allocatedBooking || resolveAllocationOutcome();
+  const isFail = window.activeScenario === 'fail';
+  paymentSeconds = isFail ? 10 : 120;
+
+  const timerDigits = document.getElementById('payment-timer-digits');
+  const timerContainer = document.getElementById('payment-timer');
+  const paymentFare = document.getElementById('payment-fare');
+  const paymentTrainInfo = document.getElementById('payment-train-info');
+  const paymentMethodInfo = document.getElementById('payment-method-info');
+  const paymentBannerText = document.getElementById('payment-banner-text');
+  const btnPay = document.getElementById('btn-pay');
+
+  const t = booking.allocatedTrain;
+  const berthsPreview = booking.passengers.map((_, i) => booking.berths[i] || booking.berths[0]).join(', ');
+  const formattedFare = `₹${booking.totalFare.toLocaleString('en-IN')}`;
+
+  if (paymentBannerText) {
+    paymentBannerText.textContent = `Seat secured on ${journey.from.name} → ${journey.to.name}. Complete payment to confirm.`;
+  }
+  if (paymentTrainInfo) {
+    paymentTrainInfo.textContent = `${t.number} ${t.name} (${t.trainClass}) | Coach ${booking.coach} | ${berthsPreview}`;
+  }
+  if (paymentFare) paymentFare.textContent = formattedFare;
+  if (btnPay) btnPay.textContent = `Pay ${formattedFare}`;
+  if (paymentMethodInfo) paymentMethodInfo.textContent = `Pay via ${booking.payment.label}`;
+
+  updateTimerUI(timerDigits, timerContainer);
+
+  if (window.simSpeed === 0 && isFail) {
+    showFailureScreen('expired');
+    return;
+  }
+
+  const delay = window.simSpeed === 0 ? 1000 : 1000 / window.simSpeed;
+  scheduleInterval(() => {
+    paymentSeconds--;
+    updateTimerUI(timerDigits, timerContainer);
+    if (paymentSeconds <= 0) {
+      clearAllTimers();
+      showFailureScreen('expired');
+    }
+  }, delay);
+}
+
+function updateTimerUI(digitsEl, containerEl) {
+  if (!digitsEl) return;
+  const safeSecs = Math.max(0, paymentSeconds);
+  const m = Math.floor(safeSecs / 60);
+  const s = safeSecs % 60;
+  digitsEl.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  containerEl?.classList.toggle('timer-urgent', safeSecs < 30);
+}
+
+function openPaymentAuthModal() {
+  const booking = allocatedBooking || resolveAllocationOutcome();
+  const title = document.getElementById('auth-modal-title');
+  const desc = document.getElementById('auth-modal-desc');
+  const amt = document.getElementById('upi-auth-amount');
+  const proc = document.getElementById('payment-processing');
+  const authBtn = document.getElementById('btn-authorize');
+
+  if (booking.payment.method === 'card') {
+    if (title) title.textContent = 'Card 3D Secure Verification';
+    if (desc) desc.textContent = `Confirm OTP authorization for ${booking.payment.shortLabel}.`;
+  } else {
+    if (title) title.textContent = 'UPI Payment';
+    if (desc) desc.textContent = `Approve the collect request for ${booking.payment.shortLabel} on your UPI app.`;
+  }
+  if (amt) amt.textContent = `₹${booking.totalFare.toLocaleString('en-IN')}`;
+  proc?.classList.add('is-hidden');
+  if (authBtn) authBtn.disabled = false;
+  openModal('upi-auth-modal');
+}
+
+function handlePaymentAuthorization() {
+  const proc = document.getElementById('payment-processing');
+  const authBtn = document.getElementById('btn-authorize');
+  proc?.classList.remove('is-hidden');
+  if (authBtn) authBtn.disabled = true;
+
+  const waitMs = window.simSpeed === 0 ? 150 : 650 / window.simSpeed;
+  scheduleTimeout(() => {
+    closeModal('upi-auth-modal');
+    if (window.activeScenario === 'fail') {
+      showFailureScreen('gateway');
+    } else {
+      completePayment();
+    }
+  }, waitMs);
+}
+
+function completePayment() {
+  clearAllTimers();
+  const booking = allocatedBooking || resolveAllocationOutcome();
+  navigateTo('CONFIRMATION');
+
+  const t = booking.allocatedTrain;
+  const pnrEl = document.getElementById('confirm-pnr');
+  const trainMetaEl = document.getElementById('confirm-train-meta');
+  const journeyEl = document.getElementById('confirm-journey');
+  const payInfoEl = document.getElementById('confirm-payment-info');
+  const innovationEl = document.getElementById('confirm-innovation');
+  const tbody = document.querySelector('#confirm-passenger-table tbody');
+
+  if (pnrEl) pnrEl.textContent = booking.pnr;
+  if (trainMetaEl) trainMetaEl.textContent = `${t.number} · ${t.name} (${t.trainClass})`;
+  if (journeyEl) {
+    journeyEl.textContent = `${journey.from.name} (${journey.from.code}) → ${journey.to.name} (${journey.to.code}) | ${journey.dateLabel}`;
+  }
+  if (payInfoEl) {
+    payInfoEl.textContent = `Txn: ${booking.txnId} | ${booking.payment.label} | ₹${booking.totalFare.toLocaleString('en-IN')}`;
+  }
+  if (innovationEl) {
+    if (booking.scenario === 'waterfall') {
+      innovationEl.innerHTML = `<strong>How your booking was handled:</strong> Primary preference (${escapeHtml(booking.p1.number)} ${escapeHtml(booking.p1.name)}) sold out at 10:00:01 AM, so Smart Allocation Waterfall automatically secured ${escapeHtml(t.number)} ${escapeHtml(t.name)} (${escapeHtml(t.trainClass)}).`;
+    } else if (booking.scenario === 'queue') {
+      innovationEl.innerHTML = `<strong>How your booking was handled:</strong> Your live queue position moved from #8 to #1 as unpaid holds expired, transferring the confirmed berth directly to you.`;
+    } else {
+      innovationEl.innerHTML = `<strong>How your booking was handled:</strong> Your 1st preference (${escapeHtml(t.number)} ${escapeHtml(t.name)}) was locked automatically as soon as the Tatkal window opened.`;
+    }
+  }
+  if (tbody) {
+    tbody.innerHTML = booking.passengers.map((p, i) => {
+      const berth = booking.berths[i] || booking.berths[0];
+      return `<tr>
+        <td>${escapeHtml(p.name)}</td>
+        <td class="tabular-nums">${escapeHtml(p.age)}</td>
+        <td>${escapeHtml(p.gender)}</td>
+        <td>${escapeHtml(p.berth)}</td>
+        <td><span class="text-success font-weight-bold tabular-nums">CNF / ${escapeHtml(booking.coach)} / ${escapeHtml(berth)}</span></td>
+      </tr>`;
+    }).join('');
+  }
+}
+
+function downloadTicketReceipt() {
+  const booking = allocatedBooking || resolveAllocationOutcome();
+  const t = booking.allocatedTrain;
+  const lines = [
+    'IRCTC TATKAL SMART BOOKING — PROTOTYPE E-TICKET',
+    '================================================',
+    `PNR: ${booking.pnr}`,
+    `Train: ${t.number} ${t.name} (${t.trainClass})`,
+    `Journey: ${journey.from.name} (${journey.from.code}) -> ${journey.to.name} (${journey.to.code})`,
+    `Date: ${journey.dateLabel} | Quota: ${journey.quota}`,
+    '',
+    'Passengers:',
+    ...booking.passengers.map((p, i) => `  ${i + 1}. ${p.name} (${p.age}/${p.gender}) — CNF / ${booking.coach} / ${booking.berths[i] || booking.berths[0]}`),
+    '',
+    `Payment: ${booking.payment.label} | Txn: ${booking.txnId} | Total: INR ${booking.totalFare}`
+  ];
+  const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `IRCTC-Ticket-${booking.pnr}.txt`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+  showToast(`Downloaded E-Ticket for PNR ${booking.pnr}`);
+}
+
+function startQueue() {
+  clearAllTimers();
+  const booking = allocatedBooking || resolveAllocationOutcome();
+  navigateTo('QUEUE');
+
+  const isQueueFail = window.activeScenario === 'queuefail';
+  queuePosition = isQueueFail ? 347 : 8;
+  const startPos = queuePosition;
+  const targetPos = isQueueFail ? 300 : 1;
+
+  const posNum = document.getElementById('queue-position-number');
+  const notification = document.getElementById('queue-notification');
+  const queueMessage = document.getElementById('queue-message');
+  const progressBar = document.getElementById('queue-progressbar');
+  const progressFill = document.getElementById('queue-progress-fill');
+  const queuePref = document.getElementById('queue-preference');
+  const fallbackStatus = document.getElementById('queue-fallback-status');
+
+  if (queuePref) {
+    queuePref.textContent = `${journey.from.name} → ${journey.to.name} · ${booking.allocatedTrain.number} (${booking.allocatedTrain.trainClass})`;
+  }
+  if (fallbackStatus) {
+    fallbackStatus.textContent = `${booking.p1.number} sold out · Queued on ${booking.allocatedTrain.number}`;
+  }
+  notification?.classList.add('is-hidden');
+
+  const updateQueueUI = () => {
+    if (posNum) posNum.textContent = String(queuePosition);
+    const pct = isQueueFail
+      ? Math.round(((startPos - queuePosition) / (startPos - targetPos)) * 85 + 15)
+      : Math.round(((startPos - queuePosition) / (startPos - targetPos)) * 85 + 15);
+    if (progressFill) progressFill.style.width = `${Math.min(100, pct)}%`;
+    progressBar?.setAttribute('aria-valuenow', String(Math.min(100, pct)));
+
+    if (!queueMessage) return;
+    if (!isQueueFail) {
+      queueMessage.textContent = queuePosition === 1
+        ? 'You are next! Confirming hold slot...'
+        : 'Your position is moving automatically as unpaid holds expire.';
+    } else if (queuePosition >= 340) {
+      queueMessage.textContent = 'You are at #347. Chances are low this time, but keep your place while the queue clears.';
+    } else if (queuePosition > 320) {
+      queueMessage.textContent = 'Low probability of confirmation. Queue is moving, though alternative travel options are advised.';
+    } else if (queuePosition > 300) {
+      queueMessage.textContent = 'Approaching the Tatkal cutoff window. Still waiting for cancellations...';
+    } else {
+      queueMessage.textContent = 'Queue closed before a berth became available.';
+    }
+  };
+
+  const triggerNext = () => {
+    if (isQueueFail) {
+      if (notification) {
+        notification.textContent = 'Queue closed. No ticket was secured this time.';
+        notification.className = 'info-box mt-3';
+        notification.classList.remove('is-hidden');
+      }
+      scheduleTimeout(() => showFailureScreen('queue'), window.simSpeed === 0 ? 400 : 1200 / window.simSpeed);
+    } else {
+      if (notification) {
+        notification.textContent = 'Seat available! Moving you to payment...';
+        notification.className = 'success-banner mt-3';
+        notification.classList.remove('is-hidden');
+      }
+      scheduleTimeout(() => {
+        navigateTo('PAYMENT');
+        startPaymentTimer();
+      }, window.simSpeed === 0 ? 300 : 850 / window.simSpeed);
+    }
+  };
+
+  updateQueueUI();
+
+  if (window.simSpeed === 0) {
+    queuePosition = targetPos;
+    updateQueueUI();
+    triggerNext();
+    return;
+  }
+
+  const delay = (isQueueFail ? 350 : 2200) / window.simSpeed;
+  scheduleInterval(() => {
+    if (queuePosition > targetPos) {
+      queuePosition = isQueueFail ? Math.max(targetPos, queuePosition - 2) : queuePosition - 1;
+      updateQueueUI();
+      if (queuePosition === targetPos) {
+        clearAllTimers();
+        triggerNext();
+      }
+    }
+  }, delay);
+}
+
+window.navigateTo = navigateTo;
+window.resetApp = resetApp;
+
+window.setEmbedView = function (viewName) {
+  clearAllTimers();
+  closeModal('upi-auth-modal');
+  closeModal('utility-modal');
+
+  selectedPreferences = [
+    { id: '12952-3A', trainId: '12952', trainClass: '3A', name: 'Mumbai Rajdhani', number: '12952', fare: 1945 },
+    { id: '12954-3A', trainId: '12954', trainClass: '3A', name: 'Aug Kranti Rajdhani', number: '12954', fare: 1890 },
+    { id: '12926-3A', trainId: '12926', trainClass: '3A', name: 'Paschim Express', number: '12926', fare: 1610 }
+  ];
+  const flexBox = document.getElementById('flex-booking-checkbox');
+  if (flexBox) flexBox.checked = true;
+
+  const pList = document.getElementById('passenger-list');
+  if (pList && !pList.querySelector('.passenger-form')) {
+    addPassenger('Varun Maya', '28');
+  }
+
+  if (viewName === 'step1') {
+    navigateTo('RESULTS');
+    renderTrains();
+    updatePreferencesTray();
+  } else if (viewName === 'step1_draft') {
+    navigateTo('DRAFT');
+    showDraftStep(1);
+  } else if (viewName === 'step1_locked') {
+    window.activeScenario = 'happy';
+    allocatedBooking = resolveAllocationOutcome();
+    navigateTo('LOCKED');
+    const lockSummary = document.getElementById('lock-summary');
+    if (lockSummary) {
+      lockSummary.innerHTML = '<strong>Locked Preferences:</strong> 1st: 12952 Mumbai Rajdhani (3A) · 2nd: 12954 Aug Kranti (3A) · 3rd: 12926 Paschim Exp (3A) + Flexible Booking · UPI: varunmaya@okaxis';
+    }
+    const timeEl = document.getElementById('lock-countdown-time');
+    if (timeEl) timeEl.textContent = '00:18:00';
+  } else if (viewName === 'step2') {
+    window.activeScenario = 'queue';
+    allocatedBooking = resolveAllocationOutcome();
+    navigateTo('QUEUE');
+    queuePosition = 8;
+    const posNum = document.getElementById('queue-position-number');
+    const progressFill = document.getElementById('queue-progress-fill');
+    const progressBar = document.getElementById('queue-progressbar');
+    const queuePref = document.getElementById('queue-preference');
+    const fallbackStatus = document.getElementById('queue-fallback-status');
+    const queueMessage = document.getElementById('queue-message');
+    const notification = document.getElementById('queue-notification');
+    if (posNum) posNum.textContent = '8';
+    if (progressFill) progressFill.style.width = '25%';
+    progressBar?.setAttribute('aria-valuenow', '25');
+    if (queuePref) queuePref.textContent = 'New Delhi → Mumbai Central · 12952 Mumbai Rajdhani (3A)';
+    if (fallbackStatus) fallbackStatus.textContent = '1st round full · Holding live queue slot';
+    if (queueMessage) queueMessage.textContent = 'Your position moves automatically when someone ahead fails to pay in 2 minutes.';
+    notification?.classList.add('is-hidden');
+    scheduleInterval(() => {
+      queuePosition = queuePosition <= 4 ? 8 : queuePosition - 1;
+      if (posNum) posNum.textContent = String(queuePosition);
+      const pct = Math.round(((8 - queuePosition) / 7) * 60 + 25);
+      if (progressFill) progressFill.style.width = `${pct}%`;
+      progressBar?.setAttribute('aria-valuenow', String(pct));
+    }, 2200);
+  } else if (viewName === 'step2_pay') {
+    window.activeScenario = 'happy';
+    allocatedBooking = resolveAllocationOutcome();
+    navigateTo('PAYMENT');
+    startPaymentTimer();
+  } else if (viewName === 'step3') {
+    window.activeScenario = 'happy';
+    allocatedBooking = resolveAllocationOutcome();
+    completePayment();
+  } else if (viewName === 'step3_fail') {
+    window.activeScenario = 'queuefail';
+    allocatedBooking = resolveAllocationOutcome();
+    showFailureScreen('queue');
+  }
+};
+  </script>
+</body>
+</html>

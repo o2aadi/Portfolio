@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IRCTC Tatkal Smart Booking — Simple Case Study</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    try { localStorage.setItem('seecode:live', 'on'); } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <main id="main-content" class="page-container">
+
+    <!-- Hero Header -->
+    <header>
+      <p class="eyebrow">Case Study • Train Ticket Booking</p>
+      <p class="kicker">Fixing India's 10:00 AM Train Rush:</p>
+      <h1>Making IRCTC Tatkal Booking Fair and Crash-Free</h1>
+      <p class="lead">
+        Every morning at <strong>10:00 AM</strong>, <strong>3 to 5+ lakh people</strong> open IRCTC at the exact same time (from <strong>82–85 lakh</strong> daily logins), while automated bots drive up to <strong>50%</strong> of early login attempts and busy trains sell out in <strong>30–120 seconds</strong>. This project fixes that rush with two simple steps: <strong>save your details early</strong> and use a <strong>fair waiting room</strong>.
+      </p>
+    </header>
+
+    <!-- 1. Executive Snapshot Card -->
+    <section aria-label="Quick Summary">
+      <div class="snapshot-card">
+        <div class="snapshot-grid">
+          <div>
+            <span class="meta-label">Created By</span>
+            <div class="meta-value">Aditya</div>
+          </div>
+          <div>
+            <span class="meta-label">Project Name</span>
+            <div class="meta-value">Tatkal Smart Booking</div>
+          </div>
+          <div>
+            <span class="meta-label">Project Type</span>
+            <div class="meta-value">Hackathon Prototype</div>
+          </div>
+          <div>
+            <span class="meta-label">Booking Window</span>
+            <div class="meta-value tabular">9:30 AM – 10:02 AM</div>
+          </div>
+          <div>
+            <span class="meta-label">Main Idea</span>
+            <div class="meta-value">Save Early + Fair Queue</div>
+          </div>
+          <div>
+            <span class="meta-label">Inspired By</span>
+            <div class="meta-value">Ticketmaster Queue</div>
+          </div>
+        </div>
+
+        <div class="snapshot-divider"></div>
+
+        <div class="snapshot-win">
+          <span class="snapshot-win-tag">The Win:</span>
+          <span>People fill out forms calmly before <strong>10:00 AM</strong>, need <strong>0 clicks</strong> at 10:00 AM, and get a fair turn without crashing the servers.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. The Numbers (Metrics Strip) -->
+    <section class="section" aria-labelledby="sec-numbers">
+      <h2 id="sec-numbers">The Problem in Numbers</h2>
+      <p class="section-intro">Official Indian Railways (PIB) &amp; IRCTC data shows why 10:00 AM breaks:</p>
+
+      <div class="metrics-grid">
+        <div class="metric-card is-dark">
+          <div class="metric-kicker">Peak Rush at 10 AM</div>
+          <div class="metric-number tabular">3–5+ Lakh</div>
+          <p class="metric-desc">People log in together (from <strong>82–85 lakh</strong> daily logins), and bots make up <strong>up to 50%</strong> of early logins.</p>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-kicker">Peak Booking Speed</div>
+          <div class="metric-number tabular">31,814 / min</div>
+          <p class="metric-desc">Record tickets booked in 1 minute (of <strong>14.5–15.6 lakh</strong> daily online tickets). Busy routes sell out in <strong>30–120 sec</strong>.</p>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-kicker">Clicks Needed at 10 AM</div>
+          <div class="metric-number tabular">0 Clicks</div>
+          <p class="metric-desc">With the new design, you save everything early in a calm <strong>30-minute</strong> window.</p>
+        </div>
+      </div>
+
+      <div class="fact-strip">
+        <div class="fact-strip-grid">
+          <div class="fact-item">
+            <span class="fact-dot" aria-hidden="true"></span>
+            <span><strong>30-Min Prep Time:</strong> Save your trip between <strong>9:30–10:00 AM</strong> (AC) or <strong>10:30–11:00 AM</strong> (Non-AC).</span>
+          </div>
+          <div class="fact-item">
+            <span class="fact-dot" aria-hidden="true"></span>
+            <span><strong>Up to 3 Train Choices:</strong> Pick 1 main train, 2 backup trains, plus an "any train" option.</span>
+          </div>
+          <div class="fact-item">
+            <span class="fact-dot" aria-hidden="true"></span>
+            <span><strong>2-Min Pay Timer:</strong> Seat winners get <strong>2 minutes</strong> for Aadhaar OTP + UPI payment.</span>
+          </div>
+          <div class="fact-item">
+            <span class="fact-dot" aria-hidden="true"></span>
+            <span><strong>Real IRCTC Limits:</strong> Supports up to <strong>4 passengers per PNR</strong> and <strong>2 Tatkal PNRs/day</strong>.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Old Way vs. New Way (3-Column Pivot Matrix) -->
+    <section class="section" aria-labelledby="sec-fixes">
+      <h2 id="sec-fixes">Why the Old Way Breaks — And How We Fixed It</h2>
+      <p class="section-intro">Every step at 10:00 AM was rebuilt to remove rush, stop bots, and protect the servers.</p>
+
+      <div class="pivot-card" role="table" aria-label="Comparison of old and new Tatkal booking steps">
+        <div class="pivot-header" role="row">
+          <div class="pivot-col-head" role="columnheader">What Happens Today</div>
+          <div class="pivot-col-head is-problem" role="columnheader">Why It Breaks</div>
+          <div class="pivot-col-head is-solution" role="columnheader">What We Built</div>
+        </div>
+
+        <!-- Row 1 -->
+        <div class="pivot-row" role="row">
+          <div class="pivot-cell" role="cell">
+            <span class="pill pill-neutral tabular">10:00 AM Sharp</span>
+            <span class="pivot-cell-title">Type Everything at Once</span>
+            <p class="pivot-line">Lakhs of users search and type names together.</p>
+          </div>
+          <div class="pivot-cell" role="cell">
+            <span class="pill pill-red">Server Freeze</span>
+            <span class="pivot-cell-title">Database Overload</span>
+            <p class="pivot-line">Massive traffic locks pages before payment opens.</p>
+          </div>
+          <div class="pivot-cell" role="cell">
+            <span class="pill pill-green tabular">9:30–10:00 AM</span>
+            <span class="pivot-cell-title">30-Min Early Draft</span>
+            <p class="pivot-line">Save trains, names, and UPI calmly beforehand.</p>
+          </div>
+        </div>
+
+        <!-- Row 2 -->
+        <div class="pivot-row" role="row">
+          <div class="pivot-cell" role="cell">
+            <span class="pill pill-neutral">Speed Race</span>
+            <span class="pivot-cell-title">Fastest Click Wins</span>
+            <p class="pivot-line">Normal travelers race against software.</p>
+          </div>
+          <div class="pivot-cell" role="cell">
+            <span class="pill pill-red">Bots Beat 4G</span>
+            <span class="pivot-cell-title">Unfair Internet Gap</span>
+            <p class="pivot-line">Up to 50% of early logins are bots beating 4G users.</p>
+          </div>
+          <div class="pivot-cell" role="cell">
+            <span class="pill pill-green tabular">0 Clicks at 10 AM</span>
+            <span class="pivot-cell-title">Fair Random Queue</span>
+            <p class="pivot-line">Everyone gets an equal draw number.</p>
+          </div>
+        </div>
+
+        <!-- Row 3 -->
+        <div class="pivot-row" role="row">
+          <div class="pivot-cell" role="cell">
+            <span class="pill pill-neutral">Start Over</span>
+            <span class="pivot-cell-title">Endless Retrying</span>
+            <p class="pivot-line">Rejected users hit Refresh from Step 1.</p>
+          </div>
+          <div class="pivot-cell" role="cell">
+            <span class="pill pill-red">Crash Loop</span>
+            <span class="pivot-cell-title">Traffic Multiplies</span>
+            <p class="pivot-line">Repeated retries overload servers during peak spikes.</p>
+          </div>
+          <div class="pivot-cell" role="cell">
+            <span class="pill pill-green tabular">2-Min Turn</span>
+            <span class="pivot-cell-title">Pass-Down + Instant End</span>
+            <p class="pivot-line">Unpaid seats pass on; others see Sold Out.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3B. Simple Flow Diagrams (SeeCode Live Interactive) -->
+    <section class="section" id="flow-diagrams" aria-labelledby="sec-flows">
+      <h2 id="sec-flows">Step-by-Step Flows: Old vs. New</h2>
+      <p class="section-intro">Three live interactive diagrams. Hover or click any box to inspect its connections.</p>
+
+      <!-- Old Flow -->
+      <div class="showcase-block" style="margin-top: 24px;">
+        <h3>1. Old Flow (Why 10:00 AM Crashes)</h3>
+        <div class="diagram-frame is-live">
+          <iframe class="diagram-iframe is-flow-old" data-src="diagrams/old-flow.html?embed=1&amp;theme=light" title="Interactive Old Tatkal Flow diagram"></iframe>
+        </div>
+        <div class="annotations-grid" style="margin-top: 16px;">
+          <div class="annotation-item">
+            <span class="annotation-badge" aria-hidden="true">1</span>
+            <p class="annotation-text"><strong>Speed Race:</strong> Everyone logs in and types at <strong>10:00 AM</strong>. Bots make up to 50% of early logins and beat 4G phones.</p>
+          </div>
+          <div class="annotation-item">
+            <span class="annotation-badge" aria-hidden="true">2</span>
+            <p class="annotation-text"><strong>Refresh Loop:</strong> When pages freeze, users hit Refresh over and over, overloading the servers.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- New Flow -->
+      <div class="showcase-block">
+        <h3>2. New Flow (Save Early + Fair Queue)</h3>
+        <div class="diagram-frame is-live">
+          <iframe class="diagram-iframe is-flow-new" data-src="diagrams/new-flow.html?embed=1&amp;theme=light" title="Interactive New Tatkal Flow diagram"></iframe>
+        </div>
+        <div class="annotations-grid" style="margin-top: 16px;">
+          <div class="annotation-item">
+            <span class="annotation-badge" aria-hidden="true">1</span>
+            <p class="annotation-text"><strong>0 Clicks at 10 AM:</strong> You save trains and UPI between <strong>9:30 and 10:00 AM</strong>, then wait for a random queue number.</p>
+          </div>
+          <div class="annotation-item">
+            <span class="annotation-badge" aria-hidden="true">2</span>
+            <p class="annotation-text"><strong>No Wasted Seats:</strong> Seat winners get <strong>2 minutes</strong> to pay. If one misses, the next person in line gets the seat right away.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Side-by-Side Comparison -->
+      <div class="showcase-block">
+        <h3>3. Comparison: Old Way vs. New Way</h3>
+        <div class="diagram-frame is-live">
+          <iframe class="diagram-iframe is-flow-compare" data-src="diagrams/flow-comparison.html?embed=1&amp;theme=light" title="Interactive Side-by-Side Comparison diagram"></iframe>
+        </div>
+        <div class="annotations-grid" style="margin-top: 16px;">
+          <div class="annotation-item">
+            <span class="annotation-badge" aria-hidden="true">1</span>
+            <p class="annotation-text"><strong>Move Work Earlier:</strong> Heavy form typing moves out of <strong>10:00 AM</strong> into a calm 30-minute window.</p>
+          </div>
+          <div class="annotation-item">
+            <span class="annotation-badge" aria-hidden="true">2</span>
+            <p class="annotation-text"><strong>Clear End Result:</strong> Instead of frozen screens and retries, users get either a confirmed PNR or an instant <strong>Sold Out</strong> alert.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. How the Prototype Works (3 Annotated Showcase Frames) -->
+    <section class="section" aria-labelledby="sec-prototype">
+      <h2 id="sec-prototype">How the New Booking Flow Works</h2>
+      <p class="section-intro">Here are the 3 simple steps inside the working prototype:</p>
+
+      <!-- Showcase 1: Save Early Draft (Real Prototype UI) -->
+      <div class="showcase-block">
+        <h3>Step 1: Save Your Trip Draft Early (9:30 AM – 10:00 AM)</h3>
+        <div class="sim-controls">
+          <div class="sim-btn-group" role="group" aria-label="Step 1 prototype screen switcher">
+            <button type="button" class="sim-btn is-active" data-proto-target="proto-step1" data-proto-view="step1" aria-pressed="true">1A: Pick Up to 3 Trains</button>
+            <span class="step-arrow" aria-hidden="true">→</span>
+            <button type="button" class="sim-btn" data-proto-target="proto-step1" data-proto-view="step1_draft" aria-pressed="false">1B: Passengers &amp; UPI</button>
+            <span class="step-arrow" aria-hidden="true">→</span>
+            <button type="button" class="sim-btn" data-proto-target="proto-step1" data-proto-view="step1_locked" aria-pressed="false">1C: Draft Locked</button>
+          </div>
+          <span class="pill pill-blue">Click any step to preview</span>
+        </div>
+        <div class="proto-frame">
+          <iframe id="proto-step1" class="proto-iframe is-step1" src="prototype.html?embed=1&amp;view=step1" title="Real IRCTC Tatkal Smart Booking Step 1 UI: Train preference selection and draft setup"></iframe>
+        </div>
+        <p class="showcase-caption">Actual prototype UI: select up to 3 backup trains, save passenger and UPI details, and lock your draft before 10:00 AM.</p>
+
+        <div class="annotations-grid">
+          <div class="annotation-item">
+            <span class="annotation-badge" aria-hidden="true">1</span>
+            <p class="annotation-text"><strong>Up to 3 Backup Trains:</strong> Click any class pill inside the frame above to change your #1, #2, and #3 train preferences or toggle Flexible Booking.</p>
+          </div>
+          <div class="annotation-item">
+            <span class="annotation-badge" aria-hidden="true">2</span>
+            <p class="annotation-text"><strong>Saved Before the Rush:</strong> Switch to <strong>1B</strong> and <strong>1C</strong> above to see the real passenger/UPI form and locked pre-10:00 AM countdown screen.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Showcase 2: Fair Queue & 2-Minute Payment (Real Prototype UI) -->
+      <div class="showcase-block">
+        <h3>Step 2: Wait in the Fair Queue at 10:00 AM</h3>
+        <div class="sim-controls">
+          <div class="sim-btn-group" role="group" aria-label="Step 2 prototype screen switcher">
+            <button type="button" class="sim-btn is-active" data-proto-target="proto-step2" data-proto-view="step2" aria-pressed="true">10:00 AM — Live Queue (#8)</button>
+            <span class="step-arrow" aria-hidden="true">→</span>
+            <button type="button" class="sim-btn" data-proto-target="proto-step2" data-proto-view="step2_pay" aria-pressed="false">Seat Won — 2-Min Pay Hold</button>
+          </div>
+          <span class="pill pill-blue tabular">Click any step to preview</span>
+        </div>
+        <div class="proto-frame">
+          <iframe id="proto-step2" class="proto-iframe is-step2" src="prototype.html?embed=1&amp;view=step2" title="Real IRCTC Tatkal Smart Booking Step 2 UI: Live Tatkal queue and 2-minute payment timer"></iframe>
+        </div>
+        <p class="showcase-caption">Actual prototype UI: switch between the live waiting-room queue (#8 moving forward) and the 2-minute UPI payment hold screen.</p>
+
+        <div class="annotations-grid">
+          <div class="annotation-item">
+            <span class="annotation-badge" aria-hidden="true">1</span>
+            <p class="annotation-text"><strong>Random &amp; Fair:</strong> At 10:00 AM, the database gives every saved draft a queue position. Nobody can use bots to jump ahead.</p>
+          </div>
+          <div class="annotation-item">
+            <span class="annotation-badge" aria-hidden="true">2</span>
+            <p class="annotation-text"><strong>2-Minute Protected Payment:</strong> Only seat-holders enter payment at once. Click <strong>Pay ₹1,945</strong> on the second view to test the UPI modal.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Showcase 3: Clear Final Outcomes (Real Prototype UI) -->
+      <div class="showcase-block">
+        <h3>Step 3: Instant Confirmed Ticket — Or Honest Sold-Out Notice</h3>
+        <div class="sim-controls">
+          <div class="sim-btn-group" role="group" aria-label="Step 3 prototype screen switcher">
+            <button type="button" class="sim-btn is-active" data-proto-target="proto-step3" data-proto-view="step3" aria-pressed="true">Result A: Confirmed E-Ticket</button>
+            <span class="step-arrow" aria-hidden="true">↔</span>
+            <button type="button" class="sim-btn" data-proto-target="proto-step3" data-proto-view="step3_fail" aria-pressed="false">Result B: Ticket Not Secured</button>
+          </div>
+          <span class="pill pill-blue">Click to compare</span>
+        </div>
+        <div class="proto-frame">
+          <iframe id="proto-step3" class="proto-iframe is-step3" src="prototype.html?embed=1&amp;view=step3" title="Real IRCTC Tatkal Smart Booking Step 3 UI: Confirmed E-Ticket and Queue Not Secured screen"></iframe>
+        </div>
+        <p class="showcase-caption">Actual prototype UI: toggle between the confirmed PNR E-Ticket and the clear queue-closed notice.</p>
+
+        <div class="annotations-grid">
+          <div class="annotation-item">
+            <span class="annotation-badge" aria-hidden="true">1</span>
+            <p class="annotation-text"><strong>Confirmed E-Ticket:</strong> Winners see their PNR (<strong>4827163951</strong>), coach, berth (<strong>CNF / B2 / 41/LB</strong>), and transaction summary.</p>
+          </div>
+          <div class="annotation-item">
+            <span class="annotation-badge" aria-hidden="true">2</span>
+            <p class="annotation-text"><strong>Honest End Notice:</strong> Unsuccessful users see <strong>Ticket Not Secured</strong> with zero charges—no frozen screens or blind refreshing.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. The 4 Simple System Rules (Dark Spec Card) -->
+    <section class="section" aria-labelledby="sec-rules">
+      <h2 id="sec-rules">The 4 Simple Rules Behind This Design</h2>
+      <p class="section-intro">The entire solution fits into four clear rules:</p>
+
+      <div class="spec-card">
+        <div class="spec-header">
+          <span class="spec-filename">tatkal-queue-rules.md</span>
+          <span class="spec-pill">SYSTEM RULES</span>
+        </div>
+        <div class="spec-body">
+          <div class="spec-line">
+            <span class="spec-idx" aria-hidden="true">01</span>
+            <div><span class="spec-key">early_window:</span> 9:30 AM – 10:00 AM <span class="spec-note">// Save up to 3 trains, names &amp; UPI early</span></div>
+          </div>
+          <div class="spec-line">
+            <span class="spec-idx" aria-hidden="true">02</span>
+            <div><span class="spec-key">clicks_at_10am:</span> 0 <span class="spec-note">// Server gives random queue numbers automatically</span></div>
+          </div>
+          <div class="spec-line">
+            <span class="spec-idx" aria-hidden="true">03</span>
+            <div><span class="spec-key">payment_timer:</span> 2 minutes <span class="spec-note">// Unpaid seats move straight to the next number</span></div>
+          </div>
+          <div class="spec-line">
+            <span class="spec-idx" aria-hidden="true">04</span>
+            <div><span class="spec-key">sold_out_alert:</span> instant <span class="spec-note">// Far-back users exit cleanly with zero retries</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. What Changes for Everyone (2-Column Payoff + Bottom Takeaway Strip) -->
+    <section class="section" aria-labelledby="sec-impact">
+      <h2 id="sec-impact">What Changes for People and Servers</h2>
+      <p class="section-intro">A fair queue helps both everyday train travelers and IRCTC's technology.</p>
+
+      <div class="payoff-grid">
+        <div class="payoff-card">
+          <h3>For Everyday Passengers</h3>
+          <ul class="clean-list">
+            <li><strong>Equal Odds:</strong> 4G mobile users get the exact same chance as fiber users.</li>
+            <li><strong>30-Min Prep:</strong> Check names and trains calmly between <strong>9:30–10:00 AM</strong>.</li>
+            <li><strong>3 Backup Trains:</strong> Pick up to 3 trains plus "any train" in one draft.</li>
+            <li><strong>2-Min Safe Pay:</strong> Pay <strong>₹1,945</strong> (3A Rajdhani) without frozen payment screens.</li>
+          </ul>
+        </div>
+
+        <div class="payoff-card">
+          <h3>For IRCTC Servers</h3>
+          <ul class="clean-list">
+            <li><strong>0 Clicks at 10 AM:</strong> Heavy form typing moves out of the 10:00 AM rush.</li>
+            <li><strong>No Refresh Loops:</strong> Instant Sold Out stops millions of retries.</li>
+            <li><strong>Protected Checkout:</strong> Only seat winners enter payment at one time.</li>
+            <li><strong>Proven Pattern:</strong> Same waiting-room idea used by <strong>Ticketmaster</strong>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="takeaway-banner">
+        <strong>Simple Idea, Big Relief:</strong> Moving form-filling before <strong>10:00 AM</strong> and using a fair waiting room stops the server crash, blocks bot speed tricks, and gives every traveler an equal chance.
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      <span>IRCTC Tatkal Smart Booking • Case Study</span>
+      <span>Independent hackathon prototype by Aditya — not affiliated with IRCTC or Indian Railways.</span>
+    </footer>
+
+  </main>
+
+  <script>
+    try { localStorage.setItem('seecode:live', 'on'); } catch (e) {}
+
+    (function () {
+      // Wire real embedded prototype views and dynamic height fitting
+      function syncProtoHeight(frame) {
+        try {
+          var doc = frame.contentDocument;
+          if (!doc || !doc.body) return;
+          var activeScreen = doc.querySelector('.screen.active');
+          var main = doc.querySelector('main');
+          var modalOpen = doc.querySelector('.modal-overlay:not(.is-hidden)');
+          var contentH = activeScreen ? activeScreen.scrollHeight : (main ? main.scrollHeight : doc.body.scrollHeight);
+          var h = contentH + 36;
+          if (modalOpen) h = Math.max(h, 460);
+          if (h > 180) frame.style.height = h + 'px';
+        } catch (e) {}
+      }
+
+      document.querySelectorAll('.proto-iframe').forEach(function (frame) {
+        frame.addEventListener('load', function () {
+          syncProtoHeight(frame);
+          setTimeout(function () { syncProtoHeight(frame); }, 180);
+          try {
+            var doc = frame.contentDocument;
+            if (doc && !doc._protoClickHooked) {
+              doc._protoClickHooked = true;
+              doc.addEventListener('click', function () {
+                setTimeout(function () { syncProtoHeight(frame); }, 60);
+                setTimeout(function () { syncProtoHeight(frame); }, 250);
+              }, true);
+            }
+          } catch (e) {}
+        });
+      });
+
+      document.querySelectorAll('[data-proto-target]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var targetId = btn.getAttribute('data-proto-target');
+          var viewName = btn.getAttribute('data-proto-view');
+          var frame = document.getElementById(targetId);
+          var group = btn.closest('.sim-btn-group');
+          if (group) {
+            group.querySelectorAll('[data-proto-target]').forEach(function (other) {
+              var active = other === btn;
+              other.classList.toggle('is-active', active);
+              other.setAttribute('aria-pressed', String(active));
+            });
+          }
+          if (frame) {
+            var switchedInline = false;
+            try {
+              if (frame.contentWindow && typeof frame.contentWindow.setEmbedView === 'function') {
+                frame.contentWindow.setEmbedView(viewName);
+                switchedInline = true;
+                setTimeout(function () { syncProtoHeight(frame); }, 60);
+                setTimeout(function () { syncProtoHeight(frame); }, 240);
+              }
+            } catch (e) {}
+            if (!switchedInline) {
+              frame.src = 'prototype.html?embed=1&view=' + encodeURIComponent(viewName);
+            }
+          }
+        });
+      });
+
+      // Load and build each live SeeCode diagram only when it enters the viewport
+      var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var diagramFrames = document.querySelectorAll('.diagram-iframe');
+
+      function activateDiagram(frame) {
+        if (frame.dataset.activated === '1') return;
+        frame.dataset.activated = '1';
+
+        function syncHeight() {
+          try {
+            var doc = frame.contentDocument;
+            if (!doc || !doc.body) return;
+            var main = doc.querySelector('main');
+            var h = Math.max(doc.body.scrollHeight, main ? main.scrollHeight : 0) + 28;
+            if (h > 150) frame.style.height = h + 'px';
+          } catch (e) {}
+        }
+
+        function initFrame() {
+          try {
+            var win = frame.contentWindow;
+            var doc = frame.contentDocument;
+            if (win && win.SeeCode) {
+              win.SeeCode.setLive(!reduceMotion);
+            }
+            syncHeight();
+            if (doc && !doc._scClickHooked) {
+              doc._scClickHooked = true;
+              doc.addEventListener('click', function () {
+                setTimeout(syncHeight, 80);
+                setTimeout(syncHeight, 320);
+                setTimeout(syncHeight, 600);
+              }, true);
+            }
+          } catch (e) {}
+        }
+
+        frame.addEventListener('load', function () {
+          initFrame();
+          setTimeout(initFrame, 200);
+        });
+
+        var targetSrc = frame.dataset.src;
+        if (targetSrc) {
+          if (reduceMotion) targetSrc += '&motion=still';
+          frame.src = targetSrc;
+        }
+      }
+
+      if ('IntersectionObserver' in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              activateDiagram(entry.target);
+              observer.unobserve(entry.target);
+            }
+          });
+        }, {
+          rootMargin: '0px 0px -40px 0px',
+          threshold: 0.15
+        });
+
+        diagramFrames.forEach(function (frame) {
+          observer.observe(frame);
+        });
+      } else {
+        diagramFrames.forEach(activateDiagram);
+      }
+    })();
+  </script>
+</body>
+</html>

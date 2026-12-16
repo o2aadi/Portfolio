@@ -1,0 +1,28 @@
+{
+  "type": "flowchart",
+  "dir": "LR",
+  "title": "New Tatkal Flow (Save Early + Fair Queue)",
+  "subtitle": "Save details calmly before 10 AM, then wait in a fair random line",
+  "motion": "loop",
+  "watermark": false,
+  "legend": false,
+  "nodes": [
+    { "id": "early", "label": "9:30 AM Draft", "sub": "3 trains + UPI", "shape": "terminal", "icon": "document", "row": 0, "col": 0 },
+    { "id": "wait", "label": "10 AM: 0 Clicks", "sub": "Random queue #", "icon": "clock", "row": 0, "col": 1 },
+    { "id": "token", "label": "Top Number?", "shape": "decision", "row": 0, "col": 2 },
+    { "id": "sold", "label": "Sold Out Alert", "sub": "Exit right away", "kind": "muted", "shape": "terminal", "row": 0, "col": 3 },
+    { "id": "turn", "label": "2-Min Pay Turn", "sub": "Seat held safely", "icon": "lock", "focal": true, "row": 1, "col": 2 },
+    { "id": "pay", "label": "Paid ₹1,945?", "shape": "decision", "icon": "card", "row": 2, "col": 2 },
+    { "id": "next", "label": "Next Person Pays", "sub": "Token #6, #7...", "kind": "optional", "icon": "person", "row": 2, "col": 1 },
+    { "id": "done", "label": "Ticket Confirmed", "sub": "PNR ready", "shape": "terminal", "icon": "check", "row": 2, "col": 3 }
+  ],
+  "edges": [
+    ["early", "wait", "calm prep", "primary"],
+    ["wait", "token", "", "primary"],
+    ["token", "sold", "no", "muted"],
+    ["token", "turn", "yes", "primary"],
+    ["turn", "pay", "", "primary"],
+    ["pay", "next", "missed", "async"],
+    ["pay", "done", "yes", "primary"]
+  ]
+}

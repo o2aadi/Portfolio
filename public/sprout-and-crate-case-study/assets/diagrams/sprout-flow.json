@@ -1,0 +1,33 @@
+{
+  "type": "flowchart",
+  "dir": "LR",
+  "title": "Sprout & Crate Onboarding Flow",
+  "eyebrow": "",
+  "subtitle": "",
+  "skin": "light",
+  "motion": "trace",
+  "size": "wide",
+  "legend": false,
+  "watermark": false,
+  "nodes": [
+    { "id": "welcome", "label": "Welcome", "shape": "terminal", "icon": "heart", "row": 0, "col": 0 },
+    { "id": "value", "label": "Farm Value", "row": 0, "col": 1 },
+    { "id": "coverage", "label": "Area Covered?", "shape": "decision", "icon": "pin", "row": 0, "col": 2 },
+    { "id": "waitlist", "label": "Join Waitlist", "kind": "muted", "icon": "mail", "row": 1, "col": 2 },
+    { "id": "meals", "label": "Household Setup", "icon": "people", "row": 0, "col": 3 },
+    { "id": "diet", "label": "Diet & Allergies", "row": 0, "col": 4 },
+    { "id": "crate", "label": "Customise Box", "focal": true, "icon": "cart", "row": 0, "col": 5 },
+    { "id": "save", "label": "Save & Trial", "icon": "lock", "row": 0, "col": 6 },
+    { "id": "confirm", "label": "Box Confirmed", "shape": "terminal", "focal": true, "icon": "check", "row": 0, "col": 7 }
+  ],
+  "edges": [
+    ["welcome", "value", "", "primary"],
+    ["value", "coverage", "", "primary"],
+    ["coverage", "waitlist", "no"],
+    ["coverage", "meals", "yes", "primary"],
+    ["meals", "diet", "", "primary"],
+    ["diet", "crate", "", "primary"],
+    ["crate", "save", "", "primary"],
+    ["save", "confirm", "", "primary"]
+  ]
+}

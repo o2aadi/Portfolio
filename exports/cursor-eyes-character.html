@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eyes Character — Cursor Tracking Component</title>
+    <style>
+      /* =========================================================
+         Standalone Export: Cursor-Tracking Eyes Character
+         Extracted from Aditya Bhardwaj's Framer Portfolio
+         ========================================================= */
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      /* Demo stage styling (remove or replace when embedding) */
+      body {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #d9d9d9;
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      }
+
+      /* Outer white pill card (.framer-DOaei) */
+      .eyes-character {
+        --spring-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
+        cursor: pointer;
+        user-select: none;
+        -webkit-user-select: none;
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: min-content;
+        height: min-content;
+        padding: 10px 11px;
+        background-color: rgb(255, 255, 255);
+        border-radius: 33px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      /* Glossy dark button pill (.framer-i7k9y4) */
+      .eyes-button {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: min-content;
+        height: 57px;
+        padding: 10px 20px 10px 24px;
+        background-color: rgba(13, 13, 13, 0.5);
+        border-radius: 154px;
+        position: relative;
+        overflow: hidden;
+        box-shadow:
+          0.565274px 0.565274px 1.75872px -0.416667px rgba(0, 0, 0, 0.18),
+          1.44525px 1.44525px 4.49656px -0.833333px rgba(0, 0, 0, 0.18),
+          2.89741px 2.89741px 9.01462px -1.25px rgba(0, 0, 0, 0.18),
+          5.49248px 5.49248px 17.0886px -1.66667px rgba(0, 0, 0, 0.18),
+          10.9174px 10.9174px 33.967px -2.08333px rgba(0, 0, 0, 0.18),
+          24px 24px 74.6705px -2.5px rgba(0, 0, 0, 0.18),
+          inset 0px -16px 48px 0px rgb(0, 0, 0);
+        transition:
+          height 0.7s var(--spring-ease),
+          padding 0.7s var(--spring-ease);
+      }
+
+      .eyes-character:hover .eyes-button,
+      .eyes-character.is-active .eyes-button {
+        height: 66px;
+        padding: 10px 38px;
+      }
+
+      /* Eyes container (.framer-1nxdhyh) */
+      .eyes-pair {
+        position: relative;
+        width: 56px;
+        height: 36px;
+        flex: none;
+      }
+
+      .eye-socket-wrap {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 24px;
+        height: 36px;
+      }
+
+      .eye-socket-wrap.left {
+        left: 0;
+      }
+
+      .eye-socket-wrap.right {
+        right: 0;
+      }
+
+      /* White eye capsule (.framer-hrkt46 / .framer-1wxk6ve) */
+      .eye-sclera {
+        position: absolute;
+        inset: 0;
+        background-color: rgb(255, 254, 253);
+        border-radius: 40px;
+      }
+
+      /* Pupil tracking layer */
+      .eye-pupil-track {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+        will-change: transform;
+      }
+
+      /* Dark pupil (.framer-14dczhu / .framer-1803pib) */
+      .eye-pupil {
+        position: relative;
+        width: 16px;
+        height: 22px;
+        border-radius: 100%;
+        background-color: rgb(12, 12, 12);
+        flex: none;
+      }
+
+      /* Specular highlight dot (.framer-1p1w775 / .framer-1rizh8e) */
+      .eye-glint {
+        position: absolute;
+        width: 3px;
+        height: 3px;
+        border-radius: 100%;
+        background-color: rgb(255, 254, 253);
+        bottom: 3px;
+        left: calc(50% - 1.5px);
+      }
+
+      /* "Hello👋" hover label (.framer-1mp65za + .framer-styles-preset-c1dynp) */
+      .eyes-hello {
+        height: 0;
+        margin-top: 0;
+        opacity: 0;
+        transform: translateY(20px);
+        overflow: hidden;
+        white-space: nowrap;
+        transition:
+          height 0.7s var(--spring-ease),
+          margin-top 0.7s var(--spring-ease),
+          opacity 0.45s ease,
+          transform 0.7s var(--spring-ease);
+      }
+
+      .eyes-character:hover .eyes-hello,
+      .eyes-character.is-active .eyes-hello {
+        height: 25px;
+        margin-top: 24px;
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .eyes-hello h5 {
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+        font-feature-settings: "blwf" on, "cv09" on, "cv03" on, "cv04" on, "cv11" on;
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: -0.04em;
+        line-height: 1.4em;
+        color: #000000;
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Cursor-Tracking Eyes Character Component -->
+    <div class="eyes-character" id="eyesCharacter" role="button" tabindex="0" aria-label="Hello character">
+      <div class="eyes-button">
+        <div class="eyes-pair">
+          <div class="eye-socket-wrap left">
+            <div class="eye-sclera"></div>
+            <div class="eye-pupil-track" data-eye-track>
+              <div class="eye-pupil">
+                <div class="eye-glint"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="eye-socket-wrap right">
+            <div class="eye-sclera"></div>
+            <div class="eye-pupil-track" data-eye-track>
+              <div class="eye-pupil">
+                <div class="eye-glint"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="eyes-hello">
+        <h5>Hello👋</h5>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const character = document.getElementById("eyesCharacter");
+        const eyeTracks = Array.from(document.querySelectorAll("[data-eye-track]"));
+
+        function updateEyes(clientX, clientY) {
+          for (const track of eyeTracks) {
+            const rect = track.getBoundingClientRect();
+            const cx = rect.left + rect.width / 2;
+            const cy = rect.top + rect.height / 2;
+            const dx = clientX - cx;
+            const dy = clientY - cy;
+            const distance = Math.min(10, Math.hypot(dx, dy));
+            const angle = Math.atan2(dy, dx);
+            const tx = Math.cos(angle) * distance;
+            const ty = Math.sin(angle) * distance;
+            track.style.transform = `translate(${tx}px, ${ty}px)`;
+          }
+        }
+
+        window.addEventListener("mousemove", (e) => {
+          updateEyes(e.clientX, e.clientY);
+        });
+
+        window.addEventListener(
+          "touchmove",
+          (e) => {
+            if (e.touches && e.touches[0]) {
+              updateEyes(e.touches[0].clientX, e.touches[0].clientY);
+            }
+          },
+          { passive: true },
+        );
+
+        // Allow tap/keyboard toggle on touch devices
+        character.addEventListener("click", () => {
+          character.classList.toggle("is-active");
+        });
+
+        character.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            character.classList.toggle("is-active");
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

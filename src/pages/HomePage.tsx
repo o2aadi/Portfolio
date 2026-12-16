@@ -6,6 +6,7 @@ import { CursorEyesCharacter } from '../components/CursorEyesCharacter';
 import { InteractiveBackground } from '../components/InteractiveBackground';
 import { MinimalFooter } from '../components/MinimalFooter';
 import { CASE_STUDIES } from '../data/portfolio';
+import { withBase } from '../utils/paths';
 
 const FEATURED_CASE_CARDS: MinimalCaseStudyCardData[] = [
   {
@@ -18,7 +19,7 @@ const FEATURED_CASE_CARDS: MinimalCaseStudyCardData[] = [
     timeline: '1 Month',
     role: 'UX Research & Motion',
     category: 'iOS · Grocery',
-    logoSrc: '/assets/sprout-crate-logo.svg',
+    logoSrc: withBase('/assets/sprout-crate-logo.svg'),
     variant: 'forest',
   },
   {
@@ -31,7 +32,7 @@ const FEATURED_CASE_CARDS: MinimalCaseStudyCardData[] = [
     timeline: CASE_STUDIES.find((c) => c.slug === 'e42')?.timeline ?? '6 Months',
     role: 'UI/UX Design Intern',
     category: 'Enterprise AI',
-    logoSrc: '/assets/e42-logo.png',
+    logoSrc: withBase('/assets/e42-logo.png'),
     variant: 'cobalt',
   },
   {
@@ -44,7 +45,7 @@ const FEATURED_CASE_CARDS: MinimalCaseStudyCardData[] = [
     timeline: CASE_STUDIES.find((c) => c.slug === 'irctc')?.timeline ?? '7 Days (Hackathon)',
     role: 'Product Designer',
     category: 'System Design',
-    logoSrc: '/assets/irctc-logo.png',
+    logoSrc: withBase('/assets/irctc-logo.png'),
     variant: 'light',
   },
 ];

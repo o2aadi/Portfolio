@@ -27,6 +27,44 @@ interface CaseStudyDocCardProps {
   item: MinimalCaseStudyCardData;
 }
 
+function OpenArrowIcon() {
+  return (
+    <svg viewBox="0 0 16 16" width="12" height="12" fill="none" aria-hidden="true">
+      <path
+        d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25"
+        stroke="currentColor"
+        strokeWidth="1.65"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+const CARD_DISPLAY_COPY: Record<
+  string,
+  { tag: string; eyebrow: string; title: string; meta: string }
+> = {
+  'sprout-and-crate': {
+    tag: 'iOS · Grocery',
+    eyebrow: 'Sprout & Crate',
+    title: 'Farm-to-Door Onboarding',
+    meta: 'UX Research · 1 Month',
+  },
+  e42: {
+    tag: 'Enterprise AI',
+    eyebrow: 'E42.ai',
+    title: 'Human-in-the-Loop AI',
+    meta: 'UI/UX Intern · 6 Months',
+  },
+  irctc: {
+    tag: 'System Design',
+    eyebrow: 'IRCTC · Railways',
+    title: 'Tatkal Smart Booking',
+    meta: 'Product Design · 7 Days',
+  },
+};
+
 export function CaseStudyDocCard({ item }: CaseStudyDocCardProps) {
   const navigate = useNavigate();
   const prefersReducedMotion = useReducedMotion();
@@ -194,6 +232,31 @@ export function CaseStudyDocCard({ item }: CaseStudyDocCardProps) {
             </div>
           </div>
         )}
+
+        {/* Unified live HTML typography & tag overlay (identical alignment across all 3 cards) */}
+        {(() => {
+          const copy = CARD_DISPLAY_COPY[item.slug] ?? {
+            tag: item.category,
+            eyebrow: item.company,
+            title: item.project,
+            meta: `${item.role} · ${item.timeline}`,
+          };
+          return (
+            <div
+              className={`unified-card-overlay ${isDarkCard ? 'is-dark-copy' : 'is-light-copy'} ${
+                isIrctc ? 'is-ticket-copy' : ''
+              }`}
+            >
+              <span className="unified-card-tag">{copy.tag}</span>
+              <span className="unified-card-eyebrow">{copy.eyebrow}</span>
+              <h3 className="unified-card-title">{copy.title}</h3>
+              <span className="unified-card-meta">{copy.meta}</span>
+              <span className="unified-card-open" aria-hidden="true">
+                Open <OpenArrowIcon />
+              </span>
+            </div>
+          );
+        })()}
 
         {/* Dynamic pointer-tracked specular sheen */}
         <motion.div

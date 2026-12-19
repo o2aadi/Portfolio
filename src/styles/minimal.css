@@ -262,7 +262,8 @@
 .doc-slot {
   position: relative;
   width: 356px;
-  height: 224px;
+  height: 211px;
+  aspect-ratio: 828 / 490;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -282,9 +283,23 @@
 
 .doc-morph-card.is-direct-card {
   width: 100%;
-  max-width: 350px;
-  height: 220px;
+  height: 100%;
   border-radius: 18px;
+}
+
+.doc-morph-card.is-ideation-card {
+  padding: 0;
+  display: block;
+}
+
+.ideation-card-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  user-select: none;
+  pointer-events: none;
 }
 
 .doc-morph-card.is-light {
@@ -709,7 +724,8 @@
   .doc-slot {
     width: 100%;
     max-width: 356px;
-    height: 234px;
+    aspect-ratio: 828 / 490;
+    height: auto;
   }
 
   .minimal-footer {
@@ -1123,4 +1139,902 @@ html.has-custom-cursor textarea {
 .resume-mascot-wrap {
   width: fit-content;
   margin-bottom: 4px;
+}
+
+/* ================= ILLUSTRATED PLAYFUL CASE STUDY CARDS (EQUAL 356x224) ================= */
+
+.card-art-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- S3: Sprout & Crate — Cozy Garden Strip ---------- */
+.doc-morph-card.is-sprout-s3 {
+  background: linear-gradient(180deg, #1b4b35 0%, #102e20 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.illus-card-s3 {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 20px 0;
+  color: #ffffff;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.s3-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  position: relative;
+  z-index: 2;
+}
+
+.s3-pill,
+.s3-open-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.13);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #f3f7f4;
+  white-space: nowrap;
+  backdrop-filter: blur(4px);
+}
+
+.s3-open-pill {
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.doc-morph-card.is-sprout-s3:hover .s3-open-pill {
+  background: rgba(255, 255, 255, 0.22);
+  transform: translate(1px, -1px);
+}
+
+.s3-copy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: 14px;
+}
+
+.s3-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.8);
+  letter-spacing: -0.01em;
+}
+
+.s3-headline {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+}
+
+.s3-meta {
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.68);
+  margin-top: 2px;
+}
+
+.s3-garden-strip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 96px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.sprout-mascot {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: sproutSkip 2.6s ease-in-out infinite;
+}
+
+.sprout-shadow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sproutShadow 2.6s ease-in-out infinite;
+}
+
+.sprout-leaves {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: sproutLeafSway 2.4s ease-in-out infinite;
+}
+
+.sprout-bag-group {
+  transform-box: fill-box;
+  transform-origin: left top;
+  animation: sproutBagSwing 2.6s ease-in-out infinite;
+}
+
+.doc-morph-card.is-sprout-s3:hover .sprout-mascot {
+  animation-duration: 0.9s;
+}
+
+.doc-morph-card.is-sprout-s3:hover .sprout-shadow {
+  animation-duration: 0.9s;
+}
+
+.doc-morph-card.is-sprout-s3:hover .sprout-leaves {
+  animation-duration: 0.85s;
+}
+
+/* ---------- E2: E42 — Playful Workflow Bot ---------- */
+.doc-morph-card.is-e42-e2 {
+  background: linear-gradient(135deg, #0b3588 0%, #1659cf 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.illus-card-e2 {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+  color: #ffffff;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.e2-copy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: 100%;
+  max-width: 215px;
+}
+
+.e2-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.e2-headline {
+  margin: 4px 0 0;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.16;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+}
+
+.e2-pill {
+  margin-top: 10px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #f0f6ff;
+}
+
+.e2-meta {
+  margin-top: 8px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.e2-open-btn {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #0b3a8f;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1;
+  box-shadow: 0 4px 12px rgba(4, 20, 56, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.doc-morph-card.is-e42-e2:hover .e2-open-btn {
+  transform: translate(1px, -1px);
+  box-shadow: 0 6px 16px rgba(4, 20, 56, 0.32);
+}
+
+.e2-art-wrap {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 210px;
+  height: 128px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.e42-bot-body {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: botFloat 3.2s ease-in-out infinite;
+}
+
+.e42-bot-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: botBlink 4.2s ease-in-out infinite;
+}
+
+.e42-dotted-path {
+  animation: dashFlow 2.6s linear infinite;
+}
+
+.e42-invoice {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: invoiceFloat 2.8s ease-in-out infinite;
+}
+
+.e42-inv-2 {
+  animation-delay: -0.9s;
+}
+
+.e42-inv-3 {
+  animation-delay: -1.7s;
+}
+
+.e42-out-card {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: outCardPulse 2.8s ease-in-out infinite;
+}
+
+.e42-out-2 {
+  animation-delay: -1.1s;
+}
+
+.e42-sparkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sparkleTwinkle 2.4s ease-in-out infinite;
+}
+
+.e42-sp-2 {
+  animation-delay: -0.8s;
+}
+
+.e42-sp-3 {
+  animation-delay: -1.4s;
+}
+
+.doc-morph-card.is-e42-e2:hover .e42-dotted-path {
+  animation-duration: 1s;
+}
+
+.doc-morph-card.is-e42-e2:hover .e42-bot-body {
+  animation-duration: 1.4s;
+}
+
+/* ---------- I2: IRCTC — Playful Ticket Stub ---------- */
+.doc-slot.is-ticket-slot {
+  filter: drop-shadow(0 14px 28px rgba(15, 41, 87, 0.12)) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.05));
+}
+
+.doc-morph-card.is-irctc-i2 {
+  background: #ffffff;
+  border: 1px solid rgba(15, 41, 87, 0.11);
+  box-shadow: none;
+  -webkit-mask-image:
+    radial-gradient(circle 8px at 0% 50%, transparent 98%, #000 100%),
+    radial-gradient(circle 8px at 100% 50%, transparent 98%, #000 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(circle 8px at 0% 50%, transparent 98%, #000 100%),
+    radial-gradient(circle 8px at 100% 50%, transparent 98%, #000 100%);
+  mask-composite: intersect;
+}
+
+.illus-card-i2 {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1px 146px;
+  align-items: stretch;
+  z-index: 2;
+}
+
+.i2-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 20px 14px 20px 22px;
+  min-width: 0;
+}
+
+.i2-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #0b4f9e;
+  white-space: nowrap;
+}
+
+.i2-headline {
+  margin: 4px 0 0;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: #0f172a;
+}
+
+.i2-pill {
+  margin-top: 9px;
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: #eaf3ff;
+  color: #0b4f9e;
+  white-space: nowrap;
+}
+
+.i2-meta {
+  margin-top: 7px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  color: #64748b;
+  white-space: nowrap;
+}
+
+.i2-open-btn {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: #0b4f9e;
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.doc-morph-card.is-irctc-i2:hover .i2-open-btn {
+  background: #083d7d;
+  transform: translate(1px, -1px);
+}
+
+.i2-perforation {
+  width: 0;
+  border-left: 1.5px dashed rgba(15, 41, 87, 0.16);
+  margin: 12px 0;
+}
+
+.i2-right {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 16px 14px 12px;
+}
+
+.irctc-stub-vignette {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #e7f1ff 0%, #f5f9ff 100%);
+  border: 1px solid rgba(11, 79, 158, 0.08);
+  overflow: hidden;
+}
+
+.irctc-clock-badge {
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 3px 10px rgba(15, 41, 87, 0.1);
+  font-family: var(--font-sans);
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #0f2957;
+  letter-spacing: -0.01em;
+}
+
+.doc-morph-card.is-irctc-i2:hover .irctc-clock-badge {
+  animation: clockWobble 0.48s ease-in-out infinite;
+}
+
+.irctc-train-group {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: trainChug 2.2s ease-in-out infinite;
+}
+
+.doc-morph-card.is-irctc-i2:hover .irctc-train-group {
+  animation-duration: 0.75s;
+}
+
+.irctc-speed-lines {
+  animation: speedPulse 1.6s ease-in-out infinite;
+}
+
+.doc-morph-card.is-irctc-i2:hover .irctc-speed-lines {
+  animation-duration: 0.45s;
+}
+
+.irctc-cloud-1 {
+  animation: cloudDrift 7s ease-in-out infinite;
+}
+
+.irctc-cloud-2 {
+  animation: cloudDrift 9s ease-in-out infinite reverse;
+}
+
+/* ---------- Card Illustration Keyframes ---------- */
+@keyframes sproutSkip {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  25% { transform: translateY(-4px) rotate(-2deg); }
+  50% { transform: translateY(0px) rotate(1deg); }
+  75% { transform: translateY(-3px) rotate(2deg); }
+}
+
+@keyframes sproutShadow {
+  0%, 100% { transform: scaleX(1); opacity: 0.24; }
+  25%, 75% { transform: scaleX(0.84); opacity: 0.16; }
+}
+
+@keyframes sproutLeafSway {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(5deg); }
+}
+
+@keyframes sproutBagSwing {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(6deg); }
+}
+
+@keyframes botFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-3.5px); }
+}
+
+@keyframes botBlink {
+  0%, 44%, 48%, 92%, 96%, 100% { transform: scaleY(1); }
+  46%, 94% { transform: scaleY(0.12); }
+}
+
+@keyframes dashFlow {
+  to { stroke-dashoffset: -18; }
+}
+
+@keyframes invoiceFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes outCardPulse {
+  0%, 100% { transform: translateX(0px) scale(1); }
+  50% { transform: translateX(3px) scale(1.03); }
+}
+
+@keyframes sparkleTwinkle {
+  0%, 100% { transform: scale(0.82); opacity: 0.7; }
+  50% { transform: scale(1.15); opacity: 1; }
+}
+
+@keyframes trainChug {
+  0%, 100% { transform: translate(0px, 0px); }
+  50% { transform: translate(3px, 1px); }
+}
+
+@keyframes speedPulse {
+  0%, 100% { opacity: 0.45; transform: translateX(0px); }
+  50% { opacity: 1; transform: translateX(-3px); }
+}
+
+@keyframes cloudDrift {
+  0%, 100% { transform: translateX(0px); }
+  50% { transform: translateX(6px); }
+}
+
+@keyframes clockWobble {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-4deg); }
+  75% { transform: rotate(4deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sprout-mascot,
+  .sprout-shadow,
+  .sprout-leaves,
+  .sprout-bag-group,
+  .e42-bot-body,
+  .e42-bot-eyes,
+  .e42-dotted-path,
+  .e42-invoice,
+  .e42-out-card,
+  .e42-sparkle,
+  .irctc-train-group,
+  .irctc-speed-lines,
+  .irctc-cloud-1,
+  .irctc-cloud-2,
+  .irctc-clock-badge {
+    animation: none !important;
+  }
+}
+
+/* ================= PLAYFUL MOTION-DESIGN LAYERS FOR IDEATION CARDS ================= */
+.motion-card-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ---------- 1. Sprout & Crate — Skipping Orange Mascot ---------- */
+.sprout-live-shadow {
+  position: absolute;
+  left: 66.8%;
+  top: 90.2%;
+  width: 14.5%;
+  height: 4.5%;
+  border-radius: 999px;
+  background: radial-gradient(ellipse at center, rgba(28, 62, 34, 0.34) 0%, rgba(28, 62, 34, 0) 72%);
+  transform-origin: center;
+  pointer-events: none;
+  animation: sproutLiveShadow 1.9s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+.sprout-live-mascot {
+  position: absolute;
+  left: 64.25%;
+  top: 59.18%;
+  width: 20.77%;
+  height: 35.51%;
+  object-fit: contain;
+  transform-origin: 50% 88%;
+  pointer-events: none;
+  will-change: transform;
+  animation: sproutLiveSkip 1.9s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+.doc-morph-card:hover .sprout-live-mascot {
+  animation: sproutExcitedSkip 0.72s cubic-bezier(0.34, 1.35, 0.64, 1) infinite;
+}
+
+.doc-morph-card:hover .sprout-live-shadow {
+  animation-duration: 0.72s;
+}
+
+.sprout-pollen {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(255, 245, 210, 0.9) 0%, rgba(255, 245, 210, 0) 70%);
+  pointer-events: none;
+  animation: pollenDrift 4.2s ease-in-out infinite;
+}
+
+.sprout-pollen-1 {
+  left: 56%;
+  top: 66%;
+}
+
+.sprout-pollen-2 {
+  left: 88%;
+  top: 62%;
+  width: 4px;
+  height: 4px;
+  animation-delay: -2.1s;
+}
+
+@keyframes sproutLiveSkip {
+  0%, 100% {
+    transform: translateY(0px) rotate(-1.5deg) scale(1.02, 0.98);
+  }
+  25% {
+    transform: translateY(-7px) rotate(2deg) scale(0.98, 1.03);
+  }
+  50% {
+    transform: translateY(-1px) rotate(1deg) scale(1.03, 0.97);
+  }
+  75% {
+    transform: translateY(-5px) rotate(-2.2deg) scale(0.99, 1.02);
+  }
+}
+
+@keyframes sproutExcitedSkip {
+  0%, 100% {
+    transform: translateY(0px) rotate(-2deg) scale(1.05, 0.95);
+  }
+  40% {
+    transform: translateY(-12px) rotate(4deg) scale(0.96, 1.06);
+  }
+  70% {
+    transform: translateY(-3px) rotate(-1.5deg) scale(1.02, 0.98);
+  }
+}
+
+@keyframes sproutLiveShadow {
+  0%, 100% {
+    transform: scaleX(1.05);
+    opacity: 0.9;
+  }
+  25%, 75% {
+    transform: scaleX(0.72);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scaleX(1.02);
+    opacity: 0.85;
+  }
+}
+
+@keyframes pollenDrift {
+  0%, 100% {
+    transform: translate(0, 0) scale(0.8);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate(-6px, -14px) scale(1.25);
+    opacity: 0.85;
+  }
+}
+
+/* ---------- 2. E42 — Blinking Visor, Workflow Pulse & Sparkles ---------- */
+.e42-bot-glow {
+  position: absolute;
+  left: 65%;
+  top: 56%;
+  width: 24%;
+  height: 36%;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(125, 211, 252, 0.26) 0%, rgba(125, 211, 252, 0) 70%);
+  pointer-events: none;
+  animation: e42BotGlow 2.8s ease-in-out infinite;
+}
+
+.e42-visor-blink {
+  position: absolute;
+  left: 72.1%;
+  top: 72.2%;
+  width: 6.4%;
+  height: 4.5%;
+  border-radius: 4px;
+  background: rgba(15, 41, 87, 0.86);
+  transform-origin: center;
+  opacity: 0;
+  pointer-events: none;
+  animation: e42VisorBlink 3.8s ease-in-out infinite;
+}
+
+.e42-flow-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.e42-flow-dash {
+  animation: e42ArcPulse 2.1s linear infinite;
+}
+
+.doc-morph-card:hover .e42-flow-dash {
+  animation-duration: 0.8s;
+}
+
+.e42-twinkle {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(253, 224, 71, 0.65) 35%, rgba(255, 255, 255, 0) 70%);
+  pointer-events: none;
+  animation: e42Twinkle 2.2s ease-in-out infinite;
+}
+
+.e42-twinkle-1 { left: 86.2%; top: 57.5%; }
+.e42-twinkle-2 { left: 90.4%; top: 59.5%; width: 7px; height: 7px; animation-delay: -0.7s; }
+.e42-twinkle-3 { left: 90.1%; top: 82.0%; width: 8px; height: 8px; animation-delay: -1.3s; }
+
+.doc-morph-card:hover .e42-twinkle {
+  animation-duration: 0.95s;
+}
+
+@keyframes e42BotGlow {
+  0%, 100% { transform: scale(0.95); opacity: 0.5; }
+  50% { transform: scale(1.18); opacity: 0.95; }
+}
+
+@keyframes e42VisorBlink {
+  0%, 44%, 50%, 92%, 100% { opacity: 0; transform: scaleY(0.1); }
+  46.5%, 47.5% { opacity: 0.92; transform: scaleY(1); }
+  94.5%, 95.5% { opacity: 0.88; transform: scaleY(1); }
+}
+
+@keyframes e42ArcPulse {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -40; }
+}
+
+@keyframes e42Twinkle {
+  0%, 100% { transform: scale(0.5); opacity: 0.2; }
+  50% { transform: scale(1.55); opacity: 1; }
+}
+
+/* ---------- 3. IRCTC — FULL-BLEED Moving Train Stub ---------- */
+.motion-irctc-ticket {
+  display: grid;
+  grid-template-columns: 57.3% 1px 1fr;
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+}
+
+.irctc-left-pane {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.irctc-left-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left center;
+  pointer-events: none;
+}
+
+.irctc-perf-line {
+  width: 0;
+  border-left: 1.5px dashed rgba(15, 41, 87, 0.22);
+  margin: 0;
+  position: relative;
+  z-index: 3;
+}
+
+.irctc-right-pane {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #e8f1fa;
+}
+
+.irctc-train-full-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform-origin: center;
+  will-change: transform;
+  pointer-events: none;
+  animation: irctcFullTrainChug 2.4s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+.doc-morph-card:hover .irctc-train-full-img {
+  animation: irctcFullTrainRush 0.68s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+.irctc-headlight-glow {
+  position: absolute;
+  left: 69.5%;
+  top: 40.2%;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(254, 240, 138, 0.85) 0%, rgba(254, 240, 138, 0) 70%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  animation: irctcBeamPulse 1.8s ease-in-out infinite;
+}
+
+.irctc-streak {
+  position: absolute;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.88) 50%, rgba(147, 197, 253, 0) 100%);
+  transform: rotate(-16deg);
+  pointer-events: none;
+  opacity: 0;
+  animation: irctcStreakZip 1.8s linear infinite;
+}
+
+.irctc-streak-1 { width: 42px; top: 38%; left: 10%; animation-delay: 0s; }
+.irctc-streak-2 { width: 34px; top: 68%; left: 4%; animation-delay: -0.6s; }
+.irctc-streak-3 { width: 48px; top: 82%; left: 26%; animation-delay: -1.2s; }
+
+.doc-morph-card:hover .irctc-streak {
+  animation-duration: 0.72s;
+}
+
+@keyframes irctcFullTrainChug {
+  0%, 100% {
+    transform: scale(1.06) translate(-1.5px, 0.5px);
+  }
+  50% {
+    transform: scale(1.08) translate(2.5px, -1.5px);
+  }
+}
+
+@keyframes irctcFullTrainRush {
+  0%, 100% {
+    transform: scale(1.09) translate(-3px, 1px);
+  }
+  50% {
+    transform: scale(1.11) translate(4px, -2px);
+  }
+}
+
+@keyframes irctcBeamPulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(0.8); opacity: 0.35; }
+  50% { transform: translate(-50%, -50%) scale(1.5); opacity: 0.9; }
+}
+
+@keyframes irctcStreakZip {
+  0% { transform: rotate(-16deg) translateX(26px); opacity: 0; }
+  25% { opacity: 0.85; }
+  80% { opacity: 0.65; }
+  100% { transform: rotate(-16deg) translateX(-46px); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sprout-live-mascot,
+  .sprout-live-shadow,
+  .sprout-pollen,
+  .e42-bot-glow,
+  .e42-visor-blink,
+  .e42-flow-dash,
+  .e42-twinkle,
+  .irctc-train-full-img,
+  .irctc-headlight-glow,
+  .irctc-streak {
+    animation: none !important;
+  }
 }

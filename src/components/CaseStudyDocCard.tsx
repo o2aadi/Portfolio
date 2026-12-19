@@ -7,6 +7,7 @@ import {
   useSpring,
 } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
+import { withBase } from '../utils/paths';
 
 export interface MinimalCaseStudyCardData {
   slug: string;
@@ -26,22 +27,17 @@ interface CaseStudyDocCardProps {
   item: MinimalCaseStudyCardData;
 }
 
-const VARIANT_CLASS: Record<MinimalCaseStudyCardData['variant'], string> = {
-  cobalt: 'is-cobalt',
-  light: 'is-light',
-  forest: 'is-forest',
-};
-
 export function CaseStudyDocCard({ item }: CaseStudyDocCardProps) {
   const navigate = useNavigate();
   const prefersReducedMotion = useReducedMotion();
   const slotRef = useRef<HTMLDivElement>(null);
   const [isHovered, setIsHovered] = useState(false);
 
-  const variantClass = VARIANT_CLASS[item.variant];
   const isDarkCard = item.variant === 'cobalt' || item.variant === 'forest';
+  const isSprout = item.slug === 'sprout-and-crate';
+  const isE42 = item.slug === 'e42';
+  const isIrctc = item.slug === 'irctc';
 
-  // 3D pointer tilt & specular sheen motion values
   const rawRotateX = useMotionValue(0);
   const rawRotateY = useMotionValue(0);
   const rawGlareX = useMotionValue(50);
@@ -53,7 +49,7 @@ export function CaseStudyDocCard({ item }: CaseStudyDocCardProps) {
   const glareY = useSpring(rawGlareY, { stiffness: 260, damping: 28 });
 
   const glareBackground = useMotionTemplate`radial-gradient(circle at ${glareX}% ${glareY}%, ${
-    isDarkCard ? 'rgba(255, 255, 255, 0.2)' : 'rgba(255, 255, 255, 0.75)'
+    isDarkCard ? 'rgba(255, 255, 255, 0.22)' : 'rgba(255, 255, 255, 0.65)'
   } 0%, transparent 62%)`;
 
   const resetTilt = useCallback(() => {
@@ -68,8 +64,8 @@ export function CaseStudyDocCard({ item }: CaseStudyDocCardProps) {
     const rect = slotRef.current.getBoundingClientRect();
     const px = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
     const py = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
-    rawRotateY.set((px - 0.5) * 18);
-    rawRotateX.set((0.5 - py) * 14);
+    rawRotateY.set((px - 0.5) * 16);
+    rawRotateX.set((0.5 - py) * 12);
     rawGlareX.set(px * 100);
     rawGlareY.set(py * 100);
   };
@@ -88,7 +84,7 @@ export function CaseStudyDocCard({ item }: CaseStudyDocCardProps) {
   return (
     <div
       ref={slotRef}
-      className="doc-slot"
+      className={`doc-slot ${isIrctc ? 'is-ticket-slot' : ''}`}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => {
         setIsHovered(false);
@@ -103,8 +99,10 @@ export function CaseStudyDocCard({ item }: CaseStudyDocCardProps) {
         onClick={openCaseStudy}
         onKeyDown={handleKeyDown}
         onBlur={resetTilt}
-        className={`doc-morph-card is-expanded is-direct-card ${variantClass}`}
-        whileHover={prefersReducedMotion ? undefined : { y: -6, scale: 1.015 }}
+        className={`doc-morph-card is-expanded is-direct-card is-ideation-card ${
+          isIrctc ? 'is-irctc-i2' : ''
+        } is-${item.variant}`}
+        whileHover={prefersReducedMotion ? undefined : { y: -7, scale: 1.02 }}
         whileTap={prefersReducedMotion ? undefined : { scale: 0.985 }}
         transition={{ type: 'spring', stiffness: 320, damping: 24 }}
         style={{
@@ -113,59 +111,98 @@ export function CaseStudyDocCard({ item }: CaseStudyDocCardProps) {
           transformStyle: 'preserve-3d',
         }}
       >
+        {/* SPROUT & CRATE: Exact S3 scene + animated skipping orange mascot */}
+        {isSprout && (
+          <div className="motion-card-stage motion-sprout-stage">
+            <img
+              src={withBase('/assets/card-sprout-s3-bg.png')}
+              alt={`${item.company} — ${item.project}`}
+              className="ideation-card-img"
+              draggable={false}
+            />
+            <span className="sprout-live-shadow" aria-hidden="true" />
+            <img
+              src={withBase('/assets/sprout-mascot-cutout.png')}
+              alt=""
+              className="sprout-live-mascot"
+              aria-hidden="true"
+              draggable={false}
+            />
+            <span className="sprout-pollen sprout-pollen-1" aria-hidden="true" />
+            <span className="sprout-pollen sprout-pollen-2" aria-hidden="true" />
+          </div>
+        )}
+
+        {/* E42: Exact E2 workflow artwork + blinking visor, arc pulse & sparkles */}
+        {isE42 && (
+          <div className="motion-card-stage motion-e42-stage">
+            <img
+              src={withBase('/assets/card-e42-e2-norm.png')}
+              alt={`${item.company} — ${item.project}`}
+              className="ideation-card-img"
+              draggable={false}
+            />
+            <span className="e42-bot-glow" aria-hidden="true" />
+            <span className="e42-visor-blink" aria-hidden="true" />
+            <svg
+              className="e42-flow-overlay"
+              viewBox="0 0 356 211"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                className="e42-flow-dash"
+                d="M150 202 C178 164, 212 152, 248 160"
+                stroke="rgba(165, 216, 255, 0.85)"
+                strokeWidth="2.2"
+                strokeDasharray="6 14"
+                strokeLinecap="round"
+              />
+            </svg>
+            <span className="e42-twinkle e42-twinkle-1" aria-hidden="true" />
+            <span className="e42-twinkle e42-twinkle-2" aria-hidden="true" />
+            <span className="e42-twinkle e42-twinkle-3" aria-hidden="true" />
+          </div>
+        )}
+
+        {/* IRCTC: Split Ticket with FULL-BLEED moving train stub */}
+        {isIrctc && (
+          <div className="motion-card-stage motion-irctc-ticket">
+            <div className="irctc-left-pane">
+              <img
+                src={withBase('/assets/irctc-ticket-left.png')}
+                alt={`${item.company} — ${item.project}`}
+                className="irctc-left-img"
+                draggable={false}
+              />
+            </div>
+
+            <div className="irctc-perf-line" aria-hidden="true" />
+
+            <div className="irctc-right-pane">
+              <img
+                src={withBase('/assets/irctc-train-fullbleed.png')}
+                alt=""
+                className="irctc-train-full-img"
+                aria-hidden="true"
+                draggable={false}
+              />
+              <span className="irctc-headlight-glow" aria-hidden="true" />
+              <span className="irctc-streak irctc-streak-1" aria-hidden="true" />
+              <span className="irctc-streak irctc-streak-2" aria-hidden="true" />
+              <span className="irctc-streak irctc-streak-3" aria-hidden="true" />
+            </div>
+          </div>
+        )}
+
         {/* Dynamic pointer-tracked specular sheen */}
         <motion.div
           className="doc-card-glare"
           style={{ background: glareBackground }}
-          animate={{ opacity: isHovered ? 1 : 0.35 }}
+          animate={{ opacity: isHovered ? 1 : 0.22 }}
           transition={{ duration: 0.25 }}
           aria-hidden="true"
         />
-
-        <div className="doc-card-layer">
-          <div className="doc-card-top">
-            <div className="doc-card-brand">
-              <div className={`doc-card-mini-logo ${variantClass}`}>
-                <img src={item.logoSrc} alt="" />
-              </div>
-              <div className="doc-card-company-wrap">
-                <span className="doc-card-company">{item.company}</span>
-                <span className="doc-card-company-sub">{item.companySub}</span>
-              </div>
-            </div>
-            <span className="doc-card-pill">{item.category}</span>
-          </div>
-
-          <div className="doc-card-middle">
-            <h3 className="doc-card-project">{item.project}</h3>
-          </div>
-
-          <div className="doc-card-bottom">
-            <div className="doc-card-meta-group">
-              <div className="doc-card-meta">
-                <span className="doc-card-meta-label">Role</span>
-                <span className="doc-card-meta-value">{item.role}</span>
-              </div>
-              <div className="doc-card-meta">
-                <span className="doc-card-meta-label">Time</span>
-                <span className="doc-card-meta-value">{item.timeline}</span>
-              </div>
-            </div>
-
-            <span className="doc-card-cta" aria-hidden="true">
-              Open
-              <svg viewBox="0 0 16 16" width="13" height="13" fill="none">
-                <path
-                  d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </span>
-          </div>
-        </div>
       </motion.div>
     </div>
   );
